@@ -1,14 +1,14 @@
 {
   "account": "2209011",
   "started": "2026-12-27",
-  "updatedAt": "2026-12-28T00:39:11-06:00",
+  "updatedAt": "2026-12-28T08:36:49-06:00",
   "trades": [
     {
       "id": "2026-12-27-01",
       "tradeNumber": 1,
       "date": "2026-12-27",
       "entryTimeCT": "10:37 PM CT",
-      "exitTimeCT": "10:42 PM CT",
+      "exitTimeCT": "10:40 PM CT",
       "session": "Asia / Globex",
       "symbol": "MGC",
       "contract": "MGCG7",
@@ -25,13 +25,15 @@
       "netPnl": -66.58,
       "rMultiple": -1.33,
       "outcome": "Loss",
-      "fillVerified": false,
+      "fillVerified": true,
       "images": {
         "entry": "live-journal/trade-001-entry.png",
         "exit": "live-journal/trade-001-exit.png"
       },
       "thesis": "After gold sold off from 3,657 into 1H Demand (3,605.7), price bounced back into the bearish 1H FVG just below 1H SL / ONL (3,621.2). Placed a 1-lot resting sell limit at 3,616.7 near the top of the 1H FVG with an initial stop above 3,621.2 (3,621.5) and a target at 3,608.4 ahead of 1H Demand, anticipating the relief bounce would fail under 1H SL / ONL.",
-      "tomNotes": "Filled directly into three straight full-body green 5m bars as volume accelerated (0.6x to 1.5x) and stopped out within 5 minutes after nudging the stop from 3,621.5 to 3,623.1. Price later pushed up to falling VWAP (3,627.1) and 1H Supply (3,630.7) before rejecting cleanly back to 3,610. Question for Tom: how do you decide between a resting limit at an FVG/level vs. waiting for a red rejection close on thin Globex tape, and how would you approach an initial 1H Demand bounce when the full 1H distal stop is wide?"
+      "tomNotes": "Filled directly into three straight full-body green 5m bars as volume accelerated (0.6x to 1.5x) and stopped out within 5 minutes after nudging the stop from 3,621.5 to 3,623.1. Price later pushed up to falling VWAP (3,627.1) and 1H Supply (3,630.7) before rejecting cleanly back to 3,610. Question for Tom: how do you decide between a resting limit at an FVG/level vs. waiting for a red rejection close on thin Globex tape, and how would you approach an initial 1H Demand bounce when the full 1H distal stop is wide?",
+      "fillSource": "NinjaTrader fills_2026-12-27.csv (account 2209011): Sell 1 MGC FEB27 @ 3616.7 at 22:37:06 CT, Buy 1 @ 3623.1 at 22:40:46 CT",
+      "feesNote": "Fill export reports 0 commission; fees shown are the estimated all-in round-turn cost."
     }
   ]
 }
