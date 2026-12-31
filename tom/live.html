@@ -2005,7 +2005,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
         { l:"Largest win", v: s.largestWin === null ? "—" : '<span class="up">' + money(s.largestWin, true) + '</span>', n:"Best single trade, net" },
         { l:"Largest loss", v: s.largestLoss === null ? "—" : '<span class="down">' + money(s.largestLoss, true) + '</span>', n:"Worst single trade, net" },
         { l:"Average trade", v: s.avgTrade === null ? "—" : '<span class="' + cls(s.avgTrade) + '">' + money(s.avgTrade, true) + '</span>', n:"Net P&amp;L ÷ closed trades" },
-        { l:"Current balance", v: num(acct.currentBalance) === null ? "—" : money(acct.currentBalance), n:"NinjaTrader net liquidation" }
+        { l:"Current balance", v: num(acct.currentBalance) === null ? "—" : money(acct.currentBalance), n:(acct.currentNote && acct.currentNote.indexOf("Calculated:") === 0 ? "Calculated from previous NinjaTrader balance" : "NinjaTrader net liquidation") }
       ];
       more.hidden = !s.n;
       more.innerHTML = extra.map(function(t){
@@ -2273,7 +2273,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
       {k:"Starting balance", v:eqMoney(acct.startBalance, 2), n:"Before Trade #1 on Dec 27"},
       {k:"Deposit", v: dep.amount == null ? "—" : "+" + eqMoney(dep.amount, 2), c:"",  n:"Dec 29, brought the balance to " + eqMoney(dep.balanceAfter, 2) + ". Not trading P&L."},
       {k:"Trading P&L", v:eqSigned(last.closedEquity), c:eqCls(last.closedEquity), n:"All " + trades.length + " trades, net of fees"},
-      {k:"Current balance", v:eqMoney(acct.currentBalance, 2), n:"NinjaTrader net liquidation, flat"}
+      {k:"Current balance", v:eqMoney(acct.currentBalance, 2), n:(acct.currentNote && acct.currentNote.indexOf("Calculated:") === 0 ? acct.currentNote : "NinjaTrader net liquidation, flat")}
     ];
     document.getElementById("acctStats").innerHTML = stats.map(function(s){
       return '<div class="acct-stat"><div class="k">' + s.k + '</div><div class="v ' + (s.c || "") + '">' + s.v + '</div><div class="n">' + s.n + '</div></div>';

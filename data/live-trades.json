@@ -1,7 +1,7 @@
 {
   "account": "2209011",
   "started": "2026-12-27",
-  "updatedAt": "2026-12-30T18:30:57-06:00",
+  "updatedAt": "2026-12-31T10:02:26-06:00",
   "trades": [
     {
       "id": "2026-12-27-01",
@@ -231,6 +231,44 @@
         "basis": "gross, before fees",
         "note": "Approximate, from the 5-minute chart screenshot. Open profit was at least the 1.3 points taken at the exit (+$13 gross). The 6:10 PM CT bar wicked to about 3,532.6, about 0.2 point above the 3,532.4 entry (-$2 gross)."
       }
+    },
+    {
+      "id": "2026-12-31-07",
+      "tradeNumber": 7,
+      "date": "2026-12-31",
+      "entryTimeCT": "9:54 AM CT",
+      "exitTimeCT": "9:55 AM CT",
+      "session": "NY Morning",
+      "symbol": "MGC",
+      "contract": "MGCG7",
+      "direction": "Short",
+      "lots": 1,
+      "playName": "EMA Rollover Short Scalp",
+      "entryPrice": 3588.7,
+      "initialStop": null,
+      "finalStop": null,
+      "targetPrice": null,
+      "exitPrice": 3586.2,
+      "grossPnl": 25.0,
+      "fees": 2.58,
+      "netPnl": 22.42,
+      "rMultiple": null,
+      "outcome": "Win",
+      "fillVerified": true,
+      "images": {
+        "chart": "live-journal/trade-007-chart.png"
+      },
+      "thesis": "Gold had been rejected at 1H supply and the overnight high, and I saw the EMAs falling and about to cross, so I took a short. My limit order sold 1 MGC at 3,588.7 at 9:54 AM CT, and I covered with a limit at 3,586.2 at 9:55 AM CT. I made a few bucks in about a minute. Price kept slipping after I got out, so once again I exited early.",
+      "tomNotes": "What happened: this was my first trade of the Dec 31 morning, outside the no-trade windows (07:20–07:50, 08:30–09:00 and 15:00–16:00 CT). My last loss was Trade #4 on Dec 30 at 5:55 PM CT, about 16 hours earlier, so the 15-minute cooldown had long passed. The Dec 31 CME session had been −$4.74 after last evening's three trades; this +$22.42 brought the session to +$17.68 across four trades. Confirmations: at 9:05 AM CT, gold wicked up to about 3,606.1, above 1H supply (3,600.1) and ONH (3,603.2), and rejected. The bounce at 9:25 AM CT made a lower high near 3,598.5. The chart also marked an earlier bearish CHoCH on the 8:50 AM CT drop. The 9 EMA was falling toward the 21 EMA, and I sold at 3,588.7 below both EMAs, just before the 9 EMA crossed under the 21 EMA. Warnings: price was still well above the rising session VWAP (about 3,572), so this short was counter-VWAP. The 9:56 AM CT HUD showed holiday / thin tape, with volume at 0.7x the 3-bar average. Its confirmation line still read waiting (need LH / BoS↓ / VWAP−) and counter-VWAP, and its risk fit read ENTER DEEPER (mid @ 3,606.1) | Stop 3,612.6 (28.2 pts = $285/L), above the $85 per lot cap shown on the HUD. Exit: I covered after 1 minute for 2.5 points (+$25.00 gross, +$22.42 net). By the 9:56 AM CT screenshot, price had fallen to 3,585.0, another 1.2 points ($12) below my exit. Holding to 1H SH 3,585.7 would have added 0.5 point ($5); that level was already passed by the screenshot. ORH 3,580.6 (5.6 points, $56 more) and 80% RNG 3,571.9 (14.3 points, $143 more) had not been reached, so those amounts are hypothetical. No stop or target is recorded in the fills. Lesson: the EMAs and the rejection gave me a short, but I covered within a minute again. Next time, decide on the exit before entering. Question for Tom: when I short a rollover like this while price is still above VWAP, is it reasonable to take profit quickly because of the thin holiday tape, or should I hold toward ORH?",
+      "fillSource": "NinjaTrader fills_2026-12-31.csv (account 2209011): Sell 1 MGC FEB27 @ 3588.7 at 09:54:51 CT, Buy 1 @ 3586.2 at 09:55:51 CT",
+      "feesNote": "Fees confirmed by NinjaTrader statement.",
+      "openExcursion": {
+        "openProfitUsd": 25,
+        "openLossUsd": null,
+        "approximate": true,
+        "basis": "gross, before fees",
+        "note": "Approximate, from the 5-minute chart screenshot. Open profit was at least the 2.5 points taken at the exit (+$25 gross). The 1-minute hold spanned the end of the 9:50 AM CT bar and the start of the 9:55 AM CT bar; the order of moves within those bars is not readable, so open loss is not recorded."
+      }
     }
   ],
   "accountStats": {
@@ -241,8 +279,8 @@
       "amount": 839.38,
       "balanceAfter": 1000.0
     },
-    "currentBalance": 822.1,
-    "currentNote": "NinjaTrader account summary, flat, Dec 30, 2026.",
+    "currentBalance": 844.52,
+    "currentNote": "Calculated: NinjaTrader balance of $822.10 on Dec 30, 2026 plus Trade #7 net P&L of $22.42 on Dec 31, 2026.",
     "feesNote": "Fees confirmed by NinjaTrader statement."
   }
 }
