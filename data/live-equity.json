@@ -1,0 +1,123 @@
+{
+  "basis": "Cumulative trading P&L, net of fees, starting at $0. Deposits are marked, not counted as P&L.",
+  "intradaySource": "Yahoo Finance GC=F 1-minute bars were unavailable, so open profit and open loss are approximate readings from the 5-minute chart screenshots. The order of the high and the low inside a trade is not drawn.",
+  "feesNote": "Fees confirmed by NinjaTrader statement.",
+  "account": {
+    "startBalance": 227.2,
+    "startNote": "Balance before Trade #1: the Dec 28 balance of $160.62 plus the $66.58 lost on Trade #1.",
+    "deposit": {
+      "date": "2026-12-29",
+      "amount": 839.38,
+      "balanceAfter": 1000.0,
+      "afterTradeNumber": 1
+    },
+    "currentBalance": 822.1,
+    "currentNote": "NinjaTrader account summary, flat, Dec 30, 2026.",
+    "feesNote": "Fees confirmed by NinjaTrader statement."
+  },
+  "largestLiveDrawdown": {
+    "amount": 295.74,
+    "peak": 0.0,
+    "trough": -295.74,
+    "tradeNumber": 4,
+    "approximate": true
+  },
+  "trades": [
+    {
+      "tradeNumber": 1,
+      "id": "2026-12-27-01",
+      "date": "2026-12-27",
+      "entryTimeCT": "10:37 PM CT",
+      "exitTimeCT": "10:40 PM CT",
+      "direction": "Short",
+      "outcome": "Loss",
+      "netPnl": -66.58,
+      "equityBefore": 0.0,
+      "closedEquity": -66.58,
+      "openProfitUsd": 0,
+      "openLossUsd": -64,
+      "approximate": true,
+      "excursionNote": "Approximate, from the 5-minute chart screenshot. The short was filled into rising bars and stopped at 3,623.1, 6.4 points against the entry (-$64 gross). No favorable move is visible during the hold."
+    },
+    {
+      "tradeNumber": 2,
+      "id": "2026-12-30-02",
+      "date": "2026-12-30",
+      "entryTimeCT": "8:51 AM CT",
+      "exitTimeCT": "8:53 AM CT",
+      "direction": "Short",
+      "outcome": "Loss",
+      "netPnl": -66.58,
+      "equityBefore": -66.58,
+      "closedEquity": -133.16,
+      "openProfitUsd": 0,
+      "openLossUsd": -64,
+      "approximate": true,
+      "excursionNote": "Approximate, from the 5-minute chart screenshot. The short was covered at 3,565.3, 6.4 points against the entry (-$64 gross). The bounce topped near 3,570 after the exit, so that high is not counted as open loss."
+    },
+    {
+      "tradeNumber": 3,
+      "id": "2026-12-30-03",
+      "date": "2026-12-30",
+      "entryTimeCT": "9:49 AM CT",
+      "exitTimeCT": "10:10 AM CT",
+      "direction": "Long",
+      "outcome": "Loss",
+      "netPnl": -106.58,
+      "equityBefore": -133.16,
+      "closedEquity": -239.74,
+      "openProfitUsd": 0,
+      "openLossUsd": -104,
+      "approximate": true,
+      "excursionNote": "Approximate, from the 5-minute chart screenshot. The long was closed at 3,541.1, 10.4 points against the entry (-$104 gross). The 10:10 AM CT bar later wicked to about 3,537.6, but it is not clear that happened before the exit."
+    },
+    {
+      "tradeNumber": 4,
+      "id": "2026-12-30-04",
+      "date": "2026-12-30",
+      "entryTimeCT": "5:39 PM CT",
+      "exitTimeCT": "5:55 PM CT",
+      "direction": "Long",
+      "outcome": "Loss",
+      "netPnl": -33.58,
+      "equityBefore": -239.74,
+      "closedEquity": -273.32,
+      "openProfitUsd": 8,
+      "openLossUsd": -56,
+      "approximate": true,
+      "excursionNote": "Approximate, from the 5-minute chart screenshot. The 5:40 PM CT bar reached about 3,533.4, about 0.8 point in favor (+$8 gross). The 5:50 PM CT bar wicked to about 3,527.0, about 5.6 points against (-$56 gross), before the exit at 3,529.5."
+    },
+    {
+      "tradeNumber": 5,
+      "id": "2026-12-30-05",
+      "date": "2026-12-30",
+      "entryTimeCT": "5:57 PM CT",
+      "exitTimeCT": "6:00 PM CT",
+      "direction": "Short",
+      "outcome": "Win",
+      "netPnl": 18.42,
+      "equityBefore": -273.32,
+      "closedEquity": -254.9,
+      "openProfitUsd": 21,
+      "openLossUsd": null,
+      "approximate": true,
+      "excursionNote": "Approximate, from the 5-minute chart screenshot. Open profit was at least the 2.1 points taken at the exit (+$21 gross). The 6:00 PM CT bar fell to 3,528.2, but that was after the 6:00:44 PM CT exit. Any open loss before the drop is not readable."
+    },
+    {
+      "tradeNumber": 6,
+      "id": "2026-12-30-06",
+      "date": "2026-12-30",
+      "entryTimeCT": "6:11 PM CT",
+      "exitTimeCT": "6:12 PM CT",
+      "direction": "Short",
+      "outcome": "Win",
+      "netPnl": 10.42,
+      "equityBefore": -254.9,
+      "closedEquity": -244.48,
+      "openProfitUsd": 13,
+      "openLossUsd": -2,
+      "approximate": true,
+      "excursionNote": "Approximate, from the 5-minute chart screenshot. Open profit was at least the 1.3 points taken at the exit (+$13 gross). The 6:10 PM CT bar wicked to about 3,532.6, about 0.2 point above the 3,532.4 entry (-$2 gross)."
+    }
+  ]
+}

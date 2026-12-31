@@ -1343,6 +1343,32 @@ UoX23edaaeicteQVXdTjEr/CDk3upI7SR8XS8oQESRh4cARS8CychPvL4ngRYjhGuCCcNSLTdaPkRLKv
 NwarjsO/O2jeSotE1qboRNudVL2V00eO3IIa9EP//V4Mg9TWyh3Zs3V11I8cdStykWWN7ZmDxYnk5hBZXkW6iktZ2+fYCYb0yBYyEvGPyc+R9fhMMx3q\
 0kynNumRlX6pYtEhG0jLYu8uL5lkV771I3qdsiuM0tHQY0DkOhlxeBAZ3e2x674SHNkLJ+ts36ksPTE6DwWmH198poq5jSMdsr0opnTxJsKo1W6LMtOq\
 O0FxTFa/YjNrdEaz4sPLHKtkB7NaueaAt3keqOzayV+27qn+F0z2WMkA") format("woff2")}
+
+/* ---------- live equity curve ---------- */
+.curve-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px 12px}
+.curve-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px}
+.curve-title{font-size:15.5px;font-weight:600;color:var(--ink-2)}
+.curve-ret{font-size:22px;font-weight:700}
+.curve-sub{font-size:14.5px;color:var(--ink-2);margin-top:3px}
+.curve-sub b{font-weight:700}
+.canvas-wrap{position:relative;height:350px}
+.canvas-wrap canvas{display:block;width:100%;height:100%;border-radius:6px}
+.curve-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:14px;color:var(--ink-2)}
+.curve-key span{display:inline-flex;align-items:center;gap:7px}
+.curve-key svg{flex:none}
+.curve-key-note{color:var(--ink-3);margin-left:auto}
+.tip{position:absolute;left:0;top:0;pointer-events:none;opacity:0;background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--ink);box-shadow:0 10px 24px -12px rgba(18,35,58,.45);white-space:nowrap;transition:opacity .12s;z-index:3}
+.tip-v{font-size:17px;font-weight:700}
+.tip-d{font-size:14px;color:var(--ink-2);margin-top:2px}
+.tip-d b{font-weight:600}
+.acct-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.acct-stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.acct-stat .k{font-size:13.5px;color:var(--ink-3)}
+.acct-stat .v{font-size:20px;font-weight:700;margin-top:2px}
+.acct-stat .n{font-size:13px;color:var(--ink-3);margin-top:3px;line-height:1.4}
+@media(max-width:820px){.acct-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.curve-box{padding:16px 14px 10px}.canvas-wrap{height:280px}.curve-key-note{margin-left:0;flex-basis:100%}}
+
 </style>
 <style>
 /* Live trade journal: same mountain-morning light theme as the coaching record (/tom). */
@@ -1658,6 +1684,38 @@ footer{background:#FFFFFF;padding:22px 0 46px}
   <div id="loadErr" class="load-err" hidden>The trade data could not be loaded right now. Please refresh in a moment.</div>
 
   <div class="headline" id="headline" aria-label="Live journal summary"></div>
+
+
+  <section id="curve-sec">
+    <div class="sec-head">
+      <div class="eyebrow">Result</div>
+      <h2>Live equity, trade by trade</h2>
+    </div>
+    <div class="curve-box">
+      <div class="curve-top">
+        <div>
+          <div class="curve-title">Cumulative trading P&amp;L, net of fees, with the open profit and open loss inside each trade</div>
+          <div class="curve-sub" id="curveDD"></div>
+        </div>
+        <div class="curve-ret" id="curveRet">—</div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="curve" role="img" tabindex="0" aria-label="Line chart of cumulative trading profit and loss after each live trade, with the approximate open profit and open loss during each trade. The same figures follow in a table."></canvas>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="curve-key" aria-hidden="true">
+        <span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="#0AAC23"/></svg>Winning trade</span>
+        <span><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 .6 13.4 7 7 13.4.6 7z" fill="#DC3C3D"/></svg>Losing trade</span>
+        <span><svg width="22" height="14" viewBox="0 0 22 14"><path d="M1 7h20" stroke="#1F6FCB" stroke-width="2.5" stroke-linecap="round"/></svg>Closed-trade result</span>
+        <span><svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 1v16M3 1h8M3 17h8" stroke="#1F6FCB" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2"/></svg>Open profit / open loss, approximate</span>
+        <span><svg width="22" height="14" viewBox="0 0 22 14"><rect x="1" y="2" width="20" height="10" rx="2" fill="#F6C9C9" stroke="#DC3C3D" stroke-width="1"/></svg>Drawdown from the high</span>
+        <span><svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 1v16" stroke="#8A6A12" stroke-width="2" stroke-dasharray="2 2"/></svg>Deposit, not P&amp;L</span>
+        <span class="curve-key-note">Each trade is drawn at the same width and time between trades is left out. Point at or tap the chart to read each trade.</span>
+      </div>
+      <div class="acct-stats" id="acctStats"></div>
+      <div id="curveTable" class="sr-only"></div>
+    </div>
+  </section>
 
   <section id="breakdown">
     <div class="sec-head">
@@ -2090,6 +2148,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     renderDates();
     renderHeadline(list);
     renderBreakdown(list);
+    renderEquity();
     setupFilters(list);
     renderFeed();
   }
@@ -2099,7 +2158,273 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     if (d && typeof d === "object") { DATA = d; if (!Array.isArray(DATA.trades)) DATA.trades = []; DATA.trades = DATA.trades.map(normalize); }
     renderAll();
   }).catch(function(){ document.getElementById("loadErr").hidden = false; });
+  fetch("/data/live-equity.json", { cache: "no-cache" }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+    EQ = d; renderEquity();
+  }).catch(function(){ EQ = null; renderEquity(); });
 })();
+
+  /* ---- live equity curve ---- */
+  var EQ = null;
+  function eqMoney(v, d){
+    var n = Number(v); if (!isFinite(n)) return "—";
+    var s = Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+    return (n < 0 ? "-$" : "$") + s;
+  }
+  function eqSigned(v){
+    var n = Number(v); if (!isFinite(n)) return "—";
+    var s = Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    return (n < 0 ? "-$" : n > 0 ? "+$" : "$") + s;
+  }
+  function renderEquity(){
+    var sec = document.getElementById("curve-sec");
+    if (!sec) return;
+    if (!EQ || !Array.isArray(EQ.trades) || !EQ.trades.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    var trades = EQ.trades;
+    var last = trades[trades.length - 1];
+    var ret = document.getElementById("curveRet");
+    ret.textContent = eqSigned(last.closedEquity);
+    ret.className = "curve-ret " + (last.closedEquity > 0 ? "up" : last.closedEquity < 0 ? "down" : "");
+    var dd = EQ.largestLiveDrawdown;
+    var ddEl = document.getElementById("curveDD");
+    if (dd && dd.amount > 0) {
+      ddEl.innerHTML = 'Largest live drawdown <b class="down">-' + eqMoney(dd.amount, 2) + '</b>' +
+        (dd.approximate ? ' (approximate)' : '') + ', during trade ' + dd.tradeNumber +
+        ': from ' + eqSigned(dd.peak) + ' down to ' + eqSigned(dd.trough) + '.';
+    } else ddEl.textContent = "No drawdown from the high so far.";
+
+    var acct = EQ.account || {};
+    var dep = acct.deposit || {};
+    var stats = [
+      {k:"Starting balance", v:eqMoney(acct.startBalance, 2), n:"Before Trade #1 on Dec 27"},
+      {k:"Deposit", v: dep.amount == null ? "—" : "+" + eqMoney(dep.amount, 2), n:"Dec 29, brought the balance to " + eqMoney(dep.balanceAfter, 2) + ". Not trading P&L."},
+      {k:"Trading P&L", v:eqSigned(last.closedEquity), n:"All " + trades.length + " trades, net of fees"},
+      {k:"Current balance", v:eqMoney(acct.currentBalance, 2), n:"NinjaTrader net liquidation, flat"}
+    ];
+    document.getElementById("acctStats").innerHTML = stats.map(function(s){
+      return '<div class="acct-stat"><div class="k">' + s.k + '</div><div class="v">' + s.v + '</div><div class="n">' + s.n + '</div></div>';
+    }).join("");
+
+    var rows = trades.map(function(t){
+      var op = t.openProfitUsd == null ? "not readable" : eqSigned(t.openProfitUsd) + (t.approximate ? " approx." : "");
+      var ol = t.openLossUsd == null ? "not readable" : eqSigned(t.openLossUsd) + (t.approximate ? " approx." : "");
+      return "<tr><td>" + t.tradeNumber + "</td><td>" + t.date + " " + t.entryTimeCT + "</td><td>" + eqSigned(t.netPnl) + "</td><td>" + eqSigned(t.closedEquity) + "</td><td>" + op + "</td><td>" + ol + "</td></tr>";
+    }).join("");
+    document.getElementById("curveTable").innerHTML = '<table><caption>Cumulative trading P&amp;L after each trade, and the approximate open profit and open loss while it was on</caption><thead><tr><th>Trade</th><th>Entered</th><th>Net</th><th>Cumulative</th><th>Open profit</th><th>Open loss</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    drawEquity();
+  }
+
+  var eqPts = [];
+  var eqHov = -1;
+  function drawEquity(){
+    var cv = document.getElementById("curve");
+    if (!cv || !EQ || !EQ.trades || !EQ.trades.length || document.getElementById("curve-sec").hidden) return;
+    var tip = document.getElementById("tip");
+    var ctx = cv.getContext("2d");
+    var K = { grid:"#E4EBF3", axis:"#AEBCCC", text:"#43536C", ink:"#12233A", line:"#1F6FCB",
+              good:"#0AAC23", bad:"#DC3C3D", start:"#43536C", surface:"#FFFFFF",
+              dd:"rgba(220,60,61,.20)", peak:"#8A99AD", dep:"#8A6A12" };
+    var FACE = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+    var W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = K.surface; ctx.fillRect(0, 0, W, H);
+    var pad = { l: W < 520 ? 58 : 70, r: 18, t: 26, b: 40 };
+    var trades = EQ.trades, n = trades.length;
+    var cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    var XL = function(x){ return pad.l + (x / n) * cw; };
+
+    var vals = [0];
+    trades.forEach(function(t){
+      vals.push(t.closedEquity, t.equityBefore);
+      if (t.openProfitUsd != null) vals.push(t.equityBefore + t.openProfitUsd);
+      if (t.openLossUsd != null) vals.push(t.equityBefore + t.openLossUsd);
+    });
+    var dmin = Math.min.apply(null, vals), dmax = Math.max.apply(null, vals);
+    function nice(span){
+      var raw = span / 5, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), q = raw / mag;
+      return (q <= 1 ? 1 : q <= 2 ? 2 : q <= 2.5 ? 2.5 : q <= 5 ? 5 : 10) * mag;
+    }
+    var step = nice((dmax - dmin) || 100);
+    var lo = Math.floor(dmin / step) * step, hi = Math.ceil(dmax / step) * step;
+    if (hi - dmax < step * 0.35) hi += step * 0.45;
+    if (dmin - lo < step * 0.25) lo -= step * 0.35;
+    var Y = function(v){ return pad.t + ch - ((v - lo) / (hi - lo)) * ch; };
+
+    ctx.font = "500 13px " + FACE; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.lineWidth = 1;
+    for (var v = lo; v <= hi + step * 0.001; v += step) {
+      var y = Math.round(Y(v)) + 0.5;
+      ctx.strokeStyle = Math.abs(v) < step * 0.001 ? K.axis : K.grid;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+      ctx.fillStyle = K.text;
+      ctx.fillText((v < 0 ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US"), pad.l - 8, y);
+    }
+
+    /* drawdown shading uses the lowest value shown inside each trade, including approximate open loss */
+    var path = [{x:0, eq:0, low:0}];
+    trades.forEach(function(t, i){
+      var low = t.equityBefore;
+      if (t.openLossUsd != null) low = Math.min(low, t.equityBefore + t.openLossUsd);
+      low = Math.min(low, t.closedEquity);
+      path.push({x:i + 0.5, eq:low, low:low, mid:true, t:t});
+      path.push({x:i + 1, eq:t.closedEquity, low:t.closedEquity, t:t});
+    });
+    var peak = 0;
+    path.forEach(function(p){ if (p.eq > peak && !p.mid) peak = p.eq; p.peak = peak; });
+    // peak should follow closed highs and open profit highs
+    peak = 0;
+    path.forEach(function(p){
+      var hiHere = p.eq;
+      if (p.mid && p.t.openProfitUsd != null) hiHere = Math.max(hiHere, p.t.equityBefore + p.t.openProfitUsd);
+      if (!p.mid && p.eq > peak) peak = p.eq;
+      if (p.mid && hiHere > peak) peak = hiHere;
+      p.peak = Math.max(peak, p.eq);
+    });
+
+    ctx.beginPath();
+    path.forEach(function(p, i){ var x = XL(p.x), yy = Y(p.peak); if (i) ctx.lineTo(x, yy); else ctx.moveTo(x, yy); });
+    for (var j = path.length - 1; j >= 0; j--) ctx.lineTo(XL(path[j].x), Y(path[j].eq));
+    ctx.closePath(); ctx.fillStyle = K.dd; ctx.fill();
+    ctx.strokeStyle = K.peak; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    path.forEach(function(p, i){ var x = XL(p.x), yy = Y(p.peak); if (i) ctx.lineTo(x, yy); else ctx.moveTo(x, yy); });
+    ctx.stroke(); ctx.setLineDash([]);
+
+    /* closed-trade line */
+    ctx.strokeStyle = K.line; ctx.lineWidth = 1.75; ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(XL(0), Y(0));
+    trades.forEach(function(t, i){ ctx.lineTo(XL(i + 1), Y(t.closedEquity)); });
+    ctx.stroke();
+
+    /* approximate open profit / open loss whiskers, centered in each trade */
+    trades.forEach(function(t, i){
+      var x = XL(i + 0.5);
+      var topV = t.equityBefore + (t.openProfitUsd == null ? 0 : t.openProfitUsd);
+      var botV = t.equityBefore + (t.openLossUsd == null ? 0 : t.openLossUsd);
+      if (t.openProfitUsd == null && t.openLossUsd == null) return;
+      topV = Math.max(topV, t.equityBefore, t.closedEquity);
+      botV = Math.min(botV, t.equityBefore, t.closedEquity);
+      ctx.strokeStyle = K.line; ctx.lineWidth = 1.6; ctx.setLineDash([3, 2]);
+      ctx.beginPath(); ctx.moveTo(x, Y(topV)); ctx.lineTo(x, Y(botV)); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(x - 5, Y(topV)); ctx.lineTo(x + 5, Y(topV)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 5, Y(botV)); ctx.lineTo(x + 5, Y(botV)); ctx.stroke();
+    });
+
+    /* deposit marker between the trades named in the data */
+    var dep = (EQ.account || {}).deposit;
+    if (dep && dep.afterTradeNumber) {
+      var dx = XL(dep.afterTradeNumber + 0.0);
+      // place in the gap after that trade's close, which is the boundary
+      dx = XL(dep.afterTradeNumber);
+      ctx.strokeStyle = K.dep; ctx.lineWidth = 1.4; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(dx, pad.t); ctx.lineTo(dx, H - pad.b); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = K.dep; ctx.font = "600 12px " + FACE; ctx.textAlign = "left"; ctx.textBaseline = "top";
+      var dl = "Deposit +" + eqMoney(dep.amount, 2);
+      var dlx = Math.min(dx + 6, W - pad.r - ctx.measureText(dl).width - 2);
+      ctx.fillText(dl, dlx, pad.t + 2);
+      ctx.font = "500 11px " + FACE;
+      ctx.fillText("not P&L", dlx, pad.t + 16);
+    }
+
+    eqPts = [{x: XL(0), y: Y(0), i: 0}];
+    trades.forEach(function(t, i){ eqPts.push({x: XL(i + 1), y: Y(t.closedEquity), i: i + 1, t: t}); });
+
+    /* x labels: trade numbers */
+    ctx.font = "500 12px " + FACE; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillStyle = K.text;
+    trades.forEach(function(t, i){
+      var x = XL(i + 1);
+      ctx.fillText(String(t.tradeNumber), x, H - pad.b + 8);
+    });
+    ctx.fillText("Start", XL(0), H - pad.b + 8);
+
+    if (eqHov >= 0 && eqPts[eqHov]) {
+      var hx = Math.round(eqPts[eqHov].x) + 0.5;
+      ctx.strokeStyle = K.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(hx, pad.t - 4); ctx.lineTo(hx, H - pad.b); ctx.stroke();
+    }
+
+    function dot(x, y, r){ ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+    function diamond(x, y, r){ ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); ctx.fill(); }
+    eqPts.forEach(function(pt, i){
+      var r = i === eqHov ? 5.5 : 3.5;
+      var lost = i > 0 && pt.t.netPnl < 0;
+      var mark = lost ? diamond : dot, k = lost ? 1.35 : 1;
+      ctx.fillStyle = K.surface; mark(pt.x, pt.y, (r + 2) * k);
+      ctx.fillStyle = i === 0 ? K.start : (lost ? K.bad : K.good);
+      mark(pt.x, pt.y, r * k);
+    });
+
+    if (eqHov < 0 && eqPts.length > 1) {
+      var e = eqPts[eqPts.length - 1];
+      ctx.font = "700 15px " + FACE; ctx.textAlign = "right"; ctx.textBaseline = "bottom"; ctx.fillStyle = K.ink;
+      ctx.fillText(eqSigned(e.t.closedEquity), Math.min(e.x + 2, W - pad.r), e.y - 10);
+    }
+  }
+
+  function eqShow(i){
+    if (!eqPts.length) return;
+    eqHov = Math.max(0, Math.min(eqPts.length - 1, i));
+    drawEquity();
+    var pt = eqPts[eqHov], tip = document.getElementById("tip");
+    tip.textContent = "";
+    function line(klass, text){ var d = document.createElement("div"); d.className = klass; d.textContent = text; return d; }
+    if (!pt.t) {
+      tip.appendChild(line("tip-v", eqSigned(0)));
+      tip.appendChild(line("tip-d", "Start of the live record"));
+    } else {
+      var t = pt.t;
+      tip.appendChild(line("tip-v", eqSigned(t.closedEquity)));
+      tip.appendChild(line("tip-d", "After trade " + t.tradeNumber + ", " + t.entryTimeCT));
+      var d = line("tip-d", "This trade ");
+      var b = document.createElement("b");
+      b.className = t.netPnl > 0 ? "up" : t.netPnl < 0 ? "down" : "";
+      b.textContent = eqSigned(t.netPnl);
+      d.appendChild(b); tip.appendChild(d);
+      if (t.openProfitUsd != null) tip.appendChild(line("tip-d", "Open profit about " + eqSigned(t.openProfitUsd) + " gross, approximate"));
+      if (t.openLossUsd != null) tip.appendChild(line("tip-d", "Open loss about " + eqSigned(t.openLossUsd) + " gross, approximate"));
+    }
+    tip.style.opacity = 1;
+    var cv = document.getElementById("curve");
+    var w = cv.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    if (pt.y - th - 16 >= 0) {
+      tip.style.left = Math.max(4, Math.min(pt.x - tw / 2, w - tw - 4)) + "px";
+      tip.style.top = (pt.y - th - 16) + "px";
+    } else {
+      tip.style.left = (pt.x - tw - 16 >= 4 ? pt.x - tw - 16 : Math.min(pt.x + 16, w - tw - 4)) + "px";
+      tip.style.top = Math.max(4, Math.min(pt.y - th / 2, cv.clientHeight - th - 4)) + "px";
+    }
+  }
+  function eqHide(){ eqHov = -1; var tip = document.getElementById("tip"); if (tip) tip.style.opacity = 0; drawEquity(); }
+  function eqNearest(clientX){
+    var cv = document.getElementById("curve");
+    var r = cv.getBoundingClientRect(), mx = clientX - r.left, best = 0, bd = 1e9;
+    eqPts.forEach(function(pt, i){ var d = Math.abs(pt.x - mx); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  (function bindCurve(){
+    var cv = document.getElementById("curve");
+    if (!cv) return;
+    cv.addEventListener("mousemove", function(e){ var i = eqNearest(e.clientX); if (i !== eqHov) eqShow(i); });
+    cv.addEventListener("mouseleave", eqHide);
+    cv.addEventListener("touchstart", function(e){ eqShow(eqNearest(e.touches[0].clientX)); }, {passive:true});
+    cv.addEventListener("touchmove", function(e){ eqShow(eqNearest(e.touches[0].clientX)); }, {passive:true});
+    cv.addEventListener("keydown", function(e){
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); eqShow((eqHov < 0 ? eqPts.length - 1 : eqHov) + (e.key === "ArrowRight" ? 1 : -1)); }
+      else if (e.key === "Home") { e.preventDefault(); eqShow(0); }
+      else if (e.key === "End") { e.preventDefault(); eqShow(eqPts.length - 1); }
+      else if (e.key === "Escape") eqHide();
+    });
+    cv.addEventListener("focus", function(){ if (eqHov < 0) eqShow(eqPts.length - 1); });
+    cv.addEventListener("blur", eqHide);
+    window.addEventListener("resize", function(){ eqHov = -1; drawEquity(); });
+  })();
+
 </script>
 </body>
 </html>

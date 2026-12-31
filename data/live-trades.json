@@ -1,7 +1,7 @@
 {
   "account": "2209011",
   "started": "2026-12-27",
-  "updatedAt": "2026-12-28T08:36:49-06:00",
+  "updatedAt": "2026-12-30T18:30:57-06:00",
   "trades": [
     {
       "id": "2026-12-27-01",
@@ -33,7 +33,216 @@
       "thesis": "After gold sold off from 3,657 into 1H Demand (3,605.7), price bounced back into the bearish 1H FVG just below 1H SL / ONL (3,621.2). Placed a 1-lot resting sell limit at 3,616.7 near the top of the 1H FVG with an initial stop above 3,621.2 (3,621.5) and a target at 3,608.4 ahead of 1H Demand, anticipating the relief bounce would fail under 1H SL / ONL.",
       "tomNotes": "Filled directly into three straight full-body green 5m bars as volume accelerated (0.6x to 1.5x) and stopped out within 5 minutes after nudging the stop from 3,621.5 to 3,623.1. Price later pushed up to falling VWAP (3,627.1) and 1H Supply (3,630.7) before rejecting cleanly back to 3,610. Question for Tom: how do you decide between a resting limit at an FVG/level vs. waiting for a red rejection close on thin Globex tape, and how would you approach an initial 1H Demand bounce when the full 1H distal stop is wide?",
       "fillSource": "NinjaTrader fills_2026-12-27.csv (account 2209011): Sell 1 MGC FEB27 @ 3616.7 at 22:37:06 CT, Buy 1 @ 3623.1 at 22:40:46 CT",
-      "feesNote": "Fill export reports 0 commission; fees shown are the estimated all-in round-turn cost."
+      "feesNote": "Fees confirmed by NinjaTrader statement.",
+      "openExcursion": {
+        "openProfitUsd": 0,
+        "openLossUsd": -64,
+        "approximate": true,
+        "basis": "gross, before fees",
+        "note": "Approximate, from the 5-minute chart screenshot. The short was filled into rising bars and stopped at 3,623.1, 6.4 points against the entry (-$64 gross). No favorable move is visible during the hold."
+      }
+    },
+    {
+      "id": "2026-12-30-02",
+      "tradeNumber": 2,
+      "date": "2026-12-30",
+      "entryTimeCT": "8:51 AM CT",
+      "exitTimeCT": "8:53 AM CT",
+      "session": "NY Open",
+      "symbol": "MGC",
+      "contract": "MGCG7",
+      "direction": "Short",
+      "lots": 1,
+      "playName": "Unplanned / Impulse Short Into Rally",
+      "entryPrice": 3558.9,
+      "initialStop": null,
+      "finalStop": null,
+      "targetPrice": null,
+      "exitPrice": 3565.3,
+      "grossPnl": -64.0,
+      "fees": 2.58,
+      "netPnl": -66.58,
+      "rMultiple": null,
+      "outcome": "Loss",
+      "fillVerified": true,
+      "images": {
+        "chart": "live-journal/trade-002-chart.png"
+      },
+      "thesis": "I sold 1 MGC at 3,558.9 at 8:51 AM CT, about six minutes after the 8:45 Chicago PMI and inside the 8:30–9:00 NY-open window, instead of waiting a few more minutes. Gold was bouncing hard off the overnight low: price was pushing up through VWAP in full-body green 5m candles, and the 9/21 EMAs were rising, but I didn't check them for direction. I was trading from my phone on the closed Duo screen, got FOMO as price moved, and skipped my checklist. The push kept going and I was out at 3,565.3 at 8:53 AM CT, about two and a half minutes later, just before the bounce topped near 3,570.",
+      "tomNotes": "What happened: the short was filled into a strong green impulse above VWAP with both EMAs rising and stacked up. Price ran to about 3,570 within a few minutes, then reversed and sold off through the morning to the low 3,530s. The morning plan's idea was a short only after a rejection at 3,560.6–3,564.2; this entry was at 3,558.9 while price was still climbing into that area, with no rejection close. The fills export lists no stop or target orders, so the planned stop and target aren't recorded. Lesson: wait for the no-trade window to end, check VWAP and the 9/21 EMAs for direction, and wait for a rejection before fading a move. Question for Tom: when price is driving up into a resistance area like the prior RTH low, what exactly do you want to see before a short is valid, and how do you stay patient on the phone when the move is happening fast?",
+      "fillSource": "NinjaTrader fills_2026-12-30.csv (account 2209011): Sell 1 MGC FEB27 @ 3558.9 at 08:51:07 CT, Buy 1 @ 3565.3 at 08:53:38 CT",
+      "feesNote": "Fees confirmed by NinjaTrader statement.",
+      "openExcursion": {
+        "openProfitUsd": 0,
+        "openLossUsd": -64,
+        "approximate": true,
+        "basis": "gross, before fees",
+        "note": "Approximate, from the 5-minute chart screenshot. The short was covered at 3,565.3, 6.4 points against the entry (-$64 gross). The bounce topped near 3,570 after the exit, so that high is not counted as open loss."
+      }
+    },
+    {
+      "id": "2026-12-30-03",
+      "tradeNumber": 3,
+      "date": "2026-12-30",
+      "entryTimeCT": "9:49 AM CT",
+      "exitTimeCT": "10:10 AM CT",
+      "session": "NY Morning",
+      "symbol": "MGC",
+      "contract": "MGCG7",
+      "direction": "Long",
+      "lots": 1,
+      "playName": "1H Demand Knife-Catch Long",
+      "entryPrice": 3551.5,
+      "initialStop": null,
+      "finalStop": null,
+      "targetPrice": null,
+      "exitPrice": 3541.1,
+      "grossPnl": -104.0,
+      "fees": 2.58,
+      "netPnl": -106.58,
+      "rMultiple": null,
+      "outcome": "Loss",
+      "fillVerified": true,
+      "images": {
+        "chart": "live-journal/trade-003-chart.png"
+      },
+      "thesis": "After the bounce to about 3,570 failed, gold was selling off. I bought 1 MGC at 3,551.5 at 9:49 AM CT in a 1H demand zone, but price was still dropping and it never bounced there; the zone was later cleared from my chart after price shot down through it. I didn't look at the 9/21 EMAs, which were both falling with price below them and below VWAP. I was on my phone on the closed Duo screen and got FOMO as price moved, so I didn't go through my checklist. I closed at 3,541.1 at 10:10 AM CT, right as price broke the 1H swing low at 3,541.4.",
+      "tomNotes": "What happened: the long was taken about 55 minutes after the first loss, against the morning's downtrend. At entry, price was below VWAP and below the falling 9/21 EMAs, making lower highs, and the chart later printed a bearish CHoCH around 3,545. There was no higher low, bullish CHoCH, or rejection close in the demand zone before entry. Price kept falling and broke the 1H SL (3,541.4) around the exit, then continued toward the overnight low near 3,531.8 and below. The loss was 10.4 points ($104 gross), more than the $85 per lot (8.5 point) stop cap. The fills export lists no stop orders, so it isn't recorded whether a stop was working. Lesson: in a demand zone, wait for confirmation that buyers are stepping in before buying, and trade with the direction VWAP and the EMAs show. Question for Tom: once a 1H demand zone is reached in a strong downtrend, what confirmation (HL, CHoCH, rejection close) do you want before a long, and when do you treat the zone as failed?",
+      "fillSource": "NinjaTrader fills_2026-12-30.csv (account 2209011): Buy 1 MGC FEB27 @ 3551.5 at 09:49:01 CT, Sell 1 @ 3541.1 at 10:10:56 CT",
+      "feesNote": "Fees confirmed by NinjaTrader statement.",
+      "openExcursion": {
+        "openProfitUsd": 0,
+        "openLossUsd": -104,
+        "approximate": true,
+        "basis": "gross, before fees",
+        "note": "Approximate, from the 5-minute chart screenshot. The long was closed at 3,541.1, 10.4 points against the entry (-$104 gross). The 10:10 AM CT bar later wicked to about 3,537.6, but it is not clear that happened before the exit."
+      }
+    },
+    {
+      "id": "2026-12-30-04",
+      "tradeNumber": 4,
+      "date": "2026-12-30",
+      "entryTimeCT": "5:39 PM CT",
+      "exitTimeCT": "5:55 PM CT",
+      "session": "Asia / Globex",
+      "symbol": "MGC",
+      "contract": "MGCG7",
+      "direction": "Long",
+      "lots": 1,
+      "playName": "ONL / ORL Long Scalp Into Decline",
+      "entryPrice": 3532.6,
+      "initialStop": null,
+      "finalStop": null,
+      "targetPrice": null,
+      "exitPrice": 3529.5,
+      "grossPnl": -31,
+      "fees": 2.58,
+      "netPnl": -33.58,
+      "rMultiple": null,
+      "outcome": "Loss",
+      "fillVerified": true,
+      "images": {
+        "chart": "live-journal/trade-004-chart.png"
+      },
+      "thesis": "After the evening reopen, I tried to buy a scalp near ONL/ORL at 3,531.8. My limit order filled at 3,532.6 at 5:39 PM CT, while price was coming down in a red 5-minute bar. Price broke below 3,531.8 and kept falling, and I closed at market at 3,529.5 at 5:55 PM CT.",
+      "tomNotes": "What happened: this evening long was a scalp taken just above ONL/ORL (3,531.8), six seconds before the end of the red 5:35 PM CT 5m bar. Price was below the new-session VWAP and below the falling 9 and 21 EMAs. There was no higher low, bullish CHoCH, or bullish rejection close at the level before entry, so it was another attempt to buy while price was still dropping. The next three 5m bars closed lower, breaking below 3,531.8, and the 5:50 PM bar wicked down to about 3,527.0 before bouncing. The bounce closed back below 3,531.8 and below VWAP. Lesson: wait for a completed rejection candle and a higher low before buying support in a downtrend. Question for Tom: at a level like ONL/ORL, what confirmation would you want before buying, and what would make you switch to looking for a short instead?",
+      "fillSource": "NinjaTrader fills_2026-12-30.csv (account 2209011): Buy 1 MGC FEB27 @ 3532.6 at 17:39:54 CT, Sell 1 @ 3529.5 at 17:55:35 CT",
+      "feesNote": "Fees confirmed by NinjaTrader statement.",
+      "openExcursion": {
+        "openProfitUsd": 8,
+        "openLossUsd": -56,
+        "approximate": true,
+        "basis": "gross, before fees",
+        "note": "Approximate, from the 5-minute chart screenshot. The 5:40 PM CT bar reached about 3,533.4, about 0.8 point in favor (+$8 gross). The 5:50 PM CT bar wicked to about 3,527.0, about 5.6 points against (-$56 gross), before the exit at 3,529.5."
+      }
+    },
+    {
+      "id": "2026-12-30-05",
+      "tradeNumber": 5,
+      "date": "2026-12-30",
+      "entryTimeCT": "5:57 PM CT",
+      "exitTimeCT": "6:00 PM CT",
+      "session": "Asia / Globex",
+      "symbol": "MGC",
+      "contract": "MGCG7",
+      "direction": "Short",
+      "lots": 1,
+      "playName": "Breakdown Rebound Short Scalp",
+      "entryPrice": 3532.5,
+      "initialStop": null,
+      "finalStop": null,
+      "targetPrice": null,
+      "exitPrice": 3530.4,
+      "grossPnl": 21,
+      "fees": 2.58,
+      "netPnl": 18.42,
+      "rMultiple": null,
+      "outcome": "Win",
+      "fillVerified": true,
+      "images": {
+        "chart": "live-journal/trade-005-chart.png"
+      },
+      "thesis": "After gold broke below ONL/ORL, I sold a scalp on the bounce back up to that area. My limit order filled at 3,532.5 at 5:57 PM CT, and I covered at 3,530.4 at 6:00 PM CT. The short worked, but I should have held on for longer because price kept dropping.",
+      "tomNotes": "What happened: before this short, the 5:40, 5:45 and 5:50 PM CT 5m bars were red and broke below ONL/ORL (3,531.8). Price was below VWAP and the falling 9 and 21 EMAs, with the 9 EMA below the 21 EMA. The short was a limit sell at 3,532.5 on the rebound to VWAP. The rebound bar had not closed at entry; it closed back at about 3,531.6 at 6:00 PM. I covered after 3 minutes 35 seconds for 2.1 points. By the 6:02 PM CT screenshot, the 6:00 PM bar had fallen to 3,528.2, about 2.2 more points ($22) below my exit. The next lower level, 3,524.7 (1H SL / PDL), had not been reached. No stop or target is recorded in the fills. Lesson: plan the exit before entering and consider holding part of a trade with the trend toward the next level. Question for Tom: when a short has confirmation like this, what would you use as the first target, and how would you trail the rest?",
+      "fillSource": "NinjaTrader fills_2026-12-30.csv (account 2209011): Sell 1 MGC FEB27 @ 3532.5 at 17:57:09 CT, Buy 1 @ 3530.4 at 18:00:44 CT",
+      "feesNote": "Fees confirmed by NinjaTrader statement.",
+      "openExcursion": {
+        "openProfitUsd": 21,
+        "openLossUsd": null,
+        "approximate": true,
+        "basis": "gross, before fees",
+        "note": "Approximate, from the 5-minute chart screenshot. Open profit was at least the 2.1 points taken at the exit (+$21 gross). The 6:00 PM CT bar fell to 3,528.2, but that was after the 6:00:44 PM CT exit. Any open loss before the drop is not readable."
+      }
+    },
+    {
+      "id": "2026-12-30-06",
+      "tradeNumber": 6,
+      "date": "2026-12-30",
+      "entryTimeCT": "6:11 PM CT",
+      "exitTimeCT": "6:12 PM CT",
+      "session": "Asia / Globex",
+      "symbol": "MGC",
+      "contract": "MGCG7",
+      "direction": "Short",
+      "lots": 1,
+      "playName": "ONL / ORL Retest Short Scalp",
+      "entryPrice": 3532.4,
+      "initialStop": null,
+      "finalStop": null,
+      "targetPrice": null,
+      "exitPrice": 3531.1,
+      "grossPnl": 13.0,
+      "fees": 2.58,
+      "netPnl": 10.42,
+      "rMultiple": null,
+      "outcome": "Win",
+      "fillVerified": true,
+      "images": {
+        "chart": "live-journal/trade-006-chart.png"
+      },
+      "thesis": "Gold was still below ONL/ORL after the earlier breakdown, and the bounce had stalled under it. I sold 1 MGC with a limit at 3,532.4 at 6:11 PM CT as price pushed back up to ONL/ORL, and I covered with a limit at 3,531.1 at 6:12 PM CT, 44 seconds later. It was a winner, but I pulled out too early again because price kept falling after I got out.",
+      "tomNotes": "What happened: this short came after 6:00 PM CT, outside the first hour of Globex. It was 16 minutes 15 seconds after the Trade #4 loss at 5:55 PM CT, and the trade right before it, Trade #5, was a win. Price was below the falling VWAP and the falling 9 and 21 EMAs. The 6:05 PM CT bounce stalled below ONL/ORL (3,531.8) and below VWAP, and the short sold the push up to 3,532.4, right at ONL/ORL and under the falling 21 EMA. The 6:10 PM bar wicked up to about 3,532.6 and closed near 3,528.6. I covered at 3,531.1 after 44 seconds for 1.3 points. By the 6:15 PM CT screenshot, price had fallen to about 3,528.1, about 3.0 more points ($30) below my exit. The next lower level, 3,524.7 (1H SL / PDL), had not been reached. No stop or target is recorded in the fills. Lesson: when the short is with the trend at a retest, plan the exit ahead of time and give it room toward the next level instead of covering within a minute. Question for Tom: on a retest short like this, where would you put the first target, and what would tell you to keep holding toward 3,524.7?",
+      "fillSource": "NinjaTrader fills_2026-12-30.csv (account 2209011): Sell 1 MGC FEB27 @ 3532.4 at 18:11:50 CT, Buy 1 @ 3531.1 at 18:12:34 CT",
+      "feesNote": "Fees confirmed by NinjaTrader statement.",
+      "openExcursion": {
+        "openProfitUsd": 13,
+        "openLossUsd": -2,
+        "approximate": true,
+        "basis": "gross, before fees",
+        "note": "Approximate, from the 5-minute chart screenshot. Open profit was at least the 1.3 points taken at the exit (+$13 gross). The 6:10 PM CT bar wicked to about 3,532.6, about 0.2 point above the 3,532.4 entry (-$2 gross)."
+      }
     }
-  ]
+  ],
+  "accountStats": {
+    "startBalance": 227.2,
+    "startNote": "Balance before Trade #1: the Dec 28 balance of $160.62 plus the $66.58 lost on Trade #1.",
+    "deposit": {
+      "date": "2026-12-29",
+      "amount": 839.38,
+      "balanceAfter": 1000.0
+    },
+    "currentBalance": 822.1,
+    "currentNote": "NinjaTrader account summary, flat, Dec 30, 2026.",
+    "feesNote": "Fees confirmed by NinjaTrader statement."
+  }
 }
