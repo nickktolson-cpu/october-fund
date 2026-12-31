@@ -1459,7 +1459,7 @@ section{padding-top:60px}
 .bd table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .bd th,.bd td{padding:10px 20px;text-align:right;font-size:15px;border-top:1px solid var(--line-soft)}
 .bd th{background:var(--tint);font-size:13.5px;font-weight:600;color:var(--ink-3);border-top:1px solid var(--line)}
-.bd th:first-child,.bd td:first-child{text-align:left;font-weight:600;color:var(--ink)}
+.bd th:first-child,.bd td:first-child,.bd tbody th{text-align:left;font-weight:600;color:var(--ink)}
 .bd td{color:var(--ink-2)}
 .bd td:first-child{white-space:nowrap}
 .bd td.net{font-weight:700}
@@ -1585,6 +1585,41 @@ footer{background:#FFFFFF;padding:22px 0 46px}
   .bd th,.bd td{padding:9px 12px;font-size:14px}
   .empty{padding:26px 18px}
 }
+
+/* ---- polish: numbers never break after the sign; tables stay readable on phones ---- */
+.nw,.hl-val,.hm-val,.c-net,.c-net .v,.ex .v,.acct-stat .v,.curve-ret,.tip,.plan b,.bd td,.bd tbody th{font-variant-numeric:tabular-nums}
+.nw,.hl-val>span,.hm-val,.c-net .v,.c-net .r,.ex .v,.acct-stat .v,.curve-ret,.tip,.tip-v,.tip-d,.plan span,.bd td,.bd th{white-space:nowrap}
+.hl-val{white-space:normal}
+.bd td:first-child,.bd tbody th{white-space:normal}
+.bd-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bd-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.bd table{min-width:440px}
+.bd tbody th{padding:10px 20px;font-size:15px;border-top:1px solid var(--line-soft);font-weight:600}
+.headline-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.hm{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;display:flex;flex-direction:column;gap:1px}
+.hm-label{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.hm-val{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.hm-note{font-size:13px;color:var(--ink-3)}
+.sr-only{clip-path:inset(50%);contain:strict}
+#curveTable table{white-space:nowrap}
+@media(max-width:1099px){.headline-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .headline-more{gap:12px}
+  .hm{padding:10px 12px}
+  .hm-val{font-size:20px}
+  .hl-val{font-size:27px}
+  .bd th,.bd td,.bd tbody th{padding:9px 6px;font-size:13.5px}
+  .bd th:first-child,.bd tbody th{padding-left:12px}
+  .bd th:last-child,.bd td:last-child{padding-right:12px}
+  .bd table{min-width:0}
+  .bd th:first-child,.bd tbody th{width:34%}
+  .nav-links a[href="/live.html"]{display:none}
+  .nav-in{gap:10px}
+  .curve-top{gap:12px}
+  .curve-top>div:first-child{flex:1 1 auto;min-width:0}
+  .curve-ret{flex:none}
+}
+@media(max-width:380px){.headline-more{grid-template-columns:1fr}.hl-val{font-size:25px}}
 @media print{.nav{position:static}.scene,.foot-scene{display:none}.filters{display:none}body,.hero{background:#fff}}
 </style>
 </head>
@@ -1684,6 +1719,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
   <div id="loadErr" class="load-err" hidden>The trade data could not be loaded right now. Please refresh in a moment.</div>
 
   <div class="headline" id="headline" aria-label="Live journal summary"></div>
+  <div class="headline-more" id="headlineMore" aria-label="More live journal figures" hidden></div>
 
 
   <section id="curve-sec">
@@ -1721,22 +1757,26 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     <div class="sec-head">
       <div class="eyebrow">Breakdown</div>
       <h2>Results by play and by session</h2>
-      <p class="sec-note">Grouped from the trades below, net of commissions. Average R uses only trades where a stop was recorded.</p>
+      <p class="sec-note">Grouped from the trades below, net of commissions and fees, sorted by net P&amp;L. Average R uses only trades where a stop was recorded.</p>
     </div>
     <div class="bd-grid">
       <div class="bd">
         <h3>By play</h3>
+        <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by play">
         <table>
-          <thead><tr><th>Play</th><th>Trades</th><th>Win rate</th><th>Net P&amp;L</th><th>Avg R</th></tr></thead>
+          <thead><tr><th scope="col">Play</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg R</th></tr></thead>
           <tbody id="byPlay"></tbody>
         </table>
+        </div>
       </div>
       <div class="bd">
         <h3>By session</h3>
+        <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by session">
         <table>
-          <thead><tr><th>Session</th><th>Trades</th><th>Win rate</th><th>Net P&amp;L</th><th>Avg R</th></tr></thead>
+          <thead><tr><th scope="col">Session</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg R</th></tr></thead>
           <tbody id="bySession"></tbody>
         </table>
+        </div>
       </div>
     </div>
   </section>
@@ -1874,6 +1914,13 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     if (/^(https?:)?\/\//.test(p) || p.charAt(0) === "/") return p;
     return "/" + p.replace(/^\.?\//, "");
   }
+  function chartWord(label){ return /chart$/i.test(label) ? label.toLowerCase() : label.toLowerCase() + " chart"; }
+  function capText(label){ return (/chart$/i.test(label) ? label : label + " chart") + " · click or tap to enlarge"; }
+  /* Cards show a compressed copy from /live-journal/web/; the zoom view loads the full-size original. */
+  function webSrc(src){
+    var m = String(src || "").match(/^(.*\/live-journal\/)([^\/]+)\.(png|jpe?g)$/i);
+    return m ? m[1] + "web/" + m[2] + ".webp" : src;
+  }
   function imagesOf(t){
     var im = t.images || {}, out = [];
     if (typeof im === "string") { out.push({key:"chart", label:"Chart", src:imgUrl(im)}); return out; }
@@ -1933,7 +1980,10 @@ footer{background:#FFFFFF;padding:22px 0 46px}
       avgLoss: losses.length ? -gl / losses.length : null,
       pf: losses.length ? gw / gl : null,
       avgR: rs.length ? rs.reduce(function(a,b){ return a + b; }, 0) / rs.length : null,
-      rCount: rs.length
+      rCount: rs.length,
+      largestWin: wins.length ? Math.max.apply(null, wins) : null,
+      largestLoss: losses.length ? Math.min.apply(null, losses) : null,
+      avgTrade: c.length ? net / c.length : null
     };
   }
   function renderHeadline(list){
@@ -1948,14 +1998,28 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     document.getElementById("headline").innerHTML = tiles.map(function(t){
       return '<div class="hl"><div class="hl-label">' + t.l + '</div><div class="hl-val">' + t.v + '</div><div class="hl-note">' + t.n + '</div></div>';
     }).join("");
+    var more = document.getElementById("headlineMore");
+    if (more) {
+      var acct = DATA.accountStats || {};
+      var extra = [
+        { l:"Largest win", v: s.largestWin === null ? "—" : '<span class="up">' + money(s.largestWin, true) + '</span>', n:"Best single trade, net" },
+        { l:"Largest loss", v: s.largestLoss === null ? "—" : '<span class="down">' + money(s.largestLoss, true) + '</span>', n:"Worst single trade, net" },
+        { l:"Average trade", v: s.avgTrade === null ? "—" : '<span class="' + cls(s.avgTrade) + '">' + money(s.avgTrade, true) + '</span>', n:"Net P&amp;L ÷ closed trades" },
+        { l:"Current balance", v: num(acct.currentBalance) === null ? "—" : money(acct.currentBalance), n:"NinjaTrader net liquidation" }
+      ];
+      more.hidden = !s.n;
+      more.innerHTML = extra.map(function(t){
+        return '<div class="hm"><span class="hm-label">' + t.l + '</span><span class="hm-val">' + t.v + '</span><span class="hm-note">' + t.n + '</span></div>';
+      }).join("");
+    }
   }
   function groupRows(list, keyFn, order){
     var groups = {};
     list.forEach(function(t){ var k = keyFn(t); (groups[k] = groups[k] || []).push(t); });
     var keys = Object.keys(groups);
     keys.sort(function(a, b){
-      if (order) { var ia = order.indexOf(a), ib = order.indexOf(b); if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib); }
-      return groups[b].length - groups[a].length || a.localeCompare(b);
+      var na = summarize(groups[a]).net, nb = summarize(groups[b]).net;
+      return nb - na || groups[b].length - groups[a].length || a.localeCompare(b);
     });
     return keys.map(function(k){ return { key:k, s:summarize(groups[k]) }; });
   }
@@ -1965,7 +2029,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
       if (!rows.length) { el.innerHTML = '<tr class="empty-row"><td colspan="5">' + emptyText + '</td></tr>'; return; }
       el.innerHTML = rows.map(function(r){
         var s = r.s;
-        return '<tr><td>' + esc(r.key) + '</td><td>' + s.n + '</td><td>' + (s.n ? pct(s.wins, s.n) : "—") + '</td><td class="net ' + cls(s.net) + '">' + (s.n ? money(s.net, true) : "—") + '</td><td>' + (s.avgR === null ? "—" : rfmt(s.avgR)) + '</td></tr>';
+        return '<tr><th scope="row">' + esc(r.key) + '</th><td>' + s.n + '</td><td>' + (s.n ? pct(s.wins, s.n) : "—") + '</td><td class="net ' + cls(s.net) + '">' + (s.n ? money(s.net, true) : "—") + '</td><td>' + (s.avgR === null ? "—" : rfmt(s.avgR)) + '</td></tr>';
       }).join("");
     }
     var c = closed(list);
@@ -1984,9 +2048,13 @@ footer{background:#FFFFFF;padding:22px 0 46px}
   }
   function setupFilters(list){
     fillSelect("fPlay", uniq(list.map(function(t){ return (t.play || "").trim(); })).sort(), "All plays");
-    var syms = uniq(["MGC", "MNQ"].concat(list.map(function(t){ return (t.symbol || "").toUpperCase(); })));
+    /* Only offer values that occur in the journal, so no filter leads to an empty list by itself. */
+    var syms = uniq(list.map(function(t){ return (t.symbol || "").toUpperCase(); })).sort();
+    if (!syms.length) syms = ["MGC", "MNQ"];
     fillSelect("fSym", syms, "All symbols");
-    fillSelect("fSess", uniq(SESSIONS.concat(list.map(sessionOf))), "All sessions");
+    var sess = uniq(list.map(sessionOf));
+    sess.sort(function(a, b){ var ia = SESSIONS.indexOf(a), ib = SESSIONS.indexOf(b); return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b); });
+    fillSelect("fSess", sess.length ? sess : SESSIONS, "All sessions");
     document.getElementById("fPlay").onchange = function(){ state.play = this.value; renderFeed(); };
     document.getElementById("fSym").onchange = function(){ state.symbol = this.value; renderFeed(); };
     document.getElementById("fSess").onchange = function(){ state.session = this.value; renderFeed(); };
@@ -2025,7 +2093,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     var r = rOf(t);
     var exec = [
       ["Entry", px(t.entry)], ["Exit", px(t.exit)], ["Lots", num(t.lots) === null ? "—" : String(t.lots)],
-      ["Gross", money(t.gross, true)], ["Fees", money(t.fees)],
+      ["Gross", '<span class="' + cls(t.gross) + '">' + money(t.gross, true) + '</span>'], ["Fees", money(t.fees)],
       ['Net P&amp;L', '<span class="' + cls(t.net) + '">' + money(t.net, true) + '</span>'],
       ["R-multiple", r === null ? "—" : rfmt(r)]
     ];
@@ -2033,8 +2101,8 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     if (!imgs.length) chart = '<div class="no-shot">No chart image attached yet.</div>';
     else {
       chart = (imgs.length > 1 ? '<div class="chart-tabs" role="group" aria-label="Chart view">' + imgs.map(function(im, k){ return '<button type="button" data-img="' + k + '" aria-pressed="' + (k === 0) + '">' + esc(im.label) + '</button>'; }).join("") + '</div>' : "") +
-        '<button type="button" class="shot" data-open="0" aria-label="Enlarge chart"><img src="' + esc(imgs[0].src) + '" alt="' + esc((t.play || "Trade") + " chart, " + imgs[0].label) + '" loading="lazy"></button>' +
-        '<div class="shot-cap">' + esc(imgs[0].label) + ' chart · click to enlarge</div>';
+        '<button type="button" class="shot" data-open="0" aria-label="Enlarge chart"><img src="' + esc(webSrc(imgs[0].src)) + '" data-full="' + esc(imgs[0].src) + '" alt="' + esc("Trade #" + n + ", " + (t.play || "trade") + ", " + chartWord(imgs[0].label)) + '" loading="lazy" decoding="async"></button>' +
+        '<div class="shot-cap">' + esc(capText(imgs[0].label)) + '</div>';
     }
     var plan = [];
     var moved = num(t.finalStop) !== null && num(t.stop) !== null && num(t.finalStop) !== num(t.stop);
@@ -2063,6 +2131,10 @@ footer{background:#FFFFFF;padding:22px 0 46px}
         '</div></div></article>';
   }
 
+  document.addEventListener("error", function(e){
+    var im = e.target;
+    if (im && im.tagName === "IMG" && im.getAttribute("data-full") && im.getAttribute("src") !== im.getAttribute("data-full")) im.src = im.getAttribute("data-full");
+  }, true);
   var feedTrades = [];
   function renderFeed(){
     var all = (DATA.trades || []).slice();
@@ -2098,8 +2170,8 @@ footer{background:#FFFFFF;padding:22px 0 46px}
         b.onclick = function(){
           cur = Number(b.getAttribute("data-img"));
           Array.prototype.forEach.call(card.querySelectorAll(".chart-tabs button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-          img.src = imgs[cur].src; img.alt = (t.play || "Trade") + " chart, " + imgs[cur].label;
-          cap.textContent = imgs[cur].label + " chart · click to enlarge";
+          img.src = webSrc(imgs[cur].src); img.setAttribute("data-full", imgs[cur].src); img.alt = "Trade #" + t.number + ", " + (t.play || "trade") + ", " + chartWord(imgs[cur].label);
+          cap.textContent = capText(imgs[cur].label);
         };
       });
       if (open) open.onclick = function(){ openLb(t, imgs, cur, open); };
@@ -2165,16 +2237,18 @@ footer{background:#FFFFFF;padding:22px 0 46px}
 
   /* ---- live equity curve ---- */
   var EQ = null;
+  /* One money format for the whole page: U+2212 minus, e.g. "−$106.58", "+$18.42". */
   function eqMoney(v, d){
     var n = Number(v); if (!isFinite(n)) return "—";
     var s = Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
-    return (n < 0 ? "-$" : "$") + s;
+    return (n < 0 ? "−$" : "$") + s;
   }
   function eqSigned(v){
     var n = Number(v); if (!isFinite(n)) return "—";
-    var s = Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    return (n < 0 ? "-$" : n > 0 ? "+$" : "$") + s;
+    var t = Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    return (n < 0 ? "−$" : n > 0 ? "+$" : "$") + t;
   }
+  function eqCls(v){ var n = Number(v); return !isFinite(n) || n === 0 ? "" : n > 0 ? "up" : "down"; }
   function renderEquity(){
     var sec = document.getElementById("curve-sec");
     if (!sec) return;
@@ -2188,21 +2262,21 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     var dd = EQ.largestLiveDrawdown;
     var ddEl = document.getElementById("curveDD");
     if (dd && dd.amount > 0) {
-      ddEl.innerHTML = 'Largest live drawdown <b class="down">-' + eqMoney(dd.amount, 2) + '</b>' +
+      ddEl.innerHTML = 'Largest live drawdown <b class="down nw">−' + eqMoney(dd.amount, 2) + '</b>' +
         (dd.approximate ? ' (approximate)' : '') + ', during trade ' + dd.tradeNumber +
-        ': from ' + eqSigned(dd.peak) + ' down to ' + eqSigned(dd.trough) + '.';
+        ': from <span class="nw">' + eqSigned(dd.peak) + '</span> down to <span class="nw down">' + eqSigned(dd.trough) + '</span>.';
     } else ddEl.textContent = "No drawdown from the high so far.";
 
     var acct = EQ.account || {};
     var dep = acct.deposit || {};
     var stats = [
       {k:"Starting balance", v:eqMoney(acct.startBalance, 2), n:"Before Trade #1 on Dec 27"},
-      {k:"Deposit", v: dep.amount == null ? "—" : "+" + eqMoney(dep.amount, 2), n:"Dec 29, brought the balance to " + eqMoney(dep.balanceAfter, 2) + ". Not trading P&L."},
-      {k:"Trading P&L", v:eqSigned(last.closedEquity), n:"All " + trades.length + " trades, net of fees"},
+      {k:"Deposit", v: dep.amount == null ? "—" : "+" + eqMoney(dep.amount, 2), c:"",  n:"Dec 29, brought the balance to " + eqMoney(dep.balanceAfter, 2) + ". Not trading P&L."},
+      {k:"Trading P&L", v:eqSigned(last.closedEquity), c:eqCls(last.closedEquity), n:"All " + trades.length + " trades, net of fees"},
       {k:"Current balance", v:eqMoney(acct.currentBalance, 2), n:"NinjaTrader net liquidation, flat"}
     ];
     document.getElementById("acctStats").innerHTML = stats.map(function(s){
-      return '<div class="acct-stat"><div class="k">' + s.k + '</div><div class="v">' + s.v + '</div><div class="n">' + s.n + '</div></div>';
+      return '<div class="acct-stat"><div class="k">' + s.k + '</div><div class="v ' + (s.c || "") + '">' + s.v + '</div><div class="n">' + s.n + '</div></div>';
     }).join("");
 
     var rows = trades.map(function(t){
@@ -2259,7 +2333,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
       ctx.strokeStyle = Math.abs(v) < step * 0.001 ? K.axis : K.grid;
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
       ctx.fillStyle = K.text;
-      ctx.fillText((v < 0 ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US"), pad.l - 8, y);
+      ctx.fillText((v < 0 ? "−$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US"), pad.l - 8, y);
     }
 
     /* drawdown shading uses the lowest value shown inside each trade, including approximate open loss */
