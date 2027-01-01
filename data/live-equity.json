@@ -11,8 +11,8 @@
       "balanceAfter": 1000.0,
       "afterTradeNumber": 1
     },
-    "currentBalance": 844.52,
-    "currentNote": "Calculated: NinjaTrader balance of $822.10 on Dec 30, 2026 plus Trade #7 net P&L of $22.42 on Dec 31, 2026.",
+    "currentBalance": 873.36,
+    "currentNote": "Calculated: NinjaTrader balance of $822.10 on Dec 30, 2026 plus Trade #7 net P&L of $22.42 and Trade #8 net P&L of $28.84 on Dec 31, 2026.",
     "feesNote": "Fees confirmed by NinjaTrader statement."
   },
   "largestLiveDrawdown": {
@@ -134,6 +134,22 @@
       "openLossUsd": null,
       "approximate": true,
       "excursionNote": "Approximate, from the 5-minute chart screenshot. Open profit was at least the 2.5 points taken at the exit (+$25 gross). The 1-minute hold spanned the end of the 9:50 AM CT bar and the start of the 9:55 AM CT bar; the order of moves within those bars is not readable, so open loss is not recorded."
+    },
+    {
+      "tradeNumber": 8,
+      "id": "2026-12-31-08",
+      "date": "2026-12-31",
+      "entryTimeCT": "12:25 PM CT",
+      "exitTimeCT": "12:30 PM CT",
+      "direction": "Short",
+      "outcome": "Win",
+      "netPnl": 28.84,
+      "equityBefore": -222.06,
+      "closedEquity": -193.22,
+      "openProfitUsd": null,
+      "openLossUsd": null,
+      "approximate": false,
+      "excursionNote": null
     }
   ]
 }

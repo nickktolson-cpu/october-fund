@@ -1,7 +1,7 @@
 {
   "account": "Live account",
   "started": "2026-12-27",
-  "updatedAt": "2026-12-31T23:45:41-06:00",
+  "updatedAt": "2027-01-01T08:39:00-06:00",
   "trades": [
     {
       "id": "2026-12-27-01",
@@ -269,6 +269,36 @@
         "basis": "gross, before fees",
         "note": "Approximate, from the 5-minute chart screenshot. Open profit was at least the 2.5 points taken at the exit (+$25 gross). The 1-minute hold spanned the end of the 9:50 AM CT bar and the start of the 9:55 AM CT bar; the order of moves within those bars is not readable, so open loss is not recorded."
       }
+    },
+    {
+      "id": "2026-12-31-08",
+      "tradeNumber": 8,
+      "date": "2026-12-31",
+      "entryTimeCT": "12:25 PM CT",
+      "exitTimeCT": "12:30 PM CT",
+      "session": "NY Afternoon",
+      "symbol": "MGC",
+      "contract": "MGCG7",
+      "direction": "Short",
+      "lots": 2,
+      "playName": "Pending play name",
+      "playFamily": "Other",
+      "entryPrice": 3595.3,
+      "initialStop": null,
+      "finalStop": null,
+      "targetPrice": null,
+      "exitPrice": 3593.6,
+      "grossPnl": 34.0,
+      "fees": 5.16,
+      "netPnl": 28.84,
+      "rMultiple": null,
+      "outcome": "Win",
+      "fillVerified": true,
+      "images": {},
+      "thesis": "Screenshot & thesis pending from Nicholas",
+      "execution": "Sold 1 MGC at 3,593.9 at 12:25:14 PM CT and sold 1 more at 3,596.7 at 12:28:44 PM CT, for an average entry of 3,595.3. Covered both at 3,593.6 at 12:30:15 PM CT.",
+      "fillSource": "NinjaTrader fills_2026-12-31.csv: Sell 1 MGC FEB27 @ 3593.9 at 12:25:14 CT, Sell 1 @ 3596.7 at 12:28:44 CT, Buy 2 @ 3593.6 at 12:30:15 CT",
+      "feesNote": "Fees calculated at $2.58 per MGC contract round trip, the rate confirmed by NinjaTrader statement."
     }
   ],
   "accountStats": {
@@ -279,8 +309,8 @@
       "amount": 839.38,
       "balanceAfter": 1000.0
     },
-    "currentBalance": 844.52,
-    "currentNote": "Calculated: NinjaTrader balance of $822.10 on Dec 30, 2026 plus Trade #7 net P&L of $22.42 on Dec 31, 2026.",
+    "currentBalance": 873.36,
+    "currentNote": "Calculated: NinjaTrader balance of $822.10 on Dec 30, 2026 plus Trade #7 net P&L of $22.42 and Trade #8 net P&L of $28.84 on Dec 31, 2026.",
     "feesNote": "Fees confirmed by NinjaTrader statement."
   },
   "playFamilies": {
