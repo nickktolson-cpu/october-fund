@@ -16,10 +16,10 @@
     "feesNote": "Fees confirmed by NinjaTrader statement."
   },
   "largestLiveDrawdown": {
-    "amount": 295.74,
+    "amount": 304.06,
     "peak": 0.0,
-    "trough": -295.74,
-    "tradeNumber": 4,
+    "trough": -304.06,
+    "tradeNumber": 8,
     "approximate": true
   },
   "trades": [
@@ -146,10 +146,10 @@
       "netPnl": 28.84,
       "equityBefore": -222.06,
       "closedEquity": -193.22,
-      "openProfitUsd": null,
-      "openLossUsd": null,
-      "approximate": false,
-      "excursionNote": null
+      "openProfitUsd": 34,
+      "openLossUsd": -82,
+      "approximate": true,
+      "excursionNote": "Approximate, from 1-minute GC=F data. The first lot reached about +$13 (+1.3 points) at the 12:26 PM CT low of 3,592.6; the largest favorable result was about +$34 at the exit with two lots. The largest open loss was about −$82 when price reached 3,599.4 at 12:29 PM CT, 4.1 points above the 3,595.3 average entry. The later high at 3,601.2 came after the exit and is not counted."
     }
   ]
 }

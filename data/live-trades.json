@@ -1,7 +1,7 @@
 {
   "account": "Live account",
   "started": "2026-12-27",
-  "updatedAt": "2027-01-01T08:39:00-06:00",
+  "updatedAt": "2027-01-01T08:48:49-06:00",
   "trades": [
     {
       "id": "2026-12-27-01",
@@ -281,8 +281,8 @@
       "contract": "MGCG7",
       "direction": "Short",
       "lots": 2,
-      "playName": "Pending play name",
-      "playFamily": "Other",
+      "playName": "Pullback Short Into Rally (Added to Loser)",
+      "playFamily": "Impulse / Unplanned",
       "entryPrice": 3595.3,
       "initialStop": null,
       "finalStop": null,
@@ -294,11 +294,22 @@
       "rMultiple": null,
       "outcome": "Win",
       "fillVerified": true,
-      "images": {},
-      "thesis": "Screenshot & thesis pending from Nicholas",
-      "execution": "Sold 1 MGC at 3,593.9 at 12:25:14 PM CT and sold 1 more at 3,596.7 at 12:28:44 PM CT, for an average entry of 3,595.3. Covered both at 3,593.6 at 12:30:15 PM CT.",
+      "images": {
+        "chart": "live-journal/trade-008-chart.png"
+      },
+      "thesis": "Drawn from Nick's chat comments on Dec 31: after this trade, Nick said he felt he had been quite lucky and was considering another short. Later, he said he thought he should have shorted the rejection near 3,600 when he first considered it. No entry thesis was recorded before the trade.",
+      "execution": "Sold 1 MGC at 3,593.9 at 12:25:14 PM CT and sold 1 more at 3,596.7 at 12:28:44 PM CT, for an average entry of 3,595.3. The second sale was an add to a losing position: the first lot was 2.8 points underwater (−$28 gross on that lot). Covered both at 3,593.6 at 12:30:15 PM CT, after 5 minutes. +$34.00 gross, $5.16 fees, +$28.84 net. No stop orders are recorded in the fills, so the stop is unknown.",
       "fillSource": "NinjaTrader fills_2026-12-31.csv: Sell 1 MGC FEB27 @ 3593.9 at 12:25:14 CT, Sell 1 @ 3596.7 at 12:28:44 CT, Buy 2 @ 3593.6 at 12:30:15 CT",
-      "feesNote": "Fees calculated at $2.58 per MGC contract round trip, the rate confirmed by NinjaTrader statement."
+      "feesNote": "Fees calculated at $2.58 per MGC contract round trip, the rate confirmed by NinjaTrader statement.",
+      "chartRead": "Gold climbed from the 3,577.0 low at 10:01 AM CT toward 1H supply at 3,600.1, with ONH at 3,603.2 and the 1H swing high at 3,606.1 above. After the 12:21 PM CT high at 3,598.8, the first short at 3,593.9 came on a dip during that climb, before any rejection. The second short was added at 3,596.7 while the first lot was 2.8 points underwater. Approximate excursions from 1-minute GC=F data: MFE about +$34 gross, reached at the exit; the first lot had also seen about +$13 gross at 3,592.6 at 12:26 PM CT. MAE about −$82 gross, when both lots were open and price reached 3,599.4 at 12:29 PM CT. The exit at 12:30 PM CT caught the local dip. Price then squeezed to 3,601.2 at 12:33 PM CT, above 1H supply, and the 12:30–12:35 PM CT 5-minute bar closed back below 3,600. The cleaner short was that rejection close; that candle was green on the MGC chart because it opened on the earlier dip. Price then dropped to 3,585.7 by 12:49 PM CT.",
+      "tomNotes": "The trade finished as a small win even though the initial short anticipated a top during a climb and the add increased exposure while the position was underwater. If both lots had still been open at 3,601.2, the open loss would have been about −$118 gross. Question for Tom: when gold is climbing into 1H supply like this, is the 5-minute close back below supply enough for a short, or do you also want a lower high or a break of structure?",
+      "openExcursion": {
+        "openProfitUsd": 34,
+        "openLossUsd": -82,
+        "approximate": true,
+        "basis": "gross, before fees",
+        "note": "Approximate, from 1-minute GC=F data. The first lot reached about +$13 (+1.3 points) at the 12:26 PM CT low of 3,592.6; the largest favorable result was about +$34 at the exit with two lots. The largest open loss was about −$82 when price reached 3,599.4 at 12:29 PM CT, 4.1 points above the 3,595.3 average entry. The later high at 3,601.2 came after the exit and is not counted."
+      }
     }
   ],
   "accountStats": {
@@ -322,7 +333,8 @@
       "ONL / ORL Long Scalp Into Decline": "Scalp",
       "Breakdown Rebound Short Scalp": "Scalp",
       "ONL / ORL Retest Short Scalp": "Scalp",
-      "EMA Rollover Short Scalp": "Rollover"
+      "EMA Rollover Short Scalp": "Rollover",
+      "Pullback Short Into Rally (Added to Loser)": "Impulse / Unplanned"
     },
     "keywords": [
       {
@@ -412,6 +424,22 @@
       "small": "/live-journal/web/trade-007-chart-800.webp?v=5bdce9b401",
       "smallWidth": 800,
       "smallHeight": 971
+    },
+    "/live-journal/trade-008-chart.png": {
+      "src": "/live-journal/web/trade-008-chart.webp?v=18876d07cd",
+      "width": 1600,
+      "height": 1037,
+      "small": "/live-journal/web/trade-008-chart-800.webp?v=18876d07cd",
+      "smallWidth": 800,
+      "smallHeight": 518
+    },
+    "/live-journal/trade-008-raw.png": {
+      "src": "/live-journal/web/trade-008-raw.webp?v=d04cf84f71",
+      "width": 1600,
+      "height": 794,
+      "small": "/live-journal/web/trade-008-raw-800.webp?v=d04cf84f71",
+      "smallWidth": 800,
+      "smallHeight": 397
     }
   }
 }
