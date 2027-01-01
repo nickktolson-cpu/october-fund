@@ -1,7 +1,7 @@
 {
   "account": "Live account",
   "started": "2026-12-27",
-  "updatedAt": "2026-12-31T23:03:26-06:00",
+  "updatedAt": "2026-12-31T23:45:41-06:00",
   "trades": [
     {
       "id": "2026-12-27-01",
@@ -317,5 +317,71 @@
       }
     ],
     "fallback": "Other"
+  },
+  "webImages": {
+    "/live-journal/trade-001-entry.png": {
+      "src": "/live-journal/web/trade-001-entry.webp?v=0290aed38e",
+      "width": 1600,
+      "height": 1014,
+      "small": "/live-journal/web/trade-001-entry-800.webp?v=0290aed38e",
+      "smallWidth": 800,
+      "smallHeight": 507
+    },
+    "/live-journal/trade-001-exit.png": {
+      "src": "/live-journal/web/trade-001-exit.webp?v=333e0a8d0b",
+      "width": 1600,
+      "height": 1077,
+      "small": "/live-journal/web/trade-001-exit-800.webp?v=333e0a8d0b",
+      "smallWidth": 800,
+      "smallHeight": 538
+    },
+    "/live-journal/trade-002-chart.png": {
+      "src": "/live-journal/web/trade-002-chart.webp?v=ec88dadffc",
+      "width": 1600,
+      "height": 2480,
+      "small": "/live-journal/web/trade-002-chart-800.webp?v=ec88dadffc",
+      "smallWidth": 800,
+      "smallHeight": 1240
+    },
+    "/live-journal/trade-003-chart.png": {
+      "src": "/live-journal/web/trade-003-chart.webp?v=e09f2cd760",
+      "width": 1600,
+      "height": 2480,
+      "small": "/live-journal/web/trade-003-chart-800.webp?v=e09f2cd760",
+      "smallWidth": 800,
+      "smallHeight": 1240
+    },
+    "/live-journal/trade-004-chart.png": {
+      "src": "/live-journal/web/trade-004-chart.webp?v=3cc00482d5",
+      "width": 1600,
+      "height": 1170,
+      "small": "/live-journal/web/trade-004-chart-800.webp?v=3cc00482d5",
+      "smallWidth": 800,
+      "smallHeight": 585
+    },
+    "/live-journal/trade-005-chart.png": {
+      "src": "/live-journal/web/trade-005-chart.webp?v=fb93759b04",
+      "width": 1600,
+      "height": 1170,
+      "small": "/live-journal/web/trade-005-chart-800.webp?v=fb93759b04",
+      "smallWidth": 800,
+      "smallHeight": 585
+    },
+    "/live-journal/trade-006-chart.png": {
+      "src": "/live-journal/web/trade-006-chart.webp?v=e492963e45",
+      "width": 1600,
+      "height": 1318,
+      "small": "/live-journal/web/trade-006-chart-800.webp?v=e492963e45",
+      "smallWidth": 800,
+      "smallHeight": 659
+    },
+    "/live-journal/trade-007-chart.png": {
+      "src": "/live-journal/web/trade-007-chart.webp?v=5bdce9b401",
+      "width": 1600,
+      "height": 1942,
+      "small": "/live-journal/web/trade-007-chart-800.webp?v=5bdce9b401",
+      "smallWidth": 800,
+      "smallHeight": 971
+    }
   }
 }

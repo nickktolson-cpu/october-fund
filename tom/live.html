@@ -1750,6 +1750,35 @@ table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
   .split th:first-child,.split tbody th{padding-left:12px}
 }
 @media print{.tt-row .tt-detail{display:block}.tt-tools{display:none}}
+/* breakdown layout and chart placeholders */
+.split{min-width:0}
+.split-grid>.split-wide{grid-column:1/-1}
+.split th:first-child,.split tbody th{white-space:nowrap}
+#byWindow th:first-child,.split:has(#byWindow) thead th:first-child{width:36%}
+.win-name{white-space:nowrap}
+.win-range{display:inline-block;margin-left:12px;font-size:13px;font-weight:400;color:var(--ink-3);white-space:nowrap}
+.tt-detail .shot{position:relative}
+.tt-detail .shot::before{content:"Loading chart…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink-3)}
+.tt-detail .shot img{position:relative;z-index:1;display:block;width:100%;height:auto;background:var(--tint)}
+.tt-detail .shot.loaded::before{content:none}
+.tt-detail .shot:not(.loaded) img{opacity:0}
+@media(max-width:640px){
+ .split-grid .split th:first-child,.split-grid .split tbody th{white-space:nowrap}
+ #byWindow th:first-child,.split:has(#byWindow) thead th:first-child{width:auto}
+ .win-name{display:block}
+ .win-range{display:block;margin-left:0;font-size:12.5px}
+ .split th,.split td{padding-top:8px;padding-bottom:8px}
+}
+@media(min-width:1100px){.split-grid>.split:last-child{grid-column:1/-1}}
+@media(max-width:640px){
+ .split-grid .split th,.split-grid .split td{padding-left:4px;padding-right:4px;font-size:12.5px}
+ .split-grid .split th:first-child,.split-grid .split tbody th{padding-left:10px;padding-right:8px}
+ .split-grid .split th:last-child,.split-grid .split td:last-child{padding-right:10px}
+}
+@media(max-width:640px){
+ .split-grid .split thead th:not(:first-child){white-space:normal;line-height:1.2;vertical-align:bottom}
+ .split-grid .split th:not(:first-child),.split-grid .split td{padding-left:3px;padding-right:3px}
+}
 @media print{.nav{position:static}.scene,.foot-scene{display:none}.filters{display:none}body,.hero{background:#fff}}
 </style>
 </head>
@@ -1926,16 +1955,16 @@ table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
     <div class="mini" id="extraStats" aria-label="Streaks, hold time, fees and open profit"></div>
 
     <div class="split-grid">
+      <div class="split split-wide">
+        <h3>By time of day (entry, CT)</h3>
+        <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by time of day">
+        <table><thead><tr><th scope="col">Window</th><th scope="col">Trades</th><th scope="col">W / L</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg trade</th></tr></thead><tbody id="byWindow"></tbody></table>
+        </div>
+      </div>
       <div class="split">
         <h3>By direction</h3>
         <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by direction">
         <table><thead><tr><th scope="col">Direction</th><th scope="col">Trades</th><th scope="col">W / L</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg trade</th></tr></thead><tbody id="byDirection"></tbody></table>
-        </div>
-      </div>
-      <div class="split">
-        <h3>By time of day (entry, CT)</h3>
-        <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by time of day">
-        <table><thead><tr><th scope="col">Window</th><th scope="col">Trades</th><th scope="col">W / L</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg trade</th></tr></thead><tbody id="byWindow"></tbody></table>
         </div>
       </div>
       <div class="split">
@@ -2090,6 +2119,75 @@ table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
   function chartWord(label){ return /chart$/i.test(label) ? label.toLowerCase() : label.toLowerCase() + " chart"; }
   function capText(label){ return (/chart$/i.test(label) ? label : label + " chart") + " · click or tap to enlarge"; }
   /* Cards show a compressed copy from /live-journal/web/; the zoom view loads the full-size original. */
+  /* Display copies: compressed WebP, desktop and phone sizes. Full-resolution originals load only in the zoom view. */
+  var CHART_SIZES = "(max-width: 640px) calc(100vw - 66px), (max-width: 1120px) calc(100vw - 96px), 1024px";
+  function chartInfo(full){
+    var m = (DATA.webImages || {})[full];
+    if (m && m.src) return { src:m.src, srcset: m.small ? m.small + " " + m.smallWidth + "w, " + m.src + " " + m.width + "w" : "", width:m.width, height:m.height };
+    return { src:webSrc(full), srcset:"", width:null, height:null };
+  }
+  var preloaded = {};
+  function preloadChart(full, high){
+    if (!full) return;
+    var c = chartInfo(full), key = c.src;
+    if (preloaded[key]) {
+      if (high) { try { preloaded[key].fetchPriority = "high"; } catch(e) {} }
+      return;
+    }
+    var im = new Image();
+    im.decoding = "async";
+    try { im.fetchPriority = high ? "high" : "low"; } catch(e) {}
+    preloaded[key] = im;
+    if (c.srcset) { im.sizes = CHART_SIZES; im.srcset = c.srcset; }
+    im.src = c.src;
+  }
+  function preloadTrade(t, high){ imagesOf(t).forEach(function(im){ preloadChart(im.src, high); }); }
+  var preloadStarted = false;
+  function scheduleChartPreload(){
+    if (preloadStarted || !(DATA.trades || []).length) return;
+    preloadStarted = true;
+    var go = function(){
+      var conn = navigator.connection || {};
+      if (conn.saveData) return;
+      var list = (DATA.trades || []).slice().sort(function(a,b){ return (num(b.number)||0) - (num(a.number)||0); });
+      var queue = [];
+      list.forEach(function(t){ var im = imagesOf(t); if (im[0]) queue.push(im[0].src); });
+      list.forEach(function(t){ imagesOf(t).slice(1).forEach(function(im){ queue.push(im.src); }); });
+      var next = function(){
+        var f = queue.shift(); if (!f) return;
+        preloadChart(f, false);
+        var im = preloaded[chartInfo(f).src];
+        var advanced = false;
+        var step = function(){ if (advanced) return; advanced = true; setTimeout(next, 30); };
+        if (im.complete) step(); else { im.addEventListener("load", step, {once:true}); im.addEventListener("error", step, {once:true}); }
+      };
+      next();
+    };
+    if (document.readyState === "complete") setTimeout(go, 0); else window.addEventListener("load", go, {once:true});
+  }
+  function setChart(img, full, alt){
+    var c = chartInfo(full), btn = img.parentNode;
+    btn.classList.remove("loaded");
+    if (c.width && c.height) {
+      img.setAttribute("width", c.width); img.setAttribute("height", c.height);
+      img.style.aspectRatio = c.width + " / " + c.height;
+    } else {
+      img.removeAttribute("width"); img.removeAttribute("height"); img.style.aspectRatio = "";
+    }
+    img.setAttribute("data-src", c.src); img.setAttribute("data-full", full);
+    if (alt) img.alt = alt;
+    img.loading = "eager";
+    try { img.fetchPriority = "high"; } catch(e) {}
+    if (c.srcset) { img.sizes = CHART_SIZES; img.srcset = c.srcset; }
+    else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
+    img.src = c.src;
+    if (img.complete && img.naturalWidth > 0) btn.classList.add("loaded");
+  }
+  document.addEventListener("load", function(e){
+    var im = e.target;
+    if (im && im.tagName === "IMG" && im.parentNode && im.parentNode.classList && im.parentNode.classList.contains("shot")) im.parentNode.classList.add("loaded");
+  }, true);
+
   function webSrc(src){
     var m = String(src || "").match(/^(.*\/live-journal\/)([^\/]+)\.(png|jpe?g)$/i);
     return m ? m[1] + "web/" + m[2] + ".webp" : src;
@@ -2306,7 +2404,10 @@ table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
 
   document.addEventListener("error", function(e){
     var im = e.target;
-    if (im && im.tagName === "IMG" && im.getAttribute("data-full") && im.getAttribute("src") !== im.getAttribute("data-full")) im.src = im.getAttribute("data-full");
+    if (im && im.tagName === "IMG" && im.getAttribute("data-full") && im.getAttribute("src") !== im.getAttribute("data-full")) {
+      im.removeAttribute("srcset"); im.removeAttribute("sizes");
+      im.src = im.getAttribute("data-full");
+    }
   }, true);
   var feedTrades = [];
   function renderFeed(){
@@ -2341,9 +2442,16 @@ table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
     document.getElementById("ttTools").hidden = false;
     Array.prototype.forEach.call(feed.querySelectorAll("details.tt-row"), function(d){
       if (openRows[d.id]) { d.open = true; fillDetail(d); }
+      var warm = function(){
+        var tr = feedTrades.filter(function(x){ return String(x.id || ("trade-" + x.number)) === d.id; })[0];
+        if (tr) preloadTrade(tr, true);
+      };
+      ["pointerenter", "focusin", "touchstart", "pointerdown"].forEach(function(evn){ d.addEventListener(evn, warm, {passive:true, once:true}); });
       d.addEventListener("toggle", function(){
         if (d.open) { openRows[d.id] = true; fillDetail(d); } else { delete openRows[d.id]; }
       });
+      /* Build the details as soon as the user opens the row; the toggle event fires a moment later. */
+      d.querySelector("summary").addEventListener("click", function(){ if (!d.open) fillDetail(d); });
     });
   }
   function setAllRows(open){
@@ -2658,7 +2766,12 @@ table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
     if (!el) return;
     el.innerHTML = rows.map(function(r){
       var g = r.g;
-      return '<tr' + (g.n ? "" : ' class="zero"') + '><th scope="row">' + esc(r.key) + '</th><td>' + g.n + '</td><td>' + (g.n ? g.wins + ' / ' + g.losses : "—") + '</td><td>' + (g.n ? pct(g.wins, g.n) : "—") + '</td><td class="net">' + (g.n ? mny(g.net) : "—") + '</td><td>' + (g.n ? mny(g.expectancy) : "—") + '</td></tr>';
+      var label = esc(r.key);
+      if (id === "byWindow") {
+        var m = String(r.key).match(/^(.*?) \((.*)\)$/);
+        if (m) label = '<span class="win-name">' + esc(m[1]) + '</span><span class="win-range">' + esc(m[2]) + '</span>';
+      }
+      return '<tr' + (g.n ? "" : ' class="zero"') + '><th scope="row">' + label + '</th><td>' + g.n + '</td><td>' + (g.n ? g.wins + ' / ' + g.losses : "—") + '</td><td>' + (g.n ? pct(g.wins, g.n) : "—") + '</td><td class="net">' + (g.n ? mny(g.net) : "—") + '</td><td>' + (g.n ? mny(g.expectancy) : "—") + '</td></tr>';
     }).join("");
   }
   function renderSplits(c){
@@ -2720,7 +2833,7 @@ table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
     if (!imgs.length) chart = '<div class="no-shot">No chart image attached yet.</div>';
     else {
       chart = (imgs.length > 1 ? '<div class="chart-tabs" role="group" aria-label="Chart view">' + imgs.map(function(im, k){ return '<button type="button" data-img="' + k + '" aria-pressed="' + (k === 0) + '">' + esc(im.label) + '</button>'; }).join("") + '</div>' : "") +
-        '<button type="button" class="shot" data-open="0" aria-label="Enlarge chart for trade #' + esc(n) + '"><img data-src="' + esc(webSrc(imgs[0].src)) + '" data-full="' + esc(imgs[0].src) + '" alt="' + esc("Trade #" + n + ", " + (t.play || "trade") + ", " + chartWord(imgs[0].label)) + '" loading="lazy" decoding="async"></button>' +
+        '<button type="button" class="shot" data-open="0" aria-label="Enlarge chart for trade #' + esc(n) + '"><img data-src="' + esc(chartInfo(imgs[0].src).src) + '" data-full="' + esc(imgs[0].src) + '" alt="' + esc("Trade #" + n + ", " + (t.play || "trade") + ", " + chartWord(imgs[0].label)) + '" loading="eager" decoding="async"></button>' +
         '<div class="shot-cap">' + esc(capText(imgs[0].label)) + '</div>';
     }
     var plan = [];
@@ -2782,14 +2895,14 @@ table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
     if (!t) return;
     box.innerHTML = detailHtml(t);
     box.setAttribute("data-filled", "1");
-    Array.prototype.forEach.call(box.querySelectorAll("img[data-src]"), function(im){ im.src = im.getAttribute("data-src"); });
+    Array.prototype.forEach.call(box.querySelectorAll("img[data-src]"), function(im){ setChart(im, im.getAttribute("data-full")); });
     var imgs = imagesOf(t), cur = 0;
     var img = box.querySelector(".shot img"), cap = box.querySelector(".shot-cap"), open = box.querySelector(".shot");
     Array.prototype.forEach.call(box.querySelectorAll(".chart-tabs button"), function(b){
       b.onclick = function(){
         cur = Number(b.getAttribute("data-img"));
         Array.prototype.forEach.call(box.querySelectorAll(".chart-tabs button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        img.src = webSrc(imgs[cur].src); img.setAttribute("data-src", webSrc(imgs[cur].src)); img.setAttribute("data-full", imgs[cur].src); img.alt = "Trade #" + t.number + ", " + (t.play || "trade") + ", " + chartWord(imgs[cur].label);
+        setChart(img, imgs[cur].src, "Trade #" + t.number + ", " + (t.play || "trade") + ", " + chartWord(imgs[cur].label));
         cap.textContent = capText(imgs[cur].label);
       };
     });
@@ -2822,6 +2935,7 @@ table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
   fetch(DATA_URL, { cache: "no-cache" }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     if (d && typeof d === "object") { DATA = d; if (!Array.isArray(DATA.trades)) DATA.trades = []; DATA.trades = DATA.trades.map(normalize); }
     renderAll();
+    scheduleChartPreload();
   }).catch(function(){ document.getElementById("loadErr").hidden = false; });
   fetch("/data/live-equity.json", { cache: "no-cache" }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     EQ = d; renderEquity();
