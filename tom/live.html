@@ -902,8 +902,7 @@ section{padding:30px 0}
 .tt-detail .txt > .txt-col{min-width:0}
 .tt-detail .chart-stack > .blk,
 .tt-detail .txt > .detail-stats{width:100%}
-/* Landscape text stays in two intact columns so note cards are not split. */
-
+/* Landscape columns stay as authored blocks; balancing moves whole note sections. */
 </style>
 </head>
 <body>
@@ -2057,6 +2056,11 @@ section{padding:30px 0}
   function resetBalance(box){
     var body = box.querySelector(".c-body");
     if (!body) return;
+    var txt0 = body.querySelector(".txt");
+    if (txt0) {
+      if (txt0.dataset.orig) txt0.innerHTML = txt0.dataset.orig;
+      else txt0.dataset.orig = txt0.innerHTML;
+    }
     var stack = body.querySelector(".chart-stack");
     var txt = body.querySelector(".txt");
     var stats = box.querySelector(".detail-stats");
@@ -2067,12 +2071,99 @@ section{padding:30px 0}
       if (col) col.insertBefore(b, col.firstChild);
     });
   }
+
+  function balanceLandscape(box){
+    if (window.innerWidth <= 900) return;
+    var txt = box.querySelector(".txt");
+    if (!txt) return;
+    var cols = txt.querySelectorAll(".txt-col");
+    if (cols.length < 2) return;
+    var a = cols[0], b = cols[1];
+    var ha = a.getBoundingClientRect().height;
+    var hb = b.getBoundingClientRect().height;
+    if (hb - ha < 160) return;
+    var tom = b.querySelector(".tom-box");
+    if (!tom) return;
+    var secs = Array.prototype.slice.call(tom.querySelectorAll(":scope > .note-sec"));
+    if (secs.length < 2) return;
+    var hold = document.createElement("div");
+    hold.className = "blk tom-box";
+    var h4 = tom.querySelector("h4");
+    if (h4) hold.appendChild(h4);
+    a.appendChild(hold);
+    for (var i = 0; i < secs.length - 1; i++) {
+      hold.appendChild(secs[i]);
+      ha = a.getBoundingClientRect().height;
+      hb = b.getBoundingClientRect().height;
+      if (ha >= hb - 40) break;
+    }
+    if (!hold.querySelector(".note-sec")) {
+      if (h4) tom.insertBefore(h4, tom.firstChild);
+      hold.remove();
+    } else if (!tom.querySelector("h4")) {
+      var again = document.createElement("h4");
+      again.textContent = "Notes for Tom";
+      tom.insertBefore(again, tom.firstChild);
+    }
+    splitLongNote(a, b);
+  }
+
+  function splitLongNote(a, b){
+    var ha = a.getBoundingClientRect().height;
+    var hb = b.getBoundingClientRect().height;
+    if (ha - hb < 140) return;
+    var secs = Array.prototype.slice.call(a.querySelectorAll(".note-sec"));
+    var target = null;
+    secs.forEach(function(sec){
+      var p = sec.querySelector("p");
+      if (!p || sec.querySelectorAll("p").length !== 1) return;
+      if (!target || sec.getBoundingClientRect().height > target.getBoundingClientRect().height) target = sec;
+    });
+    if (!target) return;
+    var p = target.querySelector("p");
+    var text = p.textContent;
+    var cuts = [];
+    var re = /[.!?]\s+(?=[A-Z0-9])/g, m;
+    while ((m = re.exec(text))) cuts.push(m.index + 1);
+    if (cuts.length < 1) return;
+    var rightBox = b.querySelector(".tom-box");
+    if (!rightBox) return;
+    var best = null;
+    cuts.forEach(function(cut){
+      var left = text.slice(0, cut).trim();
+      var right = text.slice(cut).trim();
+      if (left.length < 40 || right.length < 40) return;
+      p.textContent = left;
+      var cont = target.cloneNode(true);
+      cont.classList.add("note-cont");
+      cont.querySelector("p").textContent = right;
+      var anchor = rightBox.querySelector("h4");
+      if (anchor) rightBox.insertBefore(cont, anchor.nextSibling);
+      else rightBox.insertBefore(cont, rightBox.firstChild);
+      var diff = Math.abs(a.getBoundingClientRect().height - b.getBoundingClientRect().height);
+      if (!best || diff < best.diff) best = { diff: diff, cut: cut };
+      cont.remove();
+      p.textContent = text;
+    });
+    if (!best || best.diff > Math.abs(ha - hb) - 80) return;
+    p.textContent = text.slice(0, best.cut).trim();
+    var cont = target.cloneNode(true);
+    cont.classList.add("note-cont");
+    cont.querySelector("p").textContent = text.slice(best.cut).trim();
+    var anchor = rightBox.querySelector("h4");
+    if (anchor) rightBox.insertBefore(cont, anchor.nextSibling);
+    else rightBox.insertBefore(cont, rightBox.firstChild);
+  }
+
   function balanceDetail(box){
     var body = box.querySelector(".c-body");
     if (!body) return;
     resetBalance(box);
     if (window.innerWidth <= 760) return;
-    if (!body.classList.contains("lay-tall")) return;
+    if (!body.classList.contains("lay-tall")) {
+      balanceLandscape(box);
+      return;
+    }
     var stack = body.querySelector(".chart-stack");
     var txt = body.querySelector(".txt");
     var stats = stack.querySelector(".detail-stats");
