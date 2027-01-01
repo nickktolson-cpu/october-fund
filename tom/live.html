@@ -2113,13 +2113,8 @@ section{padding:30px 0}
     var hb = b.getBoundingClientRect().height;
     if (ha - hb < 140) return;
     var secs = Array.prototype.slice.call(a.querySelectorAll(".note-sec"));
-    var target = null;
-    secs.forEach(function(sec){
-      var p = sec.querySelector("p");
-      if (!p || sec.querySelectorAll("p").length !== 1) return;
-      if (!target || sec.getBoundingClientRect().height > target.getBoundingClientRect().height) target = sec;
-    });
-    if (!target) return;
+    var target = secs.length ? secs[secs.length - 1] : null;
+    if (!target || !target.querySelector("p") || target.querySelectorAll("p").length !== 1) return;
     var p = target.querySelector("p");
     var text = p.textContent;
     var cuts = [];
