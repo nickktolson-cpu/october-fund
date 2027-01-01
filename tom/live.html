@@ -757,6 +757,153 @@ section{padding:30px 0}
 .headline-more{min-height:84px}
 .feed{min-height:420px}
 
+
+/* ===== Expanded trade layout: image box hugs the chart, no letterboxing ===== */
+.tt-detail .c-body{display:grid;gap:18px 28px;align-items:start}
+.tt-detail .chart{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.tt-detail .shot{
+  display:block;position:relative;width:100%;max-width:100%;
+  min-height:0;max-height:none;aspect-ratio:auto;
+  padding:0;border:1px solid var(--border-strong);border-radius:12px;overflow:hidden;
+  background:#0B0E14;cursor:zoom-in;line-height:0;
+}
+.tt-detail .shot img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0}
+.tt-detail .shot-cap{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45;align-self:stretch}
+.tt-detail .chart-tabs{align-self:flex-start}
+
+/* Landscape charts: full width on top, stats, then two balanced text columns */
+.tt-detail .c-body.lay-wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"chart chart" "stats stats" "text text"}
+.tt-detail .c-body.lay-wide .chart{grid-area:chart;width:100%;align-items:stretch}
+.tt-detail .c-body.lay-wide .detail-stats{grid-area:stats}
+.tt-detail .c-body.lay-wide .txt{grid-area:text;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;align-items:start}
+.tt-detail .c-body.lay-wide .txt > .txt-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* Portrait / narrow charts: chart sized to its aspect ratio beside the write-up, sticky while notes scroll */
+.tt-detail .c-body.lay-tall{grid-template-columns:minmax(0,var(--chart-col,440px)) minmax(0,1fr);grid-template-areas:"chart stats" "chart text"}
+.tt-detail .c-body.lay-tall .chart{grid-area:chart;position:sticky;top:64px;width:100%}
+.tt-detail .c-body.lay-tall .detail-stats{grid-area:stats}
+.tt-detail .c-body.lay-tall .txt{grid-area:text;display:flex;flex-direction:column;gap:16px}
+
+.detail-stats .exec{margin-bottom:8px}
+.detail-stats .exec-src{margin-bottom:0}
+.tt-detail .exec{grid-template-columns:repeat(8,minmax(0,1fr))}
+
+/* Readable write-up: comfortable measure, labeled sections */
+.tt-detail .txt .blk{min-width:0}
+.tt-detail .txt h4{margin:0 0 8px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.tt-detail .txt p{font-size:14.5px;line-height:1.68;color:var(--ink-2);max-width:72ch}
+.tt-detail .txt .note-sec{padding:2px 0 2px 14px;border-left:2px solid rgba(255,255,255,.10);margin:0 0 12px;max-width:74ch}
+.tt-detail .txt .note-sec:last-child{margin-bottom:0}
+.tt-detail .txt .note-sec .note-label{display:block;font-size:12.5px;font-weight:600;color:#fff;margin-bottom:3px;letter-spacing:.01em}
+.tt-detail .txt .note-sec p{margin:0}
+.tt-detail .txt .note-sec.lbl-warnings{border-left-color:rgba(251,191,36,.55)}
+.tt-detail .txt .note-sec.lbl-confirmations{border-left-color:rgba(52,211,153,.55)}
+.tt-detail .txt .note-sec.lbl-lesson{border-left-color:rgba(96,165,250,.6)}
+.tt-detail .txt .note-sec.lbl-question{border-left-color:rgba(167,139,250,.6)}
+.tt-detail .txt .tom-box{padding:14px 16px}
+.tt-detail .txt .tom-box h4{color:#93C5FD}
+.tt-detail .txt .plan-strip{margin:0}
+
+@media (max-width:1080px){
+  .tt-detail .exec{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .tt-detail .c-body.lay-wide .txt{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .tt-detail .c-body.lay-wide,
+  .tt-detail .c-body.lay-tall{grid-template-columns:minmax(0,1fr);grid-template-areas:"stats" "chart" "text";gap:16px}
+  .tt-detail .c-body.lay-tall .chart{position:static}
+  .tt-detail .c-body.lay-tall .chart,
+  .tt-detail .c-body.lay-wide .chart{width:100%;align-items:center}
+  .tt-detail .c-body .shot{width:min(100%, calc(var(--ar, 1.6) * 72vh))}
+  .tt-detail .c-body .txt,
+  .tt-detail .c-body.lay-wide .txt{display:flex;flex-direction:column;gap:16px}
+  .tt-detail .exec{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  .tt-detail .exec{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ===== Chart viewer ===== */
+.lb{padding:0;background:rgba(5,7,10,.96)}
+.lb-bar{padding:10px 16px;gap:10px;border-bottom:1px solid var(--border);background:rgba(9,11,14,.9)}
+.lb-bar .lb-grp{gap:6px}
+.lb-zoom{display:inline-flex;align-items:center;gap:2px;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:9px;padding:2px}
+.lb .lb-zoom button{border:0;background:transparent;min-width:32px;padding:5px 8px;font-size:15px;line-height:1}
+.lb .lb-zoom .lb-fit{font-size:12.5px;padding:5px 9px}
+.lb-pct{font-family:var(--mono);font-size:12px;color:var(--ink-2);min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+.lb a.lb-orig{display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);border:1px solid var(--border-strong);color:var(--ink);font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:8px;text-decoration:none}
+.lb a.lb-orig:hover{background:var(--surface-3);color:#fff;text-decoration:none}
+.lb-stage{
+  flex:1;min-height:0;position:relative;overflow:hidden;padding:0;
+  display:block;touch-action:none;cursor:default;outline:none;
+  background:radial-gradient(circle at 50% 40%, rgba(255,255,255,.025), transparent 70%);
+}
+.lb-stage.can-pan{cursor:grab}
+.lb-stage.panning{cursor:grabbing}
+.lb-stage:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lb-stage img{
+  position:absolute;left:0;top:0;max-width:none;max-height:none;
+  width:auto;height:auto;border:0;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.6);
+  transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;
+  -webkit-touch-callout:none;
+}
+.lb-stage img.anim{transition:transform .18s cubic-bezier(.22,1,.36,1)}
+.lb-foot{display:flex;justify-content:center;align-items:center;gap:14px;padding:7px 12px;border-top:1px solid var(--border);background:rgba(9,11,14,.9)}
+.lb-hint{padding:0;font-size:12px;color:var(--muted)}
+.lb-status{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+@media (max-width:760px){
+  .lb-bar{padding:8px 10px}
+  #lbCap{font-size:12.5px;flex:1 1 100%}
+  .lb-bar .lb-grp{width:100%;justify-content:space-between}
+  .lb-hint .desk-only{display:none}
+  .lb a.lb-orig,.lb .lb-bar button{padding:6px 9px}
+}
+@media (min-width:761px){ .lb-hint .mob-only{display:none} }
+@media (prefers-reduced-motion:reduce){ .lb-stage img.anim{transition:none} }
+
+
+/* ===== Second pass ===== */
+/* Portrait layout: stats sit under the chart in the left column, write-up fills the right column */
+.tt-detail .c-body.lay-tall{grid-template-areas:"chart text" "stats text";grid-template-rows:auto 1fr;align-items:start}
+.tt-detail .c-body.lay-tall .chart{position:static}
+.tt-detail .c-body.lay-tall .chart-col-sticky{position:sticky;top:64px}
+.tt-detail .c-body.lay-tall .detail-stats{align-self:start}
+.tt-detail .c-body.lay-tall .exec{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tt-detail .c-body.lay-tall .txt{align-self:start}
+/* Landscape: keep stat tiles from stretching too wide; readable columns */
+@media (min-width:1081px){.tt-detail .c-body.lay-wide .exec{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (min-width:421px) and (max-width:1080px){.tt-detail .c-body .exec{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:420px){.tt-detail .c-body .exec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tt-detail .shot-cap{display:flex;align-items:center;gap:6px}
+.tt-detail .shot-cap::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 1a5.5 5.5 0 1 0 3.4 9.83l3.63 3.63 1.06-1.06-3.63-3.63A5.5 5.5 0 0 0 6.5 1zm0 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM6 4h1v2h2v1H7v2H6V7H4V6h2V4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 1a5.5 5.5 0 1 0 3.4 9.83l3.63 3.63 1.06-1.06-3.63-3.63A5.5 5.5 0 0 0 6.5 1zm0 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM6 4h1v2h2v1H7v2H6V7H4V6h2V4z'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.8}
+@media (max-width:760px){
+  .tt-detail .c-body.lay-wide,
+  .tt-detail .c-body.lay-tall{grid-template-areas:"stats" "chart" "text";grid-template-rows:none}
+  .tt-detail .c-body.lay-tall .exec{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .lb-foot{flex-direction:column;gap:2px;padding:6px 10px}
+  .lb-hint{text-align:center;line-height:1.4}
+}
+
+.tt-detail .chart-stack{grid-area:chart;min-width:0;display:flex;flex-direction:column;gap:14px}
+.tt-detail .c-body.lay-tall .chart-stack{position:sticky;top:64px}
+.tt-detail .c-body.lay-wide .chart-stack{width:100%}
+.tt-detail .c-body.lay-wide .chart-stack .chart{align-items:stretch}
+@media (max-width:760px){
+  .tt-detail .chart-stack{display:contents}
+  .tt-detail .c-body.lay-tall .chart-stack{position:static}
+}
+
+/* ===== Third pass: fill column gaps ===== */
+.tt-row[open]{overflow:visible}
+.tt-detail .txt > .txt-col{min-width:0}
+.tt-detail .chart-stack > .blk,
+.tt-detail .txt > .detail-stats{width:100%}
+/* Landscape text stays in two intact columns so note cards are not split. */
+
 </style>
 </head>
 <body>
@@ -1022,20 +1169,30 @@ section{padding:30px 0}
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Chart, enlarged" hidden>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbCap" hidden>
   <div class="lb-bar">
     <div id="lbCap"></div>
     <div class="lb-grp">
-      <span class="lb-grp" id="lbTabs"></span>
-      <button type="button" id="lbPrev" aria-label="Previous trade">← Prev trade</button>
-      <button type="button" id="lbNext" aria-label="Next trade">Next trade →</button>
+      <span class="lb-grp" id="lbTabs" role="group" aria-label="Chart view"></span>
+      <div class="lb-zoom" role="group" aria-label="Zoom">
+        <button type="button" id="lbZoomOut" aria-label="Zoom out">−</button>
+        <span class="lb-pct" id="lbZoomPct" aria-live="polite" aria-label="Zoom level">100%</span>
+        <button type="button" id="lbZoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="lbFit" class="lb-fit" aria-pressed="true" aria-label="Fit image to screen">Fit</button>
+      </div>
+      <button type="button" id="lbPrev" aria-label="Previous trade">← Prev</button>
+      <button type="button" id="lbNext" aria-label="Next trade">Next →</button>
+      <a class="lb-orig" id="lbOrig" href="#" target="_blank" rel="noopener" aria-label="Open original image in a new tab">Open original ↗</a>
       <button type="button" id="lbClose" aria-label="Close chart viewer">Close ✕</button>
     </div>
   </div>
-  <div class="lb-stage">
-    <img id="lbImg" src="" alt="">
+  <div class="lb-stage" id="lbStage" tabindex="0" aria-label="Chart image. Scroll or pinch to zoom, drag to pan, double-click or double-tap to toggle zoom.">
+    <img id="lbImg" src="" alt="" draggable="false">
   </div>
-  <div class="lb-hint">Use ← / → keys or swipe to navigate charts and trades · Esc to close</div>
+  <div class="lb-foot">
+    <div class="lb-hint"><span class="desk-only">Scroll to zoom · drag to pan when zoomed · double-click toggles 100% / fit · ← / → switch charts and trades · Esc to close</span><span class="mob-only">Pinch to zoom · drag to pan · double-tap toggles zoom · swipe to switch at fit</span></div>
+    <div class="lb-status" id="lbStatus"></div>
+  </div>
 </div>
 
 <script>
@@ -1174,10 +1331,13 @@ section{padding:30px 0}
   function chartInfo(full){
     var m = (DATA.webImages || {})[full];
     if (m && m.src) {
-      var ss = m.sm ? (m.sm + " " + m.smW + "w, " + m.src + " " + m.w + "w") : "";
-      return { src: m.src, sm: m.sm || "", srcset: ss, w: m.w || 1600, h: m.h || 900 };
+      var sm = m.small || m.sm || "";
+      var w = m.width || m.w || 1600, h = m.height || m.h || 900;
+      var smW = m.smallWidth || m.smW || 800;
+      var ss = sm ? (sm + " " + smW + "w, " + m.src + " " + w + "w") : "";
+      return { src: m.src, sm: sm, srcset: ss, w: w, h: h };
     }
-    return { src: webSrc(full), sm: "", srcset: "", w: 1600, h: 900 };
+    return { src: webSrc(full), sm: "", srcset: "", w: 0, h: 0 };
   }
   var preloadedCharts = {};
   function preloadChart(full, high){
@@ -1210,9 +1370,10 @@ section{padding:30px 0}
     var btn = img.parentNode;
     if (btn) btn.classList.remove("loaded");
     if (alt) img.alt = alt;
-    img.width = c.w;
-    img.height = c.h;
-    if (btn && c.w && c.h) btn.style.aspectRatio = c.w + " / " + c.h;
+    if (c.w && c.h) { img.width = c.w; img.height = c.h; }
+    else { img.removeAttribute("width"); img.removeAttribute("height"); }
+    if (btn && c.w && c.h) { btn.style.aspectRatio = c.w + " / " + c.h; btn.style.setProperty("--ar", (c.w / c.h).toFixed(4)); }
+    if (btn) btn.setAttribute("data-chart", full);
     try { img.fetchPriority = "high"; } catch(e) {}
     if (c.srcset) { img.sizes = CHART_SIZES; img.srcset = c.srcset; }
     else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
@@ -1767,6 +1928,32 @@ section{padding:30px 0}
     if (!txt) return "";
     return String(txt).split(/\n\s*\n/).map(function(p){ return '<p>' + esc(p.trim()) + '</p>'; }).join("");
   }
+  /* Split a note into labeled parts at natural labels ("What happened:", "Lesson:", ...).
+     Only splits; every character of the original text is kept. */
+  var NOTE_LABEL_RE = /(^|[.!?)\]"'\u201d\u2019]\s+|\n\s*)((?:What happened|Confirmations?|Warnings?|Exit|Lesson|Takeaway|Question for Tom|Questions? for Tom|Plan|Result|Outcome|Setup|Entry|Context|Note)\s*:)(\s)/g;
+  function labeledNote(txt){
+    var s = String(txt || "").trim();
+    if (!s) return "";
+    var hits = [], m;
+    NOTE_LABEL_RE.lastIndex = 0;
+    while ((m = NOTE_LABEL_RE.exec(s))) {
+      var at = m.index + m[1].length;
+      hits.push({ at: at, label: m[2], bodyStart: at + m[2].length + m[3].length });
+      if (m[0].length === 0) NOTE_LABEL_RE.lastIndex++;
+    }
+    if (!hits.length) return paras(s);
+    var out = "";
+    if (hits[0].at > 0) out += '<div class="note-sec">' + paras(s.slice(0, hits[0].at)) + '</div>';
+    hits.forEach(function(h, i){
+      var endAt = i + 1 < hits.length ? hits[i + 1].at : s.length;
+      var body = s.slice(h.bodyStart, endAt).trim();
+      var key = h.label.replace(/\s*:$/, "").toLowerCase();
+      var klass = /warning/.test(key) ? " lbl-warnings" : /confirm/.test(key) ? " lbl-confirmations" : /lesson|takeaway/.test(key) ? " lbl-lesson" : /question/.test(key) ? " lbl-question" : "";
+      out += '<div class="note-sec' + klass + '"><span class="note-label">' + esc(h.label) + '</span>' + paras(body) + '</div>';
+    });
+    return out;
+  }
+  function textLen(x){ return x ? String(x).length : 0; }
   function detailHtml(t){
     var o = outcomeOf(t), dir = (t.direction || "").toLowerCase();
     var imgs = imagesOf(t);
@@ -1781,10 +1968,11 @@ section{padding:30px 0}
       ["Hold", durFmt(hold)]
     ];
     var chart;
+    var c0 = imgs.length ? chartInfo(imgs[0].src) : null;
     if (!imgs.length) chart = '<div class="no-shot">No chart image attached yet.</div>';
     else {
       chart = (imgs.length > 1 ? '<div class="chart-tabs" role="group" aria-label="Chart view">' + imgs.map(function(im, k){ return '<button type="button" data-img="' + k + '" aria-pressed="' + (k === 0) + '">' + esc(im.label) + '</button>'; }).join("") + '</div>' : "") +
-        '<button type="button" class="shot" data-open="0" aria-label="Enlarge chart for trade #' + esc(n) + '"><img data-src="' + esc(chartInfo(imgs[0].src).src) + '" data-full="' + esc(imgs[0].src) + '" alt="' + esc("Trade #" + n + ", " + (t.play || "trade") + ", " + chartWord(imgs[0].label)) + '" loading="eager" decoding="async"></button>' +
+        '<button type="button" class="shot" data-open="0" aria-label="Open chart viewer for trade #' + esc(n) + '"><img data-src="' + esc(c0.src) + '" data-full="' + esc(imgs[0].src) + '" alt="' + esc("Trade #" + n + ", " + (t.play || "trade") + ", " + chartWord(imgs[0].label)) + '" loading="eager" decoding="async"></button>' +
         '<div class="shot-cap">' + esc(capText(imgs[0].label)) + '</div>';
     }
     var plan = [];
@@ -1796,6 +1984,32 @@ section{padding:30px 0}
     var meta = [whenOf(t), sessionOf(t) !== "Unspecified" ? sessionOf(t) : "", "Play family: " + familyOf(t)].filter(Boolean).join(" · ");
     var read = pick(t.read, t.chartRead, t.myRead);
     var outcomeTxt = pick(t.execution, t.outcomeNotes, t.resultNotes);
+
+    var blocks = [];
+    if (plan.length) blocks.push({ k:"plan", len: 40, html:'<div class="blk plan-strip">' + plan.join("") + '</div>' });
+    if (t.thesis) blocks.push({ k:"thesis", len: textLen(t.thesis) + 30, html:'<div class="blk"><h4>Setup &amp; thesis</h4>' + labeledNote(t.thesis) + '</div>' });
+    if (read) blocks.push({ k:"read", len: textLen(read) + 30, html:'<div class="blk"><h4>Chart read</h4>' + labeledNote(read) + '</div>' });
+    if (outcomeTxt) blocks.push({ k:"exec", len: textLen(outcomeTxt) + 30, html:'<div class="blk"><h4>Execution</h4>' + labeledNote(outcomeTxt) + '</div>' });
+    if (t.lesson) blocks.push({ k:"lesson", len: textLen(t.lesson) + 30, html:'<div class="blk"><h4>Takeaway</h4>' + labeledNote(t.lesson) + '</div>' });
+    if (t.notesForTom) blocks.push({ k:"tom", len: textLen(t.notesForTom) + 30, html:'<div class="blk tom-box"><h4>Notes for Tom</h4>' + labeledNote(t.notesForTom) + '</div>' });
+
+    /* Balance the blocks across two columns in reading order for the landscape layout. */
+    var total = blocks.reduce(function(a, b){ return a + b.len; }, 0);
+    var best = blocks.length, bestDiff = Infinity, acc = 0;
+    for (var i = 0; i < blocks.length; i++) {
+      acc += blocks[i].len;
+      var diff = Math.abs(acc - (total - acc));
+      if (diff < bestDiff) { bestDiff = diff; best = i + 1; }
+    }
+    if (blocks.length === 1) best = 1;
+    var colA = blocks.slice(0, best).map(function(b){ return b.html; }).join("");
+    var colB = blocks.slice(best).map(function(b){ return b.html; }).join("");
+    var txtHtml = '<div class="txt-col">' + colA + '</div>' + (colB ? '<div class="txt-col">' + colB + '</div>' : "");
+
+    var ratio = c0 && c0.w && c0.h ? c0.w / c0.h : 1.6;
+    var layout = ratio < 1.15 ? "lay-tall" : "lay-wide";
+    var chartCol = Math.round(Math.max(300, Math.min(600, 720 * ratio)));
+
     return '<div class="c-top"><div>' +
         '<div class="c-kicker"><span class="badge">Trade #' + esc(n) + '</span>' +
         (t.symbol ? '<span class="badge sym">' + esc(String(t.symbol).toUpperCase()) + (t.contract ? " · " + esc(t.contract) : "") + '</span>' : "") +
@@ -1804,20 +2018,13 @@ section{padding:30px 0}
         '<h3 class="c-title">' + esc(t.play || "Live trade") + '</h3>' +
         '<div class="c-meta">' + esc(meta) + '</div>' +
       '</div><div class="c-net"><div class="v ' + cls(t.net) + '">' + (o === "open" ? "Open" : money(t.net, true)) + '</div><div class="r">' + (r === null ? "" : rfmt(r)) + '</div></div></div>' +
-      '<div class="exec">' + exec.map(function(e){ return '<div class="ex"><div class="k">' + e[0] + '</div><div class="v">' + e[1] + '</div></div>'; }).join("") + '</div>' +
-      '<div class="exec-src">' + (t.verified === false ? "Pending verification against the live fills export." : "Verified from the live account fills.") + '</div>' +
-      '<div class="c-body"><div class="chart">' + chart + '</div>' +
-        '<div class="txt">' +
-          (plan.length ? '<div class="plan-strip">' + plan.join("") + '</div>' : "") +
-          (t.thesis ? '<div><h4>Setup &amp; thesis</h4>' + paras(t.thesis) + '</div>' : "") +
-          (read ? '<div><h4>Chart read</h4>' + paras(read) + '</div>' : "") +
-          (outcomeTxt ? '<div><h4>Execution</h4>' + paras(outcomeTxt) + '</div>' : "") +
-          (t.lesson ? '<div><h4>Takeaway</h4>' + paras(t.lesson) + '</div>' : "") +
-          (t.notesForTom ? '<div class="tom-box"><h4>Notes for Tom</h4>' + paras(t.notesForTom) + '</div>' : "") +
-        '</div>' +
+      '<div class="c-body ' + layout + '" style="--chart-col:' + chartCol + 'px;--ar:' + ratio.toFixed(4) + '">' +
+        '<div class="chart-stack"><div class="chart">' + chart + '</div>' +
+        '<div class="detail-stats"><div class="exec">' + exec.map(function(e){ return '<div class="ex"><div class="k">' + e[0] + '</div><div class="v">' + e[1] + '</div></div>'; }).join("") + '</div>' +
+        '<div class="exec-src">' + (t.verified === false ? "Pending verification against the live fills export." : "Verified from the live account fills.") + '</div></div></div>' +
+        '<div class="txt">' + txtHtml + '</div>' +
       '</div>';
   }
-
   function rowHtml(t){
     var o = outcomeOf(t), dir = (t.direction || "").toLowerCase();
     var n = t.number;
@@ -1846,6 +2053,65 @@ section{padding:30px 0}
     '</details>';
   }
 
+
+  function resetBalance(box){
+    var body = box.querySelector(".c-body");
+    if (!body) return;
+    var stack = body.querySelector(".chart-stack");
+    var txt = body.querySelector(".txt");
+    var stats = box.querySelector(".detail-stats");
+    if (!stack || !txt || !stats) return;
+    if (stats.parentNode !== stack) stack.appendChild(stats);
+    Array.prototype.slice.call(stack.querySelectorAll(":scope > .blk")).forEach(function(b){
+      var col = txt.querySelector(".txt-col");
+      if (col) col.insertBefore(b, col.firstChild);
+    });
+  }
+  function balanceDetail(box){
+    var body = box.querySelector(".c-body");
+    if (!body) return;
+    resetBalance(box);
+    if (window.innerWidth <= 760) return;
+    if (!body.classList.contains("lay-tall")) return;
+    var stack = body.querySelector(".chart-stack");
+    var txt = body.querySelector(".txt");
+    var stats = stack.querySelector(".detail-stats");
+    var img = box.querySelector(".shot img");
+    if (img && !img.complete) {
+      img.addEventListener("load", function(){ balanceDetail(box); }, { once: true });
+      return;
+    }
+    var left = stack.getBoundingClientRect().height;
+    var right = txt.getBoundingClientRect().height;
+    if (right - left > 90) {
+      var cols = Array.prototype.slice.call(txt.querySelectorAll(".txt-col"));
+      var blocks = [];
+      cols.forEach(function(c){ Array.prototype.forEach.call(c.children, function(b){ blocks.push(b); }); });
+      for (var i = 0; i < blocks.length; i++) {
+        if (blocks[i].classList.contains("tom-box")) break;
+        var h = blocks[i].getBoundingClientRect().height + 16;
+        if (left + h - right > 80 && left >= right - 40) break;
+        stack.appendChild(blocks[i]);
+        left = stack.getBoundingClientRect().height;
+        right = txt.getBoundingClientRect().height;
+        if (right - left < 70) break;
+      }
+    } else if (left - right > 120 && stats) {
+      txt.appendChild(stats);
+    }
+  }
+
+  function applyChartLayout(box, full){
+    var body = box.querySelector(".c-body");
+    if (!body) return;
+    var c = chartInfo(full);
+    var im = box.querySelector(".shot img");
+    var ratio = c.w && c.h ? c.w / c.h : (im && im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1.6);
+    body.classList.toggle("lay-tall", ratio < 1.15);
+    body.classList.toggle("lay-wide", ratio >= 1.15);
+    body.style.setProperty("--chart-col", Math.round(Math.max(300, Math.min(600, 720 * ratio))) + "px");
+    body.style.setProperty("--ar", ratio.toFixed(4));
+  }
   function fillDetail(d){
     var box = d.querySelector(".tt-detail");
     if (!box || box.getAttribute("data-filled")) return;
@@ -1853,7 +2119,11 @@ section{padding:30px 0}
     if (!t) return;
     box.innerHTML = detailHtml(t);
     box.setAttribute("data-filled", "1");
+    balanceDetail(box);
     Array.prototype.forEach.call(box.querySelectorAll("img[data-src]"), function(im){ setChart(im, im.getAttribute("data-full")); });
+    var chartImg = box.querySelector(".shot img");
+    if (chartImg) chartImg.addEventListener("load", function(){ balanceDetail(box); });
+    balanceDetail(box);
     var imgs = imagesOf(t), cur = 0;
     var img = box.querySelector(".shot img"), cap = box.querySelector(".shot-cap"), open = box.querySelector(".shot");
     Array.prototype.forEach.call(box.querySelectorAll(".chart-tabs button"), function(b){
@@ -1862,6 +2132,8 @@ section{padding:30px 0}
         Array.prototype.forEach.call(box.querySelectorAll(".chart-tabs button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
         setChart(img, imgs[cur].src, "Trade #" + t.number + ", " + (t.play || "trade") + ", " + chartWord(imgs[cur].label));
         cap.textContent = capText(imgs[cur].label);
+        applyChartLayout(box, imgs[cur].src);
+        balanceDetail(box);
       };
     });
     if (open) open.onclick = function(){ openLb(t, imgs, cur, open); };
@@ -1936,41 +2208,154 @@ section{padding:30px 0}
   }
 
   /* ---------- polished full-screen lightbox (Esc, arrows, swipe, prev/next trade) ---------- */
+/* ================= chart viewer: fit-to-screen, zoom and pan ================= */
   var lbState = { tradeIdx: -1, imgs: [], imgIdx: 0, opener: null };
+  var V = { scale: 1, fit: 1, tx: 0, ty: 0, nw: 0, nh: 0, token: 0, full: false };
+  var lbPtrs = {};
+  var lbPinch = null, lbDrag = null, lbMoved = false, lbLastTap = 0, lbLastTapPos = null, lbSwipe = null;
+
+  function lbEl(id){ return document.getElementById(id); }
+  function lbStageSize(){ var s = lbEl("lbStage"); return { w: s.clientWidth, h: s.clientHeight }; }
+  function lbComputeFit(){
+    var st = lbStageSize();
+    if (!V.nw || !V.nh || !st.w || !st.h) return 1;
+    var pad = st.w < 600 ? 8 : 20;
+    return Math.min((st.w - pad * 2) / V.nw, (st.h - pad * 2) / V.nh);
+  }
+  function lbClamp(){
+    var st = lbStageSize();
+    var iw = V.nw * V.scale, ih = V.nh * V.scale;
+    if (iw <= st.w) V.tx = (st.w - iw) / 2;
+    else V.tx = Math.min(0, Math.max(st.w - iw, V.tx));
+    if (ih <= st.h) V.ty = (st.h - ih) / 2;
+    else V.ty = Math.min(0, Math.max(st.h - ih, V.ty));
+  }
+  function lbApply(animate){
+    var img = lbEl("lbImg");
+    lbClamp();
+    img.classList.toggle("anim", !!animate && !REDUCED_MOTION);
+    img.style.width = V.nw + "px";
+    img.style.height = V.nh + "px";
+    img.style.transform = "translate(" + V.tx.toFixed(2) + "px," + V.ty.toFixed(2) + "px) scale(" + V.scale.toFixed(5) + ")";
+    var pct = Math.round(V.scale * 100);
+    lbEl("lbZoomPct").textContent = pct + "%";
+    var zoomed = V.scale > V.fit * 1.01;
+    lbEl("lbStage").classList.toggle("can-pan", zoomed);
+    lbEl("lbZoomOut").disabled = V.scale <= Math.min(V.fit, 1) * 0.5 + 1e-6;
+    lbEl("lbFit").setAttribute("aria-pressed", Math.abs(V.scale - V.fit) < 0.001 ? "true" : "false");
+  }
+  function lbIsFit(){ return Math.abs(V.scale - V.fit) < 0.001; }
+  function lbFitView(animate){
+    V.fit = lbComputeFit();
+    V.scale = V.fit;
+    var st = lbStageSize();
+    V.tx = (st.w - V.nw * V.scale) / 2;
+    V.ty = (st.h - V.nh * V.scale) / 2;
+    lbApply(animate);
+  }
+  /* Zoom to newScale keeping the stage point (cx, cy) fixed. */
+  function lbZoomTo(newScale, cx, cy, animate){
+    var st = lbStageSize();
+    if (cx == null) { cx = st.w / 2; cy = st.h / 2; }
+    var minS = Math.min(V.fit, 1) * 0.5, maxS = Math.max(4, V.fit * 4);
+    newScale = Math.max(minS, Math.min(maxS, newScale));
+    var ix = (cx - V.tx) / V.scale, iy = (cy - V.ty) / V.scale;
+    V.scale = newScale;
+    V.tx = cx - ix * V.scale;
+    V.ty = cy - iy * V.scale;
+    lbApply(animate);
+  }
+  function lbToggleZoom(cx, cy){
+    if (lbIsFit() && Math.abs(V.fit - 1) > 0.01) lbZoomTo(1, cx, cy, true);
+    else if (lbIsFit()) lbZoomTo(2, cx, cy, true);
+    else lbFitView(true);
+  }
+  function lbStagePoint(clientX, clientY){
+    var r = lbEl("lbStage").getBoundingClientRect();
+    return { x: clientX - r.left, y: clientY - r.top };
+  }
+
+  function lbLoadImage(im, t){
+    var img = lbEl("lbImg");
+    var token = ++V.token;
+    var full = im.src;
+    var disp = chartInfo(full);
+    V.full = false;
+    lbEl("lbStatus").textContent = "";
+    img.alt = "Trade #" + t.number + ", " + (t.play || "trade") + ", " + chartWord(im.label);
+    lbEl("lbOrig").href = full;
+    var applyDims = function(w, h){
+      V.nw = w; V.nh = h;
+      lbFitView(false);
+    };
+    /* Show the optimized display copy first, then swap in the full-resolution file. */
+    img.onload = function(){
+      if (token !== V.token || V.full) return;
+      if (!V.nw) applyDims(img.naturalWidth, img.naturalHeight);
+    };
+    img.removeAttribute("srcset");
+    img.src = disp.src;
+    if (disp.w && disp.h) applyDims(disp.w, disp.h);
+    else if (img.complete && img.naturalWidth) applyDims(img.naturalWidth, img.naturalHeight);
+    var hi = new Image();
+    hi.onload = function(){
+      if (token !== V.token) return;
+      var prevNw = V.nw;
+      V.full = true;
+      img.onload = null;
+      img.src = full;
+      if (hi.naturalWidth && hi.naturalWidth !== prevNw) {
+        /* keep the same view if the aspect matches; otherwise refit */
+        var ratioChanged = Math.abs((hi.naturalWidth / hi.naturalHeight) - (prevNw / (V.nh || 1))) > 0.01;
+        V.nw = hi.naturalWidth; V.nh = hi.naturalHeight;
+        if (ratioChanged || lbIsFit()) lbFitView(false); else lbApply(false);
+      }
+      lbEl("lbStatus").textContent = hi.naturalWidth + " × " + hi.naturalHeight + " px · full resolution";
+    };
+    hi.onerror = function(){ if (token === V.token) lbEl("lbStatus").textContent = "Full-resolution image unavailable; showing display copy."; };
+    hi.src = full;
+  }
+
   function renderLb(){
-    var lb = document.getElementById("lb");
     var t = feedTrades[lbState.tradeIdx];
     if (!t) return;
     var im = lbState.imgs[lbState.imgIdx] || lbState.imgs[0];
-    document.getElementById("lbCap").textContent = "Trade #" + t.number + " · " + (t.play || "Live trade") + " · " + (im ? im.label : "") + " (" + money(t.net, true) + ")";
-    var img = document.getElementById("lbImg");
-    img.src = im ? im.src : "";
-    img.alt = "Trade #" + t.number + ", " + (t.play || "trade") + ", " + (im ? chartWord(im.label) : "chart");
-    var tabs = document.getElementById("lbTabs");
+    lbEl("lbCap").textContent = "Trade #" + t.number + " · " + (t.play || "Live trade") + (im && lbState.imgs.length > 1 ? " · " + im.label : "") + " (" + money(t.net, true) + ")";
+    var tabs = lbEl("lbTabs");
     tabs.innerHTML = lbState.imgs.length > 1 ? lbState.imgs.map(function(x, k){
       return '<button type="button" data-lbi="' + k + '" aria-pressed="' + (k === lbState.imgIdx) + '">' + esc(x.label) + '</button>';
     }).join("") : "";
     Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(b){
       b.onclick = function(){ lbState.imgIdx = Number(b.getAttribute("data-lbi")); renderLb(); };
     });
-    document.getElementById("lbPrev").disabled = lbState.tradeIdx <= 0;
-    document.getElementById("lbNext").disabled = lbState.tradeIdx >= feedTrades.length - 1;
+    lbEl("lbPrev").disabled = lbState.tradeIdx <= 0 && lbState.imgIdx <= 0;
+    lbEl("lbNext").disabled = lbState.tradeIdx >= feedTrades.length - 1 && lbState.imgIdx >= lbState.imgs.length - 1;
+    if (im) lbLoadImage(im, t);
   }
   function openLb(t, imgs, idx, opener){
-    var lb = document.getElementById("lb");
+    var lb = lbEl("lb");
     var ti = feedTrades.indexOf(t);
     lbState = { tradeIdx: ti >= 0 ? ti : 0, imgs: imgs, imgIdx: idx || 0, opener: opener || null };
     lb.hidden = false;
     document.body.style.overflow = "hidden";
+    V.nw = 0; V.nh = 0;
     renderLb();
-    document.getElementById("lbClose").focus();
+    lbEl("lbClose").focus();
   }
   function closeLb(){
-    var lb = document.getElementById("lb");
+    var lb = lbEl("lb");
     if (lb.hidden) return;
     lb.hidden = true;
+    V.token++;
     document.body.style.overflow = "";
-    if (lbState.opener && lbState.opener.focus) lbState.opener.focus();
+    var op = lbState.opener;
+    if (op && document.contains(op) && op.focus) op.focus();
+    else {
+      var t = feedTrades[lbState.tradeIdx];
+      var row = t && document.getElementById(String(t.id || ("trade-" + t.number)));
+      var s = row && row.querySelector(".shot");
+      if (s) s.focus();
+    }
   }
   function stepTrade(delta){
     var ni = lbState.tradeIdx + delta;
@@ -1980,38 +2365,146 @@ section{padding:30px 0}
     lbState.imgIdx = 0;
     renderLb();
   }
+  function lbStep(delta){
+    if (delta > 0) {
+      if (lbState.imgIdx < lbState.imgs.length - 1) { lbState.imgIdx++; renderLb(); }
+      else stepTrade(1);
+    } else {
+      if (lbState.imgIdx > 0) { lbState.imgIdx--; renderLb(); }
+      else stepTrade(-1);
+    }
+  }
   (function bindLb(){
-    var lb = document.getElementById("lb");
+    var lb = lbEl("lb");
     if (!lb) return;
-    document.getElementById("lbClose").onclick = closeLb;
-    document.getElementById("lbPrev").onclick = function(){ stepTrade(-1); };
-    document.getElementById("lbNext").onclick = function(){ stepTrade(1); };
-    lb.addEventListener("click", function(e){ if (e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
-    document.addEventListener("keydown", function(e){
-      if (lb.hidden) return;
-      if (e.key === "Escape") closeLb();
-      else if (e.key === "ArrowLeft") {
-        if (lbState.imgIdx > 0) { lbState.imgIdx--; renderLb(); }
-        else stepTrade(-1);
-      } else if (e.key === "ArrowRight") {
-        if (lbState.imgIdx < lbState.imgs.length - 1) { lbState.imgIdx++; renderLb(); }
-        else stepTrade(1);
+    var stage = lbEl("lbStage");
+    lbEl("lbClose").onclick = closeLb;
+    lbEl("lbPrev").onclick = function(){ lbStep(-1); };
+    lbEl("lbNext").onclick = function(){ lbStep(1); };
+    lbEl("lbZoomIn").onclick = function(){ lbZoomTo(V.scale * 1.4, null, null, true); };
+    lbEl("lbZoomOut").onclick = function(){ lbZoomTo(V.scale / 1.4, null, null, true); };
+    lbEl("lbFit").onclick = function(){ lbFitView(true); };
+
+    stage.addEventListener("wheel", function(e){
+      e.preventDefault();
+      var p = lbStagePoint(e.clientX, e.clientY);
+      var dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16; else if (e.deltaMode === 2) dy *= 400;
+      var k = e.ctrlKey ? 0.01 : 0.0022;
+      lbZoomTo(V.scale * Math.exp(-dy * k), p.x, p.y, false);
+    }, { passive: false });
+
+    stage.addEventListener("dblclick", function(e){
+      e.preventDefault();
+      var p = lbStagePoint(e.clientX, e.clientY);
+      lbToggleZoom(p.x, p.y);
+    });
+
+    function ptrs(){ return Object.keys(lbPtrs).map(function(k){ return lbPtrs[k]; }); }
+    stage.addEventListener("pointerdown", function(e){
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
+      lbPtrs[e.pointerId] = { x: e.clientX, y: e.clientY, type: e.pointerType };
+      var ps = ptrs();
+      lbMoved = false;
+      if (ps.length === 1) {
+        lbDrag = { x: e.clientX, y: e.clientY, tx: V.tx, ty: V.ty, t0: Date.now(), sx: e.clientX, sy: e.clientY, type: e.pointerType };
+        lbSwipe = null;
+        if (!lbIsFit()) stage.classList.add("panning");
+      } else if (ps.length === 2) {
+        var dx = ps[0].x - ps[1].x, dy = ps[0].y - ps[1].y;
+        var mid = lbStagePoint((ps[0].x + ps[1].x) / 2, (ps[0].y + ps[1].y) / 2);
+        lbPinch = { d: Math.hypot(dx, dy) || 1, scale: V.scale, ix: (mid.x - V.tx) / V.scale, iy: (mid.y - V.ty) / V.scale };
+        lbDrag = null;
       }
     });
-    var tx = 0;
-    lb.addEventListener("touchstart", function(e){ tx = e.changedTouches[0].clientX; }, { passive: true });
-    lb.addEventListener("touchend", function(e){
-      var dx = e.changedTouches[0].clientX - tx;
-      if (Math.abs(dx) > 48) {
-        if (dx < 0) {
-          if (lbState.imgIdx < lbState.imgs.length - 1) { lbState.imgIdx++; renderLb(); }
-          else stepTrade(1);
-        } else {
-          if (lbState.imgIdx > 0) { lbState.imgIdx--; renderLb(); }
-          else stepTrade(-1);
+    stage.addEventListener("pointermove", function(e){
+      if (!lbPtrs[e.pointerId]) return;
+      lbPtrs[e.pointerId] = { x: e.clientX, y: e.clientY, type: e.pointerType };
+      var ps = ptrs();
+      if (lbPinch && ps.length >= 2) {
+        var dx = ps[0].x - ps[1].x, dy = ps[0].y - ps[1].y;
+        var dist = Math.hypot(dx, dy) || 1;
+        var mid = lbStagePoint((ps[0].x + ps[1].x) / 2, (ps[0].y + ps[1].y) / 2);
+        var minS = Math.min(V.fit, 1) * 0.5, maxS = Math.max(4, V.fit * 4);
+        V.scale = Math.max(minS, Math.min(maxS, lbPinch.scale * dist / lbPinch.d));
+        V.tx = mid.x - lbPinch.ix * V.scale;
+        V.ty = mid.y - lbPinch.iy * V.scale;
+        lbMoved = true;
+        lbApply(false);
+        return;
+      }
+      if (lbDrag && ps.length === 1) {
+        var mx = e.clientX - lbDrag.sx, my = e.clientY - lbDrag.sy;
+        if (Math.hypot(mx, my) > 6) lbMoved = true;
+        if (!lbIsFit()) {
+          V.tx = lbDrag.tx + (e.clientX - lbDrag.x);
+          V.ty = lbDrag.ty + (e.clientY - lbDrag.y);
+          lbApply(false);
         }
       }
-    }, { passive: true });
+    });
+    function endPtr(e){
+      if (!lbPtrs[e.pointerId]) return;
+      var wasPinch = !!lbPinch;
+      delete lbPtrs[e.pointerId];
+      var ps = ptrs();
+      stage.classList.remove("panning");
+      if (wasPinch) {
+        if (ps.length < 2) lbPinch = null;
+        if (ps.length === 1) lbDrag = { x: ps[0].x, y: ps[0].y, tx: V.tx, ty: V.ty, t0: Date.now(), sx: ps[0].x, sy: ps[0].y, type: ps[0].type };
+        if (V.scale < V.fit) lbFitView(true);
+        return;
+      }
+      if (!lbDrag) return;
+      var dx = e.clientX - lbDrag.sx, dy = e.clientY - lbDrag.sy;
+      var dt = Date.now() - lbDrag.t0;
+      var type = lbDrag.type;
+      lbDrag = null;
+      /* swipe to navigate only at fit; when zoomed the drag pans */
+      if (lbIsFit() && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 800) {
+        lbStep(dx < 0 ? 1 : -1);
+        lbMoved = true;
+        return;
+      }
+      /* double-tap to toggle zoom (touch / pen) */
+      if (!lbMoved && type !== "mouse") {
+        var now = Date.now();
+        if (lbLastTap && now - lbLastTap < 320 && lbLastTapPos && Math.hypot(e.clientX - lbLastTapPos.x, e.clientY - lbLastTapPos.y) < 30) {
+          var p = lbStagePoint(e.clientX, e.clientY);
+          lbToggleZoom(p.x, p.y);
+          lbLastTap = 0;
+        } else { lbLastTap = now; lbLastTapPos = { x: e.clientX, y: e.clientY }; }
+      }
+    }
+    stage.addEventListener("pointerup", endPtr);
+    stage.addEventListener("pointercancel", function(e){ delete lbPtrs[e.pointerId]; lbPinch = null; lbDrag = null; stage.classList.remove("panning"); });
+    stage.addEventListener("dragstart", function(e){ e.preventDefault(); });
+
+    document.addEventListener("keydown", function(e){
+      if (lb.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); lbStep(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); lbStep(1); }
+      else if (e.key === "+" || e.key === "=") { e.preventDefault(); lbZoomTo(V.scale * 1.4, null, null, true); }
+      else if (e.key === "-" || e.key === "_") { e.preventDefault(); lbZoomTo(V.scale / 1.4, null, null, true); }
+      else if (e.key === "0") { e.preventDefault(); lbFitView(true); }
+      else if (e.key === "Tab") {
+        var f = Array.prototype.filter.call(lb.querySelectorAll('button:not(:disabled), a[href], [tabindex="0"]'), function(n){ return n.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !lb.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !lb.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.addEventListener("resize", function(){
+      if (lb.hidden) return;
+      var wasFit = lbIsFit();
+      var rel = V.scale / V.fit;
+      V.fit = lbComputeFit();
+      if (wasFit) lbFitView(false);
+      else { V.scale = V.fit * rel; lbApply(false); }
+    });
   })();
 
   /* ---------- dark-theme equity curve with smooth draw-in ---------- */
@@ -2420,6 +2913,19 @@ section{padding:30px 0}
     EQ = d;
     renderEquity();
   }).catch(function(){ EQ = null; renderEquity(); });
+})();
+</script>
+<script>
+(function(){
+  var t;
+  window.addEventListener("resize", function(){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      document.querySelectorAll("#feed details.tt-row[open] .tt-detail").forEach(function(box){
+        if (typeof balanceDetail === "function") balanceDetail(box);
+      });
+    }, 120);
+  });
 })();
 </script>
 </body>
