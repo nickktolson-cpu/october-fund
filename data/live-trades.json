@@ -1,7 +1,7 @@
 {
   "account": "Live account",
   "started": "2026-12-27",
-  "updatedAt": "2027-01-01T08:48:49-06:00",
+  "updatedAt": "2027-01-01T13:21:37-06:00",
   "trades": [
     {
       "id": "2026-12-27-01",
@@ -27,8 +27,7 @@
       "outcome": "Loss",
       "fillVerified": true,
       "images": {
-        "entry": "live-journal/trade-001-entry.png",
-        "exit": "live-journal/trade-001-exit.png"
+        "chart": "live-journal/trade-001-chart.png"
       },
       "thesis": "After gold sold off from 3,657 into 1H Demand (3,605.7), price bounced back into the bearish 1H FVG just below 1H SL / ONL (3,621.2). Placed a 1-lot resting sell limit at 3,616.7 near the top of the 1H FVG with an initial stop above 3,621.2 (3,621.5) and a target at 3,608.4 ahead of 1H Demand, anticipating the relief bounce would fail under 1H SL / ONL.",
       "tomNotes": "Filled directly into three straight full-body green 5m bars as volume accelerated (0.6x to 1.5x) and stopped out within 5 minutes after nudging the stop from 3,621.5 to 3,623.1. Price later pushed up to falling VWAP (3,627.1) and 1H Supply (3,630.7) before rejecting cleanly back to 3,610. Question for Tom: how do you decide between a resting limit at an FVG/level vs. waiting for a red rejection close on thin Globex tape, and how would you approach an initial 1H Demand bounce when the full 1H distal stop is wide?",
@@ -361,6 +360,22 @@
     "fallback": "Other"
   },
   "webImages": {
+    "/live-journal/trade-001-chart.png": {
+      "src": "/live-journal/web/trade-001-chart.webp?v=c551d2b5b9",
+      "width": 1600,
+      "height": 1178,
+      "small": "/live-journal/web/trade-001-chart-800.webp?v=c551d2b5b9",
+      "smallWidth": 800,
+      "smallHeight": 589
+    },
+    "/live-journal/trade-001-entry-phone.png": {
+      "src": "/live-journal/web/trade-001-entry-phone.webp?v=0290aed38e",
+      "width": 1600,
+      "height": 1014,
+      "small": "/live-journal/web/trade-001-entry-phone-800.webp?v=0290aed38e",
+      "smallWidth": 800,
+      "smallHeight": 507
+    },
     "/live-journal/trade-001-entry.png": {
       "src": "/live-journal/web/trade-001-entry.webp?v=0290aed38e",
       "width": 1600,
@@ -368,6 +383,14 @@
       "small": "/live-journal/web/trade-001-entry-800.webp?v=0290aed38e",
       "smallWidth": 800,
       "smallHeight": 507
+    },
+    "/live-journal/trade-001-exit-phone.png": {
+      "src": "/live-journal/web/trade-001-exit-phone.webp?v=333e0a8d0b",
+      "width": 1600,
+      "height": 1077,
+      "small": "/live-journal/web/trade-001-exit-phone-800.webp?v=333e0a8d0b",
+      "smallWidth": 800,
+      "smallHeight": 538
     },
     "/live-journal/trade-001-exit.png": {
       "src": "/live-journal/web/trade-001-exit.webp?v=333e0a8d0b",
@@ -377,53 +400,101 @@
       "smallWidth": 800,
       "smallHeight": 538
     },
-    "/live-journal/trade-002-chart.png": {
-      "src": "/live-journal/web/trade-002-chart.webp?v=ec88dadffc",
+    "/live-journal/trade-002-chart-phone.png": {
+      "src": "/live-journal/web/trade-002-chart-phone.webp?v=ec88dadffc",
       "width": 1600,
       "height": 2480,
-      "small": "/live-journal/web/trade-002-chart-800.webp?v=ec88dadffc",
+      "small": "/live-journal/web/trade-002-chart-phone-800.webp?v=ec88dadffc",
+      "smallWidth": 800,
+      "smallHeight": 1240
+    },
+    "/live-journal/trade-002-chart.png": {
+      "src": "/live-journal/web/trade-002-chart.webp?v=88987e3bca",
+      "width": 1600,
+      "height": 1265,
+      "small": "/live-journal/web/trade-002-chart-800.webp?v=88987e3bca",
+      "smallWidth": 800,
+      "smallHeight": 633
+    },
+    "/live-journal/trade-003-chart-phone.png": {
+      "src": "/live-journal/web/trade-003-chart-phone.webp?v=e09f2cd760",
+      "width": 1600,
+      "height": 2480,
+      "small": "/live-journal/web/trade-003-chart-phone-800.webp?v=e09f2cd760",
       "smallWidth": 800,
       "smallHeight": 1240
     },
     "/live-journal/trade-003-chart.png": {
-      "src": "/live-journal/web/trade-003-chart.webp?v=e09f2cd760",
+      "src": "/live-journal/web/trade-003-chart.webp?v=b14f9ea9ac",
       "width": 1600,
-      "height": 2480,
-      "small": "/live-journal/web/trade-003-chart-800.webp?v=e09f2cd760",
+      "height": 1326,
+      "small": "/live-journal/web/trade-003-chart-800.webp?v=b14f9ea9ac",
       "smallWidth": 800,
-      "smallHeight": 1240
+      "smallHeight": 663
     },
-    "/live-journal/trade-004-chart.png": {
-      "src": "/live-journal/web/trade-004-chart.webp?v=3cc00482d5",
+    "/live-journal/trade-004-chart-phone.png": {
+      "src": "/live-journal/web/trade-004-chart-phone.webp?v=3cc00482d5",
       "width": 1600,
       "height": 1170,
-      "small": "/live-journal/web/trade-004-chart-800.webp?v=3cc00482d5",
+      "small": "/live-journal/web/trade-004-chart-phone-800.webp?v=3cc00482d5",
+      "smallWidth": 800,
+      "smallHeight": 585
+    },
+    "/live-journal/trade-004-chart.png": {
+      "src": "/live-journal/web/trade-004-chart.webp?v=6812490bf9",
+      "width": 1600,
+      "height": 1285,
+      "small": "/live-journal/web/trade-004-chart-800.webp?v=6812490bf9",
+      "smallWidth": 800,
+      "smallHeight": 643
+    },
+    "/live-journal/trade-005-chart-phone.png": {
+      "src": "/live-journal/web/trade-005-chart-phone.webp?v=fb93759b04",
+      "width": 1600,
+      "height": 1170,
+      "small": "/live-journal/web/trade-005-chart-phone-800.webp?v=fb93759b04",
       "smallWidth": 800,
       "smallHeight": 585
     },
     "/live-journal/trade-005-chart.png": {
-      "src": "/live-journal/web/trade-005-chart.webp?v=fb93759b04",
+      "src": "/live-journal/web/trade-005-chart.webp?v=56c2ddbe43",
       "width": 1600,
-      "height": 1170,
-      "small": "/live-journal/web/trade-005-chart-800.webp?v=fb93759b04",
+      "height": 1265,
+      "small": "/live-journal/web/trade-005-chart-800.webp?v=56c2ddbe43",
       "smallWidth": 800,
-      "smallHeight": 585
+      "smallHeight": 633
     },
-    "/live-journal/trade-006-chart.png": {
-      "src": "/live-journal/web/trade-006-chart.webp?v=e492963e45",
+    "/live-journal/trade-006-chart-phone.png": {
+      "src": "/live-journal/web/trade-006-chart-phone.webp?v=e492963e45",
       "width": 1600,
       "height": 1318,
-      "small": "/live-journal/web/trade-006-chart-800.webp?v=e492963e45",
+      "small": "/live-journal/web/trade-006-chart-phone-800.webp?v=e492963e45",
       "smallWidth": 800,
       "smallHeight": 659
     },
-    "/live-journal/trade-007-chart.png": {
-      "src": "/live-journal/web/trade-007-chart.webp?v=5bdce9b401",
+    "/live-journal/trade-006-chart.png": {
+      "src": "/live-journal/web/trade-006-chart.webp?v=7c7a1c1d53",
+      "width": 1600,
+      "height": 1245,
+      "small": "/live-journal/web/trade-006-chart-800.webp?v=7c7a1c1d53",
+      "smallWidth": 800,
+      "smallHeight": 623
+    },
+    "/live-journal/trade-007-chart-phone.png": {
+      "src": "/live-journal/web/trade-007-chart-phone.webp?v=5bdce9b401",
       "width": 1600,
       "height": 1942,
-      "small": "/live-journal/web/trade-007-chart-800.webp?v=5bdce9b401",
+      "small": "/live-journal/web/trade-007-chart-phone-800.webp?v=5bdce9b401",
       "smallWidth": 800,
       "smallHeight": 971
+    },
+    "/live-journal/trade-007-chart.png": {
+      "src": "/live-journal/web/trade-007-chart.webp?v=07d0e1a49c",
+      "width": 1600,
+      "height": 1353,
+      "small": "/live-journal/web/trade-007-chart-800.webp?v=07d0e1a49c",
+      "smallWidth": 800,
+      "smallHeight": 676
     },
     "/live-journal/trade-008-chart.png": {
       "src": "/live-journal/web/trade-008-chart.webp?v=18876d07cd",
