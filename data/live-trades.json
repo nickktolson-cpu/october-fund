@@ -1,7 +1,7 @@
 {
   "account": "Live account",
   "started": "2026-12-27",
-  "updatedAt": "2027-01-01T13:21:37-06:00",
+  "updatedAt": "2027-01-01T13:35:14-06:00",
   "trades": [
     {
       "id": "2026-12-27-01",
@@ -182,7 +182,7 @@
         "chart": "live-journal/trade-005-chart.png"
       },
       "thesis": "After gold broke below ONL/ORL, I sold a scalp on the bounce back up to that area. My limit order filled at 3,532.5 at 5:57 PM CT, and I covered at 3,530.4 at 6:00 PM CT. The short worked, but I should have held on for longer because price kept dropping.",
-      "tomNotes": "What happened: before this short, the 5:40, 5:45 and 5:50 PM CT 5m bars were red and broke below ONL/ORL (3,531.8). Price was below VWAP and the falling 9 and 21 EMAs, with the 9 EMA below the 21 EMA. The short was a limit sell at 3,532.5 on the rebound to VWAP. The rebound bar had not closed at entry; it closed back at about 3,531.6 at 6:00 PM. I covered after 3 minutes 35 seconds for 2.1 points. By the 6:02 PM CT screenshot, the 6:00 PM bar had fallen to 3,528.2, about 2.2 more points ($22) below my exit. The next lower level, 3,524.7 (1H SL / PDL), had not been reached. No stop or target is recorded in the fills. Lesson: plan the exit before entering and consider holding part of a trade with the trend toward the next level. Question for Tom: when a short has confirmation like this, what would you use as the first target, and how would you trail the rest?",
+      "tomNotes": "What happened: before this short, the 5:40, 5:45 and 5:50 PM CT 5m bars were red and broke below ONL/ORL (3,531.8). Price was below VWAP and the falling 9 and 21 EMAs, with the 9 EMA below the 21 EMA. The short was a limit sell at 3,532.5 on the rebound to VWAP. The rebound bar had not closed at entry; it closed back at about 3,531.6 at 6:00 PM. I covered after 3 minutes 35 seconds for 2.1 points. By the 6:02 PM CT screenshot, the 6:00 PM bar had fallen to 3,528.2, about 2.2 more points ($22) below my exit. The next lower level, 3,524.7 (1H SL / PDL), had not been reached. No stop or target is recorded in the fills. Lesson: plan the exit before entering and consider holding part of a trade with the trend toward the next level. Question for Tom: when a short has confirmation like this, what would you use as the first target, and how would you trail the rest? Later, by 7:00 PM CT, price fell through 3,524.7 to about 3,519.4.",
       "fillSource": "NinjaTrader fills_2026-12-30.csv: Sell 1 MGC FEB27 @ 3532.5 at 17:57:09 CT, Buy 1 @ 3530.4 at 18:00:44 CT",
       "feesNote": "Fees confirmed by NinjaTrader statement.",
       "openExcursion": {
@@ -220,7 +220,7 @@
         "chart": "live-journal/trade-006-chart.png"
       },
       "thesis": "Gold was still below ONL/ORL after the earlier breakdown, and the bounce had stalled under it. I sold 1 MGC with a limit at 3,532.4 at 6:11 PM CT as price pushed back up to ONL/ORL, and I covered with a limit at 3,531.1 at 6:12 PM CT, 44 seconds later. It was a winner, but I pulled out too early again because price kept falling after I got out.",
-      "tomNotes": "What happened: this short came after 6:00 PM CT, outside the first hour of Globex. It was 16 minutes 15 seconds after the Trade #4 loss at 5:55 PM CT, and the trade right before it, Trade #5, was a win. Price was below the falling VWAP and the falling 9 and 21 EMAs. The 6:05 PM CT bounce stalled below ONL/ORL (3,531.8) and below VWAP, and the short sold the push up to 3,532.4, right at ONL/ORL and under the falling 21 EMA. The 6:10 PM bar wicked up to about 3,532.6 and closed near 3,528.6. I covered at 3,531.1 after 44 seconds for 1.3 points. By the 6:15 PM CT screenshot, price had fallen to about 3,528.1, about 3.0 more points ($30) below my exit. The next lower level, 3,524.7 (1H SL / PDL), had not been reached. No stop or target is recorded in the fills. Lesson: when the short is with the trend at a retest, plan the exit ahead of time and give it room toward the next level instead of covering within a minute. Question for Tom: on a retest short like this, where would you put the first target, and what would tell you to keep holding toward 3,524.7?",
+      "tomNotes": "What happened: this short came after 6:00 PM CT, outside the first hour of Globex. It was 16 minutes 15 seconds after the Trade #4 loss at 5:55 PM CT, and the trade right before it, Trade #5, was a win. Price was below the falling VWAP and the falling 9 and 21 EMAs. The 6:05 PM CT bounce stalled below ONL/ORL (3,531.8) and below VWAP, and the short sold the push up to 3,532.4, right at ONL/ORL and under the falling 21 EMA. The 6:10 PM bar wicked up to about 3,532.6 and closed near 3,528.6. I covered at 3,531.1 after 44 seconds for 1.3 points. By the 6:15 PM CT screenshot, price had fallen to about 3,528.1, about 3.0 more points ($30) below my exit. The next lower level, 3,524.7 (1H SL / PDL), had not been reached. No stop or target is recorded in the fills. Lesson: when the short is with the trend at a retest, plan the exit ahead of time and give it room toward the next level instead of covering within a minute. Question for Tom: on a retest short like this, where would you put the first target, and what would tell you to keep holding toward 3,524.7? Later, by 7:00 PM CT, price fell through 3,524.7 to about 3,519.4.",
       "fillSource": "NinjaTrader fills_2026-12-30.csv: Sell 1 MGC FEB27 @ 3532.4 at 18:11:50 CT, Buy 1 @ 3531.1 at 18:12:34 CT",
       "feesNote": "Fees confirmed by NinjaTrader statement.",
       "openExcursion": {
@@ -258,7 +258,7 @@
         "chart": "live-journal/trade-007-chart.png"
       },
       "thesis": "Gold had been rejected at 1H supply and the overnight high, and I saw the EMAs falling and about to cross, so I took a short. My limit order sold 1 MGC at 3,588.7 at 9:54 AM CT, and I covered with a limit at 3,586.2 at 9:55 AM CT. I made a few bucks in about a minute. Price kept slipping after I got out, so once again I exited early.",
-      "tomNotes": "What happened: this was my first trade of the Dec 31 morning, outside the no-trade windows (07:20–07:50, 08:30–09:00 and 15:00–16:00 CT). My last loss was Trade #4 on Dec 30 at 5:55 PM CT, about 16 hours earlier, so the 15-minute cooldown had long passed. The Dec 31 CME session had been −$4.74 after last evening's three trades; this +$22.42 brought the session to +$17.68 across four trades. Confirmations: at 9:05 AM CT, gold wicked up to about 3,606.1, above 1H supply (3,600.1) and ONH (3,603.2), and rejected. The bounce at 9:25 AM CT made a lower high near 3,598.5. The chart also marked an earlier bearish CHoCH on the 8:50 AM CT drop. The 9 EMA was falling toward the 21 EMA, and I sold at 3,588.7 below both EMAs, just before the 9 EMA crossed under the 21 EMA. Warnings: price was still well above the rising session VWAP (about 3,572), so this short was counter-VWAP. The 9:56 AM CT HUD showed holiday / thin tape, with volume at 0.7x the 3-bar average. Its confirmation line still read waiting (need LH / BoS↓ / VWAP−) and counter-VWAP, and its risk fit read ENTER DEEPER (mid @ 3,606.1) | Stop 3,612.6 (28.2 pts = $285/L), above the $85 per lot cap shown on the HUD. Exit: I covered after 1 minute for 2.5 points (+$25.00 gross, +$22.42 net). By the 9:56 AM CT screenshot, price had fallen to 3,585.0, another 1.2 points ($12) below my exit. Holding to 1H SH 3,585.7 would have added 0.5 point ($5); that level was already passed by the screenshot. ORH 3,580.6 (5.6 points, $56 more) and 80% RNG 3,571.9 (14.3 points, $143 more) had not been reached, so those amounts are hypothetical. No stop or target is recorded in the fills. Lesson: the EMAs and the rejection gave me a short, but I covered within a minute again. Next time, decide on the exit before entering. Question for Tom: when I short a rollover like this while price is still above VWAP, is it reasonable to take profit quickly because of the thin holiday tape, or should I hold toward ORH?",
+      "tomNotes": "What happened: this was my first trade of the Dec 31 morning, outside the no-trade windows (07:20–07:50, 08:30–09:00 and 15:00–16:00 CT). My last loss was Trade #4 on Dec 30 at 5:55 PM CT, about 16 hours earlier, so the 15-minute cooldown had long passed. The Dec 31 CME session had been −$4.74 after last evening's three trades; this +$22.42 brought the session to +$17.68 across four trades. Confirmations: at 9:05 AM CT, gold wicked up to about 3,606.1, above 1H supply (3,600.1) and ONH (3,603.2), and rejected. The bounce at 9:25 AM CT made a lower high near 3,598.5. The chart also marked an earlier bearish CHoCH on the 8:50 AM CT drop. The 9 EMA was falling toward the 21 EMA, and I sold at 3,588.7 below both EMAs, just before the 9 EMA crossed under the 21 EMA. Warnings: price was still well above the rising session VWAP (about 3,572), so this short was counter-VWAP. The 9:56 AM CT HUD showed holiday / thin tape, with volume at 0.7x the 3-bar average. Its confirmation line still read waiting (need LH / BoS↓ / VWAP−) and counter-VWAP, and its risk fit read ENTER DEEPER (mid @ 3,606.1) | Stop 3,612.6 (28.2 pts = $285/L), above the $85 per lot cap shown on the HUD. Exit: I covered after 1 minute for 2.5 points (+$25.00 gross, +$22.42 net). By the 9:56 AM CT screenshot, price had fallen to 3,585.0, another 1.2 points ($12) below my exit. Holding to 1H SH 3,585.7 would have added 0.5 point ($5); that level was already passed by the screenshot. ORH 3,580.6 (5.6 points, $56 more) and 80% RNG 3,571.9 (14.3 points, $143 more) had not been reached, so those amounts are hypothetical. No stop or target is recorded in the fills. Lesson: the EMAs and the rejection gave me a short, but I covered within a minute again. Next time, decide on the exit before entering. Question for Tom: when I short a rollover like this while price is still above VWAP, is it reasonable to take profit quickly because of the thin holiday tape, or should I hold toward ORH? Later, price fell through ORH 3,580.6 to 3,577.0 at 10:01 AM CT; 80% RNG 3,571.9 was not reached in the chart window.",
       "fillSource": "NinjaTrader fills_2026-12-31.csv: Sell 1 MGC FEB27 @ 3588.7 at 09:54:51 CT, Buy 1 @ 3586.2 at 09:55:51 CT",
       "feesNote": "Fees confirmed by NinjaTrader statement.",
       "openExcursion": {
@@ -361,12 +361,12 @@
   },
   "webImages": {
     "/live-journal/trade-001-chart.png": {
-      "src": "/live-journal/web/trade-001-chart.webp?v=c551d2b5b9",
+      "src": "/live-journal/web/trade-001-chart.webp?v=54941b9147",
       "width": 1600,
-      "height": 1178,
-      "small": "/live-journal/web/trade-001-chart-800.webp?v=c551d2b5b9",
+      "height": 1094,
+      "small": "/live-journal/web/trade-001-chart-800.webp?v=54941b9147",
       "smallWidth": 800,
-      "smallHeight": 589
+      "smallHeight": 547
     },
     "/live-journal/trade-001-entry-phone.png": {
       "src": "/live-journal/web/trade-001-entry-phone.webp?v=0290aed38e",
@@ -409,12 +409,12 @@
       "smallHeight": 1240
     },
     "/live-journal/trade-002-chart.png": {
-      "src": "/live-journal/web/trade-002-chart.webp?v=88987e3bca",
+      "src": "/live-journal/web/trade-002-chart.webp?v=dfa67da548",
       "width": 1600,
-      "height": 1265,
-      "small": "/live-journal/web/trade-002-chart-800.webp?v=88987e3bca",
+      "height": 1238,
+      "small": "/live-journal/web/trade-002-chart-800.webp?v=dfa67da548",
       "smallWidth": 800,
-      "smallHeight": 633
+      "smallHeight": 619
     },
     "/live-journal/trade-003-chart-phone.png": {
       "src": "/live-journal/web/trade-003-chart-phone.webp?v=e09f2cd760",
@@ -425,12 +425,12 @@
       "smallHeight": 1240
     },
     "/live-journal/trade-003-chart.png": {
-      "src": "/live-journal/web/trade-003-chart.webp?v=b14f9ea9ac",
+      "src": "/live-journal/web/trade-003-chart.webp?v=519e449d79",
       "width": 1600,
-      "height": 1326,
-      "small": "/live-journal/web/trade-003-chart-800.webp?v=b14f9ea9ac",
+      "height": 1238,
+      "small": "/live-journal/web/trade-003-chart-800.webp?v=519e449d79",
       "smallWidth": 800,
-      "smallHeight": 663
+      "smallHeight": 619
     },
     "/live-journal/trade-004-chart-phone.png": {
       "src": "/live-journal/web/trade-004-chart-phone.webp?v=3cc00482d5",
@@ -441,12 +441,12 @@
       "smallHeight": 585
     },
     "/live-journal/trade-004-chart.png": {
-      "src": "/live-journal/web/trade-004-chart.webp?v=6812490bf9",
+      "src": "/live-journal/web/trade-004-chart.webp?v=8544da7700",
       "width": 1600,
-      "height": 1285,
-      "small": "/live-journal/web/trade-004-chart-800.webp?v=6812490bf9",
+      "height": 1269,
+      "small": "/live-journal/web/trade-004-chart-800.webp?v=8544da7700",
       "smallWidth": 800,
-      "smallHeight": 643
+      "smallHeight": 634
     },
     "/live-journal/trade-005-chart-phone.png": {
       "src": "/live-journal/web/trade-005-chart-phone.webp?v=fb93759b04",
@@ -457,12 +457,12 @@
       "smallHeight": 585
     },
     "/live-journal/trade-005-chart.png": {
-      "src": "/live-journal/web/trade-005-chart.webp?v=56c2ddbe43",
+      "src": "/live-journal/web/trade-005-chart.webp?v=dbaf8223bd",
       "width": 1600,
-      "height": 1265,
-      "small": "/live-journal/web/trade-005-chart-800.webp?v=56c2ddbe43",
+      "height": 1246,
+      "small": "/live-journal/web/trade-005-chart-800.webp?v=dbaf8223bd",
       "smallWidth": 800,
-      "smallHeight": 633
+      "smallHeight": 623
     },
     "/live-journal/trade-006-chart-phone.png": {
       "src": "/live-journal/web/trade-006-chart-phone.webp?v=e492963e45",
@@ -473,12 +473,12 @@
       "smallHeight": 659
     },
     "/live-journal/trade-006-chart.png": {
-      "src": "/live-journal/web/trade-006-chart.webp?v=7c7a1c1d53",
+      "src": "/live-journal/web/trade-006-chart.webp?v=eed30df328",
       "width": 1600,
-      "height": 1245,
-      "small": "/live-journal/web/trade-006-chart-800.webp?v=7c7a1c1d53",
+      "height": 1182,
+      "small": "/live-journal/web/trade-006-chart-800.webp?v=eed30df328",
       "smallWidth": 800,
-      "smallHeight": 623
+      "smallHeight": 591
     },
     "/live-journal/trade-007-chart-phone.png": {
       "src": "/live-journal/web/trade-007-chart-phone.webp?v=5bdce9b401",
@@ -489,20 +489,20 @@
       "smallHeight": 971
     },
     "/live-journal/trade-007-chart.png": {
-      "src": "/live-journal/web/trade-007-chart.webp?v=07d0e1a49c",
+      "src": "/live-journal/web/trade-007-chart.webp?v=08ea36e6d3",
       "width": 1600,
-      "height": 1353,
-      "small": "/live-journal/web/trade-007-chart-800.webp?v=07d0e1a49c",
+      "height": 1342,
+      "small": "/live-journal/web/trade-007-chart-800.webp?v=08ea36e6d3",
       "smallWidth": 800,
-      "smallHeight": 676
+      "smallHeight": 671
     },
     "/live-journal/trade-008-chart.png": {
-      "src": "/live-journal/web/trade-008-chart.webp?v=18876d07cd",
+      "src": "/live-journal/web/trade-008-chart.webp?v=d1751a7b52",
       "width": 1600,
-      "height": 1037,
-      "small": "/live-journal/web/trade-008-chart-800.webp?v=18876d07cd",
+      "height": 994,
+      "small": "/live-journal/web/trade-008-chart-800.webp?v=d1751a7b52",
       "smallWidth": 800,
-      "smallHeight": 518
+      "smallHeight": 497
     },
     "/live-journal/trade-008-raw.png": {
       "src": "/live-journal/web/trade-008-raw.webp?v=d04cf84f71",
