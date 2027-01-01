@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
 <title>October Fund — Live Trade Journal</title>
-<meta name="description" content="Live trade journal for NinjaTrader account 2209011, starting December 27, 2026. Each live trade with its marked-up chart, the setup and thesis, and notes for Tom.">
+<meta name="description" content="Live trade journal for the live NinjaTrader account, starting December 27, 2026. Each live trade with its marked-up chart, the setup and thesis, and notes for Tom.">
 <meta name="robots" content="noindex">
 <style>
 /* Inter and Fraunces, SIL Open Font License 1.1. Embedded so the page needs no outside files
@@ -1620,6 +1620,136 @@ footer{background:#FFFFFF;padding:22px 0 46px}
   .curve-ret{flex:none}
 }
 @media(max-width:380px){.headline-more{grid-template-columns:1fr}.hl-val{font-size:25px}}
+
+/* ---- redesign Dec 31, 2026: collapsible trade table, play statistics, radar ---- */
+.hl-val .pair{white-space:nowrap;display:inline-block}
+.hl-val .pair small{padding:0 2px}
+.hl-val .pair{font-size:clamp(17px,1.45vw,21px);letter-spacing:-.03em}
+.hl:has(.pair){padding-left:12px;padding-right:12px}
+@media(max-width:1099px){.hl-val .pair{font-size:24px}}
+@media(max-width:640px){.hl-val .pair{font-size:18px}}
+@media(max-width:380px){.hl-val .pair{font-size:19px}}
+.tt-detail .exec{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:820px){.tt-detail .exec{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.tt-detail .exec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table.ps th,table.ps td{padding:9px 7px;font-size:14px}
+table.ps{min-width:0}
+table.ps tbody th{min-width:150px}
+@media(max-width:1099px){table.ps{min-width:1000px}}
+
+/* trade table */
+.tt{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.tt-head,.tt-sum{display:grid;grid-template-columns:46px 168px 58px 72px minmax(0,1.7fr) 46px 80px 80px 100px 66px 22px;gap:10px;align-items:center;padding:0 18px}
+.tt-head{background:var(--tint);border-bottom:1px solid var(--line);min-height:42px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.tt-head .r,.tt-sum .r{text-align:right}
+.tt-row{border-top:1px solid var(--line-soft)}
+.tt-row:first-child{border-top:0}
+.tt-sum{list-style:none;cursor:pointer;min-height:58px;padding-top:9px;padding-bottom:9px;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums;border-left:4px solid transparent;transition:background .12s}
+.tt-sum::-webkit-details-marker{display:none}
+.tt-sum::marker{content:""}
+.tt-sum:hover{background:var(--tint)}
+.tt-sum:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.tt-row[open]>.tt-sum{background:var(--blue-soft)}
+.tt-row.win>.tt-sum{border-left-color:var(--good-mark)}
+.tt-row.loss>.tt-sum{border-left-color:var(--bad-mark)}
+.tt-row.breakeven>.tt-sum{border-left-color:var(--warn-mark)}
+.tt-row.open>.tt-sum{border-left-color:var(--blue)}
+.tt-n{font-weight:700;color:var(--ink)}
+.tt-when{line-height:1.3}
+.tt-when b{display:block;font-weight:600;color:var(--ink);white-space:nowrap}
+.tt-when span{display:block;font-size:13.5px;color:var(--ink-3);white-space:nowrap}
+.tt-play{min-width:0;line-height:1.3}
+.tt-play b{display:block;font-weight:600;color:var(--ink)}
+.tt-play span{display:block;font-size:13px;color:var(--ink-3)}
+.tt-sum .nw{white-space:nowrap}
+.tt-net{font-weight:700;text-align:right;white-space:nowrap}
+.tt-chev{width:10px;height:10px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg) translate(-2px,-2px);justify-self:center;transition:transform .15s}
+.tt-row[open] .tt-chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.dir-tag{display:inline-flex;align-items:center;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:1px solid var(--line);white-space:nowrap}
+.dir-tag.long{border-color:var(--good-line);background:var(--good-soft);color:var(--good)}
+.dir-tag.short{border-color:var(--bad-line);background:var(--bad-soft);color:var(--bad)}
+.tt-detail{border-top:1px solid var(--line-soft);background:#fff}
+.tt-detail .c-top{padding-top:16px}
+.tt-tools{display:flex;gap:8px;margin:0 0 10px;justify-content:flex-end}
+.tt-tools button{font:inherit;font-size:14px;font-weight:600;color:var(--blue-ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+.tt-tools button:hover{background:var(--tint-2)}
+.m-only{display:none}
+
+/* play statistics */
+.ps-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.ps-bar .lbl{font-size:14px;font-weight:600;color:var(--ink-3)}
+.ps-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.ps-wrap .bd-scroll{overflow-x:auto}
+table.ps{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:1080px}
+table.ps th,table.ps td{padding:10px 12px;text-align:right;font-size:14.5px;border-top:1px solid var(--line-soft);white-space:nowrap;color:var(--ink-2)}
+table.ps thead th{background:var(--tint);font-size:13px;font-weight:600;color:var(--ink-3);border-top:0;vertical-align:bottom}
+table.ps th:first-child,table.ps td:first-child,table.ps tbody th{text-align:left}
+table.ps tbody th{font-weight:600;color:var(--ink);white-space:normal;min-width:190px}
+table.ps tbody th .sub{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3);margin-top:1px}
+table.ps td.net{font-weight:700}
+table.ps tfoot th,table.ps tfoot td{background:var(--tint);font-weight:700;color:var(--ink);border-top:1px solid var(--line)}
+table.ps .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:baseline}
+table.ps td small{display:inline-block;color:var(--ink-3);font-weight:500}
+@media(min-width:1100px){table.ps{min-width:0}table.ps th,table.ps td,table.ps tfoot th,table.ps tfoot td{padding:8px 5px;font-size:13.5px}table.ps thead th{font-size:12.5px}table.ps tbody th,table.ps tfoot th{min-width:140px}table.ps td small{font-size:11.5px}}
+.ps-note{font-size:13.5px;color:var(--ink-3);padding:10px 16px;border-top:1px solid var(--line-soft);background:var(--card)}
+.ps-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.ps-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 14px;min-width:0}
+.ps-card h3{font-family:var(--display);font-weight:600;font-size:20px;color:var(--ink);margin-bottom:4px}
+.ps-card .ps-sub{font-size:14px;color:var(--ink-3);margin-bottom:10px}
+.ps-card svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13.5px;color:var(--ink-2)}
+.legend button{font:inherit;font-size:13.5px;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:999px;padding:2px 9px 2px 6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.legend button:hover{background:var(--tint-2)}
+.legend button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.radar-tip{position:absolute;pointer-events:none;background:#12233A;color:#fff;font-size:13px;line-height:1.45;border-radius:8px;padding:7px 10px;opacity:0;transition:opacity .1s;max-width:240px;z-index:5;white-space:nowrap}
+.radar-wrap{position:relative}
+.axes-key{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
+.axes-key summary{cursor:pointer;font-weight:600;color:var(--blue-ink)}
+.axes-key ul{margin:6px 0 0;padding-left:20px}
+.axes-key li{margin-top:3px}
+.sample-note{margin-top:10px;font-size:13.5px;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:8px;padding:7px 11px}
+.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.split{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.split h3{font-family:var(--display);font-weight:600;font-size:20px;padding:16px 20px 12px;color:var(--ink)}
+.split table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.split th,.split td{padding:9px 14px;text-align:right;font-size:14.5px;border-top:1px solid var(--line-soft);white-space:nowrap;color:var(--ink-2)}
+.split thead th{background:var(--tint);font-size:13px;font-weight:600;color:var(--ink-3);border-top:1px solid var(--line)}
+.split th:first-child,.split tbody th{text-align:left;font-weight:600;color:var(--ink);white-space:normal}
+.split td.net{font-weight:700}
+.split tr.zero td,.split tr.zero th{color:var(--ink-3);font-weight:400}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.mini .hm-val{white-space:nowrap}
+
+@media(max-width:1099px){
+  .ps-grid,.split-grid{grid-template-columns:1fr}
+  .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:960px){
+  .tt-head{display:none}
+  .tt-sum{grid-template-columns:auto auto 1fr auto auto 18px;grid-template-areas:"n when when when net chev" "play play play play play chev" "meta meta meta meta meta chev";gap:3px 10px;padding:11px 12px 11px 12px;min-height:0}
+  .tt-sum .c-n{grid-area:n}
+  .tt-sum .c-when{grid-area:when}
+  .tt-sum .c-when b,.tt-sum .c-when span{display:inline;margin-right:6px}
+  .tt-sum .c-sym,.tt-sum .c-dir,.tt-sum .c-lots,.tt-sum .c-entry,.tt-sum .c-exit,.tt-sum .c-dur{grid-area:meta}
+  .tt-sum .c-meta-hide{display:none}
+  .tt-sum .c-play{grid-area:play}
+  .tt-sum .c-net{grid-area:net;font-size:17px}
+  .tt-sum .c-chev{grid-area:chev}
+  .tt-sum .m-only{display:inline}
+  .tt-meta{grid-area:meta;font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+  .tt-sum .c-sym,.tt-sum .c-lots,.tt-sum .c-entry,.tt-sum .c-exit,.tt-sum .c-dur{display:none}
+  .tt-sum .c-dir{display:none}
+  .m-line{display:contents}
+}
+@media(min-width:961px){.tt-meta{display:none}}
+@media(max-width:640px){
+  .mini{gap:12px}
+  .ps-card{padding:14px 12px 12px}
+  .split th,.split td{padding:8px 8px;font-size:13.5px}
+  .split th:first-child,.split tbody th{padding-left:12px}
+}
+@media print{.tt-row .tt-detail{display:block}.tt-tools{display:none}}
 @media print{.nav{position:static}.scene,.foot-scene{display:none}.filters{display:none}body,.hero{background:#fff}}
 </style>
 </head>
@@ -1702,7 +1832,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
   </div>
   <div class="shell">
     <div class="hero-text">
-      <div class="live-badge">Live account 2209011. Real capital.</div>
+      <div class="live-badge">Live account. Real capital.</div>
       <div class="day-line"><span class="day-counter" id="dayCounter">Starting December 28, 2026</span><span id="daySince"></span></div>
       <h1>Live trade journal.</h1>
       <p class="hero-sub">
@@ -1753,29 +1883,71 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     </div>
   </section>
 
-  <section id="breakdown">
+  <section id="plays">
     <div class="sec-head">
-      <div class="eyebrow">Breakdown</div>
-      <h2>Results by play and by session</h2>
-      <p class="sec-note">Grouped from the trades below, net of commissions and fees, sorted by net P&amp;L. Average R uses only trades where a stop was recorded.</p>
+      <div class="eyebrow">Plays</div>
+      <h2>Play statistics</h2>
+      <p class="sec-note">Every closed live trade, grouped by play family or by the exact play name, net of commissions and fees. Families group similar setups; the mapping is kept with the trade data. Average R uses only trades where a stop was recorded, and the count is shown in brackets when that is fewer than all of the group's trades.</p>
     </div>
-    <div class="bd-grid">
-      <div class="bd">
-        <h3>By play</h3>
-        <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by play">
-        <table>
-          <thead><tr><th scope="col">Play</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg R</th></tr></thead>
-          <tbody id="byPlay"></tbody>
+    <div class="ps-bar">
+      <span class="lbl" id="psModeLbl">Group by</span>
+      <span class="seg" role="group" aria-labelledby="psModeLbl">
+        <button type="button" data-psmode="family" aria-pressed="true">Play family</button>
+        <button type="button" data-psmode="play" aria-pressed="false">Exact play</button>
+      </span>
+    </div>
+    <div class="ps-wrap">
+      <div class="bd-scroll" tabindex="0" role="region" aria-label="Play statistics table">
+        <table class="ps">
+          <thead><tr><th scope="col" id="psName">Play family</th><th scope="col">Trades</th><th scope="col">W / L</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg win</th><th scope="col">Avg loss</th><th scope="col">Expectancy</th><th scope="col">Profit factor</th><th scope="col">Avg R</th><th scope="col">Avg hold</th><th scope="col">Best</th><th scope="col">Worst</th></tr></thead>
+          <tbody id="psBody"></tbody>
+          <tfoot id="psFoot"></tfoot>
         </table>
+      </div>
+      <div class="ps-note">Expectancy is the average net result per trade. Profit factor is gross winning trades divided by gross losing trades. Hold time is measured from the entry minute to the exit minute. Scroll sideways to see every column.</div>
+    </div>
+
+    <div class="ps-grid">
+      <div class="ps-card">
+        <h3>Net P&amp;L by play family</h3>
+        <div class="ps-sub">Sum of net results for each family.</div>
+        <div id="famBars"></div>
+      </div>
+      <div class="ps-card">
+        <h3>Play families compared</h3>
+        <div class="ps-sub">Each family drawn on the same normalized axes. Further from the center is higher. Point at or tap a dot for the real values; use the legend to show or hide a family.</div>
+        <div class="radar-wrap" id="radar"></div>
+        <div class="legend" id="radarLegend" aria-label="Play families shown on the radar"></div>
+        <details class="axes-key"><summary>How each axis is scaled</summary><ul id="axesKey"></ul></details>
+        <div class="sample-note" id="sampleNote">Small sample: these shapes are based on only a handful of live trades, so treat them as a first look, not a settled pattern.</div>
+      </div>
+    </div>
+
+    <div class="mini" id="extraStats" aria-label="Streaks, hold time, fees and open profit"></div>
+
+    <div class="split-grid">
+      <div class="split">
+        <h3>By direction</h3>
+        <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by direction">
+        <table><thead><tr><th scope="col">Direction</th><th scope="col">Trades</th><th scope="col">W / L</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg trade</th></tr></thead><tbody id="byDirection"></tbody></table>
         </div>
       </div>
-      <div class="bd">
+      <div class="split">
+        <h3>By time of day (entry, CT)</h3>
+        <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by time of day">
+        <table><thead><tr><th scope="col">Window</th><th scope="col">Trades</th><th scope="col">W / L</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg trade</th></tr></thead><tbody id="byWindow"></tbody></table>
+        </div>
+      </div>
+      <div class="split">
+        <h3>By day of week</h3>
+        <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by day of week">
+        <table><thead><tr><th scope="col">Day</th><th scope="col">Trades</th><th scope="col">W / L</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg trade</th></tr></thead><tbody id="byDow"></tbody></table>
+        </div>
+      </div>
+      <div class="split">
         <h3>By session</h3>
         <div class="bd-scroll" tabindex="0" role="region" aria-label="Results by session">
-        <table>
-          <thead><tr><th scope="col">Session</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg R</th></tr></thead>
-          <tbody id="bySession"></tbody>
-        </table>
+        <table><thead><tr><th scope="col">Session</th><th scope="col">Trades</th><th scope="col">W / L</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th><th scope="col">Avg trade</th></tr></thead><tbody id="bySession2"></tbody></table>
         </div>
       </div>
     </div>
@@ -1785,7 +1957,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     <div class="sec-head">
       <div class="eyebrow">The trades</div>
       <h2>Every live trade, chart and reasoning</h2>
-      <p class="sec-note">Newest first. Fills, fees and net P&amp;L come from the live NinjaTrader account 2209011. Times are Central.</p>
+      <p class="sec-note">Newest first. Fills, fees and net P&amp;L come from the live NinjaTrader account. Select a row to open its marked-up chart and write-up. Times are Central.</p>
     </div>
 
     <div class="filters" id="filters" role="group" aria-label="Filter trades">
@@ -1804,7 +1976,8 @@ footer{background:#FFFFFF;padding:22px 0 46px}
       <div class="f-count" id="fCount" aria-live="polite"></div>
     </div>
 
-    <div class="feed" id="feed"></div>
+    <div class="tt-tools" id="ttTools" hidden><button type="button" id="ttExpand">Expand all</button><button type="button" id="ttCollapse">Collapse all</button></div>
+    <div class="feed tt" id="feed"></div>
   </section>
 
 </main>
@@ -1825,12 +1998,12 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     <div class="foot-in">
       <div>
         <div class="brand">October Fund</div>
-        <div class="foot-sub">Live trade journal, account 2209011</div>
+        <div class="foot-sub">Live trade journal, live account</div>
       </div>
       <a class="foot-x" href="/tom">Coaching record</a>
     </div>
     <p class="disclaimer">
-      Results on this page are from live NinjaTrader account 2209011, starting December 27, 2026. Net figures are after
+      Results on this page are from the live NinjaTrader account, starting December 27, 2026. Net figures are after
       commissions and fees. Times are Central. This journal is a personal review record kept with coach Tom Jenkins.
       Nothing on this page is investment advice, a solicitation, or an offer to manage capital.
       <span id="updated"></span>
@@ -1855,7 +2028,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
   var DATA_URL = "/data/live-trades.json";
   var SESSIONS = ["Asia / Globex", "Gold Cash Open", "NY"];
   var state = { play:"", symbol:"", session:"", outcome:"" };
-  var DATA = { account:"2209011", started:"2026-12-28", updatedAt:null, trades:[] };
+  var DATA = { account:"Live account", started:"2026-12-28", updatedAt:null, trades:[] };
 
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function num(v){ if (v === null || v === undefined || v === "") return null; var n = Number(v); return isFinite(n) ? n : null; }
@@ -1992,7 +2165,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
       { l:"Total live trades", v:String(s.n), n: s.open ? s.open + " still open" : (s.n ? s.wins + " win" + (s.wins===1?"":"s") + " · " + s.losses + " loss" + (s.losses===1?"":"es") + (s.be ? " · " + s.be + " breakeven" : "") : "No trades recorded yet") },
       { l:"Win rate", v: s.n ? pct(s.wins, s.n) : "—", n: s.n ? s.wins + " of " + s.n + " trades" : "Wins ÷ closed trades" },
       { l:"Net P&amp;L", v: s.n ? '<span class="' + cls(s.net) + '">' + money(s.net, true) + '</span>' : "—", n:"After commissions and fees" },
-      { l:"Avg win vs. avg loss", v: (s.avgWin === null && s.avgLoss === null) ? "—" : '<span class="up">' + (s.avgWin === null ? "—" : money(s.avgWin, true)) + '</span> <small>/</small> <span class="down">' + (s.avgLoss === null ? "—" : money(s.avgLoss, true)) + '</span>', n:"Average winning trade vs. average losing trade" },
+      { l:"Avg win vs. avg loss", v: (s.avgWin === null && s.avgLoss === null) ? "—" : '<span class="pair"><span class="up">' + (s.avgWin === null ? "—" : money(s.avgWin, true)) + '</span> <small>/</small> <span class="down">' + (s.avgLoss === null ? "—" : money(s.avgLoss, true)) + '</span></span>', n:"Average winning trade vs. average losing trade" },
       { l:"Profit factor", v: s.pf === null ? "—" : s.pf.toFixed(2), n: s.losses ? "Gross wins ÷ gross losses" : "Shown once there is at least one loss" }
     ];
     document.getElementById("headline").innerHTML = tiles.map(function(t){
@@ -2123,7 +2296,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
         '<div class="c-meta">' + esc(meta) + '</div>' +
       '</div><div class="c-net"><div class="v ' + cls(t.net) + '">' + (o === "open" ? "Open" : money(t.net, true)) + '</div><div class="r">' + (r === null ? "" : rfmt(r)) + '</div></div></div>' +
       '<div class="exec">' + exec.map(function(e){ return '<div class="ex"><div class="k">' + e[0] + '</div><div class="v">' + e[1] + '</div></div>'; }).join("") + '</div>' +
-      '<div class="exec-src">Verified from live NinjaTrader account ' + esc(DATA.account || "2209011") + ' fills' + (t.verified === false ? " · pending verification against the fills export" : "") + '.</div>' +
+      '<div class="exec-src">Verified from the live account fills' + (t.verified === false ? " · pending verification against the fills export" : "") + '.</div>' +
       '<div class="c-body"><div class="chart">' + chart + '</div>' +
         '<div class="txt"><div><h4>Setup &amp; thesis</h4>' + (paras(t.thesis) || '<p>No write-up yet.</p>') +
         (plan.length ? '<div class="plan">' + plan.join("") + '</div>' : "") +
@@ -2147,7 +2320,8 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     document.getElementById("fClear").hidden = !active;
     if (!all.length) {
       document.getElementById("filters").hidden = true;
-      feed.innerHTML = '<div class="empty"><h3>Live Account ' + esc(DATA.account || "2209011") + ' — Starting ' + esc(startLabel()) + '</h3>' +
+      document.getElementById("ttTools").hidden = true;
+      feed.innerHTML = '<div class="empty"><h3>Live Account — Starting ' + esc(startLabel()) + '</h3>' +
         '<p>The journal is ready for Trade #1. Each live trade will appear here as a card with its marked-up chart, the verified fill, the setup and thesis, and any notes or questions for Tom.</p>' +
         '<div class="steps">' +
         '<div class="step"><div class="n">1 · Capture</div><div class="t">Screenshot and reasoning</div><p>A chart screenshot at entry (and at exit when possible), the play name, and why the trade was taken.</p></div>' +
@@ -2161,22 +2335,25 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     var shown = all.filter(matches);
     feedTrades = shown;
     document.getElementById("fCount").textContent = shown.length + " of " + all.length + " trade" + (all.length === 1 ? "" : "s");
-    if (!shown.length) { feed.innerHTML = '<div class="no-match">No trades match these filters.</div>'; return; }
-    feed.innerHTML = shown.map(function(t){ return cardHtml(t, t.number); }).join("");
-    Array.prototype.forEach.call(feed.querySelectorAll(".card"), function(card, idx){
-      var t = shown[idx], imgs = imagesOf(t), cur = 0;
-      var img = card.querySelector(".shot img"), cap = card.querySelector(".shot-cap"), open = card.querySelector(".shot");
-      Array.prototype.forEach.call(card.querySelectorAll(".chart-tabs button"), function(b){
-        b.onclick = function(){
-          cur = Number(b.getAttribute("data-img"));
-          Array.prototype.forEach.call(card.querySelectorAll(".chart-tabs button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-          img.src = webSrc(imgs[cur].src); img.setAttribute("data-full", imgs[cur].src); img.alt = "Trade #" + t.number + ", " + (t.play || "trade") + ", " + chartWord(imgs[cur].label);
-          cap.textContent = capText(imgs[cur].label);
-        };
+    if (!shown.length) { feed.innerHTML = '<div class="no-match">No trades match these filters.</div>'; document.getElementById("ttTools").hidden = true; return; }
+    var head = '<div class="tt-head" aria-hidden="true"><span>#</span><span>Date / time</span><span>Symbol</span><span>Side</span><span>Play</span><span class="r">Size</span><span class="r">Entry</span><span class="r">Exit</span><span class="r">Net P&amp;L</span><span class="r">Hold</span><span></span></div>';
+    feed.innerHTML = head + shown.map(function(t){ return rowHtml(t); }).join("");
+    document.getElementById("ttTools").hidden = false;
+    Array.prototype.forEach.call(feed.querySelectorAll("details.tt-row"), function(d){
+      if (openRows[d.id]) { d.open = true; fillDetail(d); }
+      d.addEventListener("toggle", function(){
+        if (d.open) { openRows[d.id] = true; fillDetail(d); } else { delete openRows[d.id]; }
       });
-      if (open) open.onclick = function(){ openLb(t, imgs, cur, open); };
     });
   }
+  function setAllRows(open){
+    Array.prototype.forEach.call(document.querySelectorAll("#feed details.tt-row"), function(d){ if (open) fillDetail(d); d.open = open; });
+  }
+  document.getElementById("ttExpand").onclick = function(){ setAllRows(true); };
+  document.getElementById("ttCollapse").onclick = function(){ setAllRows(false); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-psmode]"), function(b){
+    b.onclick = function(){ psMode = b.getAttribute("data-psmode"); renderPlays(DATA.trades || []); };
+  });
 
   /* ---------- lightbox ---------- */
   var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbReturn = null, lbState = null;
@@ -2203,6 +2380,422 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     if (lbState && lbState.imgs.length > 1 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) showLb((lbState.cur + (e.key === "ArrowRight" ? 1 : lbState.imgs.length - 1)) % lbState.imgs.length);
   });
 
+
+  /* ================= redesign: helpers ================= */
+  var FAM_COLORS = ["#1F6FCB", "#D97706", "#7C3AED", "#0F8A7A", "#DB2777", "#65A30D", "#475569", "#B45309"];
+  var famColorMap = {};
+  function famColor(name){
+    if (name === "Other") return "#8A99AD";
+    if (!(name in famColorMap)) famColorMap[name] = FAM_COLORS[Object.keys(famColorMap).length % FAM_COLORS.length];
+    return famColorMap[name];
+  }
+  function familyOf(t){
+    var pf = DATA.playFamilies || {};
+    var name = (t.play || t.playName || "").trim();
+    if (t.playFamily) return String(t.playFamily);
+    var by = pf.byPlay || {};
+    if (by[name]) return by[name];
+    var kws = pf.keywords || [];
+    for (var i = 0; i < kws.length; i++) {
+      try { if (new RegExp(kws[i].match, "i").test(name)) return kws[i].family; } catch (e) {}
+    }
+    return pf.fallback || "Other";
+  }
+  function clockMin(s){
+    var c = clock(s), m = c.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+    if (!m) return null;
+    var hh = Number(m[1]), mm = Number(m[2]);
+    if (m[4]) { var pm = /pm/i.test(m[4]); if (pm && hh < 12) hh += 12; if (!pm && hh === 12) hh = 0; }
+    return hh * 60 + mm + (m[3] ? Number(m[3]) / 60 : 0);
+  }
+  function holdMin(t){
+    var a = clockMin(t.entryClock), b = clockMin(t.exitClock);
+    if (a === null || b === null) return null;
+    var d = b - a; if (d < 0) d += 1440;
+    return d;
+  }
+  function durFmt(m){
+    if (m === null || m === undefined) return "—";
+    if (m < 1) return "<1 min";
+    var r = Math.round(m);
+    if (r < 60) return r + " min";
+    var h = Math.floor(r / 60), mm = r % 60;
+    return h + "h" + (mm ? " " + mm + "m" : "");
+  }
+  function dowOf(t){
+    if (!t.date) return null;
+    var d = new Date(t.date + "T12:00:00-06:00");
+    if (isNaN(d)) return null;
+    return new Intl.DateTimeFormat("en-US", {timeZone:"America/Chicago", weekday:"short"}).format(d);
+  }
+  var WINDOWS = [
+    { k:"Globex evening (5:00 PM–12:00 AM)", test:function(m){ return m >= 17*60; } },
+    { k:"Overnight / pre-Gold open (12:00–7:20 AM)", test:function(m){ return m < 7*60+20; } },
+    { k:"Gold open (7:20–8:30 AM)", test:function(m){ return m < 8*60+30; } },
+    { k:"NY open (8:30–10:30 AM)", test:function(m){ return m < 10*60+30; } },
+    { k:"Midday (10:30 AM–1:00 PM)", test:function(m){ return m < 13*60; } },
+    { k:"Afternoon (1:00–5:00 PM)", test:function(m){ return m < 17*60; } }
+  ];
+  function windowOf(t){
+    var m = clockMin(t.entryClock);
+    if (m === null) return "Time not recorded";
+    for (var i = 0; i < WINDOWS.length; i++) if (WINDOWS[i].test(m)) return WINDOWS[i].k;
+    return "Time not recorded";
+  }
+  function shortDate(t){
+    if (!t.date) return "";
+    var d = new Date(t.date + "T12:00:00-06:00");
+    var f = new Intl.DateTimeFormat("en-US", {timeZone:"America/Chicago", weekday:"short", month:"short", day:"numeric"});
+    return f.format(d).replace(",", "");
+  }
+  function sum(a){ return a.reduce(function(x, y){ return x + y; }, 0); }
+  function mean(a){ return a.length ? sum(a) / a.length : null; }
+  function stdev(a){ if (a.length < 2) return null; var m = mean(a); return Math.sqrt(sum(a.map(function(x){ return (x - m) * (x - m); })) / (a.length - 1)); }
+
+  /* Group statistics. Net figures are after fees. */
+  function gstats(list){
+    var c = closed(list), s = summarize(c);
+    var nets = c.map(function(t){ return num(t.net) || 0; });
+    var holds = c.map(holdMin).filter(function(x){ return x !== null; });
+    var gross = sum(c.map(function(t){ return num(t.gross) || 0; }));
+    var fees = sum(c.map(function(t){ return num(t.fees) || 0; }));
+    var best = null, worst = null;
+    c.forEach(function(t){ var n = num(t.net) || 0; if (!best || n > (num(best.net) || 0)) best = t; if (!worst || n < (num(worst.net) || 0)) worst = t; });
+    var wins = c.filter(function(t){ return outcomeOf(t) === "win"; }).map(function(t){ return num(t.net) || 0; });
+    var losses = c.filter(function(t){ return outcomeOf(t) === "loss"; }).map(function(t){ return num(t.net) || 0; });
+    var gw = sum(wins), gl = Math.abs(sum(losses));
+    return {
+      n: c.length, wins: s.wins, losses: s.losses, be: s.be, net: s.net, gross: gross, fees: fees,
+      winRate: c.length ? s.wins / c.length : null,
+      avgWin: s.avgWin, avgLoss: s.avgLoss,
+      expectancy: c.length ? s.net / c.length : null,
+      pf: losses.length ? gw / gl : null, noLoss: !losses.length && wins.length > 0,
+      avgR: s.avgR, rCount: s.rCount,
+      avgHold: mean(holds), holdCount: holds.length,
+      best: best, worst: worst,
+      payoff: (s.avgWin !== null && s.avgLoss !== null && s.avgLoss !== 0) ? s.avgWin / Math.abs(s.avgLoss) : null,
+      sd: stdev(nets), nets: nets
+    };
+  }
+  function pfFmt(g){ return g.pf !== null ? g.pf.toFixed(2) : (g.noLoss ? "No losses" : "—"); }
+  function mny(v, signed){ return v === null || v === undefined ? "—" : '<span class="nw ' + cls(v) + '">' + money(v, signed !== false) + '</span>'; }
+  function tradeRef(t){ return t ? "#" + esc(t.number) : ""; }
+
+  /* ================= play statistics ================= */
+  var psMode = "family";
+  function groupList(list, keyFn, order){
+    var groups = {};
+    list.forEach(function(t){ var k = keyFn(t); (groups[k] = groups[k] || []).push(t); });
+    var keys = Object.keys(groups);
+    keys.sort(function(a, b){
+      if (order) { var ia = order.indexOf(a), ib = order.indexOf(b); if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib); }
+      var na = gstats(groups[a]).net, nb = gstats(groups[b]).net;
+      return nb - na || groups[b].length - groups[a].length || a.localeCompare(b);
+    });
+    return keys.map(function(k){ return { key:k, list:groups[k], g:gstats(groups[k]) }; });
+  }
+  function renderPlays(list){
+    var sec = document.getElementById("plays");
+    if (!sec) return;
+    var c = closed(list);
+    var fams = groupList(c, familyOf);
+    fams.forEach(function(f){ famColor(f.key); });
+    var rows = psMode === "family" ? fams : groupList(c, function(t){ return (t.play || "Unnamed play").trim(); });
+    var body = document.getElementById("psBody");
+    document.getElementById("psName").textContent = psMode === "family" ? "Play family" : "Play";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-psmode]"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-psmode") === psMode ? "true" : "false"); });
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="12" style="text-align:left">No closed trades yet.</td></tr>';
+    } else {
+      body.innerHTML = rows.map(function(r){
+        var g = r.g, fam = psMode === "family" ? r.key : familyOf(r.list[0]);
+        var sub = psMode === "family"
+          ? uniq(r.list.map(function(t){ return (t.play || "").trim(); })).join(" · ")
+          : fam;
+        return '<tr><th scope="row">' + (psMode === "family" ? '<i class="sw" style="background:' + famColor(r.key) + '"></i>' : "") + esc(r.key) + '<span class="sub">' + esc(sub) + '</span></th>' +
+          '<td>' + g.n + '</td>' +
+          '<td>' + g.wins + ' / ' + g.losses + (g.be ? ' / ' + g.be : '') + '</td>' +
+          '<td>' + (g.winRate === null ? "—" : pct(g.wins, g.n)) + '</td>' +
+          '<td class="net">' + mny(g.net) + '</td>' +
+          '<td>' + mny(g.avgWin) + '</td>' +
+          '<td>' + mny(g.avgLoss) + '</td>' +
+          '<td>' + mny(g.expectancy) + '</td>' +
+          '<td>' + pfFmt(g) + '</td>' +
+          '<td>' + (g.avgR === null ? "—" : rfmt(g.avgR) + (g.rCount < g.n ? ' <small>(' + g.rCount + ')</small>' : "")) + '</td>' +
+          '<td>' + durFmt(g.avgHold) + '</td>' +
+          '<td>' + (g.best ? mny(num(g.best.net)) + '<br><small>' + tradeRef(g.best) + '</small>' : "—") + '</td>' +
+          '<td>' + (g.worst ? mny(num(g.worst.net)) + '<br><small>' + tradeRef(g.worst) + '</small>' : "—") + '</td></tr>';
+      }).join("");
+    }
+    var all = gstats(c);
+    document.getElementById("psFoot").innerHTML = c.length ? '<tr><th scope="row">All trades</th><td>' + all.n + '</td><td>' + all.wins + ' / ' + all.losses + (all.be ? ' / ' + all.be : '') + '</td><td>' + pct(all.wins, all.n) + '</td><td class="net">' + mny(all.net) + '</td><td>' + mny(all.avgWin) + '</td><td>' + mny(all.avgLoss) + '</td><td>' + mny(all.expectancy) + '</td><td>' + pfFmt(all) + '</td><td>' + (all.avgR === null ? "—" : rfmt(all.avgR) + (all.rCount < all.n ? ' <small>(' + all.rCount + ')</small>' : "")) + '</td><td>' + durFmt(all.avgHold) + '</td><td>' + mny(num(all.best.net)) + '<br><small>' + tradeRef(all.best) + '</small></td><td>' + mny(num(all.worst.net)) + '<br><small>' + tradeRef(all.worst) + '</small></td></tr>' : "";
+    drawFamilyBars(fams);
+    drawRadar(fams, c.length);
+    renderSplits(c);
+  }
+
+  /* horizontal bar chart of net P&L by play family (inline SVG) */
+  function drawFamilyBars(fams){
+    var el = document.getElementById("famBars");
+    if (!el) return;
+    if (!fams.length) { el.innerHTML = '<p class="ps-sub">No closed trades yet.</p>'; return; }
+    var W = 560, rowH = 60, top = 6, H = top + fams.length * rowH + 24;
+    var left = 8, right = 8, plotW = W - left - right;
+    var maxAbs = Math.max.apply(null, fams.map(function(f){ return Math.abs(f.g.net); }).concat([1]));
+    var anyNeg = fams.some(function(f){ return f.g.net < 0; }), anyPos = fams.some(function(f){ return f.g.net > 0; });
+    var zero = anyNeg && anyPos ? left + plotW * 0.5 : (anyNeg ? left + plotW : left);
+    var scale = (anyNeg && anyPos ? plotW * 0.5 : plotW) / maxAbs;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Net P&amp;L by play family">';
+    s += '<line x1="' + zero + '" y1="' + top + '" x2="' + zero + '" y2="' + (H - 22) + '" stroke="#AEBCCC" stroke-width="1"/>';
+    fams.forEach(function(f, i){
+      var y = top + i * rowH, bh = 22, by = y + 28;
+      var w = Math.abs(f.g.net) * scale, x = f.g.net < 0 ? zero - w : zero;
+      var col = f.g.net < 0 ? "#DC3C3D" : "#0AAC23";
+      s += '<rect x="' + left + '" y="' + (y + 9) + '" width="11" height="11" rx="3" fill="' + famColor(f.key) + '"/>';
+            var cnt = f.g.n + ' trade' + (f.g.n === 1 ? '' : 's') + ' · ' + f.g.wins + 'W / ' + f.g.losses + 'L';
+      s += '<text x="' + (left + 18) + '" y="' + (y + 19) + '" font-size="15" font-weight="600" fill="#12233A">' + esc(f.key) + '</text>';
+      s += '<text x="' + (W - right - 92) + '" y="' + (y + 19) + '" text-anchor="end" font-size="12.5" fill="#43536C" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + cnt + '</text>';
+      s += '<text x="' + (W - right) + '" y="' + (y + 19) + '" text-anchor="end" font-size="15" font-weight="700" fill="' + (f.g.net < 0 ? "#9A1B11" : f.g.net > 0 ? "#085C34" : "#12233A") + '">' + money(f.g.net, true) + '</text>';
+      s += '<rect x="' + x.toFixed(1) + '" y="' + by + '" width="' + Math.max(w, 1.5).toFixed(1) + '" height="' + bh + '" rx="4" fill="' + col + '" opacity=".88"><title>' + esc(f.key) + ': ' + money(f.g.net, true) + ' net over ' + f.g.n + ' trade' + (f.g.n === 1 ? "" : "s") + '</title></rect>';
+    });
+    s += '<text x="' + zero + '" y="' + (H - 5) + '" text-anchor="middle" font-size="12" fill="#43536C">$0</text></svg>';
+    el.innerHTML = s;
+  }
+
+  /* radar chart comparing play families on normalized axes */
+  var radarOff = {};
+  function radarAxes(fams, total){
+    var axes = [
+      { k:"Win rate", d:"wins ÷ trades, 0–100%", v:function(g){ return g.winRate === null ? null : g.winRate * 100; }, f:function(g){ return g.winRate === null ? "—" : pct(g.wins, g.n); } },
+      { k:"Profit factor", d:"gross wins ÷ gross losses, capped at 3.0; a family with no losses scores 100", v:function(g){ return g.pf !== null ? Math.min(g.pf, 3) / 3 * 100 : (g.noLoss ? 100 : null); }, f:pfFmt },
+      { k:"Expectancy", d:"average net per trade, scaled from the worst to the best family", rel:"expectancy" },
+      { k:"Payoff ratio", d:"average win ÷ average loss, capped at 2.0; no losses scores 100, no wins scores 0", v:function(g){ return g.payoff !== null ? Math.min(g.payoff, 2) / 2 * 100 : (g.noLoss ? 100 : (g.wins === 0 && g.losses ? 0 : null)); }, f:function(g){ return g.payoff !== null ? g.payoff.toFixed(2) : (g.noLoss ? "No losses" : (g.wins === 0 && g.losses ? "No wins" : "—")); } },
+      { k:"Frequency", d:"share of all closed trades, scaled so the most-traded family = 100", rel:"freq" },
+      { k:"Consistency", d:"steadiness of results: 100 ÷ (1 + spread of net results ÷ average size of a result); one-trade families have no spread and score 100", v:function(g){ if (!g.n) return null; var sd = g.sd === null ? 0 : g.sd; var m = mean(g.nets.map(Math.abs)) || 0; return m === 0 ? 100 : 100 / (1 + sd / m); }, f:function(g){ var v = this.v(g); return v === null ? "—" : Math.round(v) + " / 100" + (g.n < 2 ? " (1 trade)" : ""); } }
+    ];
+    if (fams.some(function(f){ return f.g.rCount > 0; }) && fams.every(function(f){ return f.g.rCount === f.g.n; })) {
+      axes.splice(3, 1, { k:"Avg R", d:"average R-multiple, scaled from the worst to the best family", rel:"avgR" });
+    }
+    var exps = fams.map(function(f){ return f.g.expectancy; }).filter(function(x){ return x !== null; });
+    var rs = fams.map(function(f){ return f.g.avgR; }).filter(function(x){ return x !== null; });
+    var maxN = Math.max.apply(null, fams.map(function(f){ return f.g.n; }).concat([1]));
+    axes.forEach(function(a){
+      if (a.rel === "expectancy" || a.rel === "avgR") {
+        var arr = a.rel === "expectancy" ? exps : rs;
+        var lo = Math.min.apply(null, arr.concat([0])), hi = Math.max.apply(null, arr.concat([0]));
+        a.v = function(g){ var x = a.rel === "expectancy" ? g.expectancy : g.avgR; if (x === null) return null; return hi === lo ? 50 : (x - lo) / (hi - lo) * 100; };
+        a.f = a.rel === "expectancy" ? function(g){ return g.expectancy === null ? "—" : money(g.expectancy, true); } : function(g){ return g.avgR === null ? "—" : rfmt(g.avgR); };
+      }
+      if (a.rel === "freq") { a.v = function(g){ return g.n / maxN * 100; }; a.f = function(g){ return g.n + " trade" + (g.n === 1 ? "" : "s") + " (" + pct(g.n, total) + ")"; }; }
+    });
+    return axes;
+  }
+  function drawRadar(fams, total){
+    var el = document.getElementById("radar");
+    var lg = document.getElementById("radarLegend");
+    if (!el) return;
+    if (!fams.length) { el.innerHTML = '<p class="ps-sub">No closed trades yet.</p>'; if (lg) lg.innerHTML = ""; return; }
+    var axes = radarAxes(fams, total), N = axes.length;
+    var W = 560, H = 470, cx = W / 2, cy = H / 2 + 4, R = 160;
+    function pt(i, v){ var ang = -Math.PI / 2 + i * 2 * Math.PI / N; var r = R * Math.max(0, Math.min(100, v)) / 100; return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)]; }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Radar chart comparing play families on ' + N + ' normalized axes. The values are listed in the play statistics table.">';
+    [25, 50, 75, 100].forEach(function(lv){
+      var p = []; for (var i = 0; i < N; i++) p.push(pt(i, lv).map(function(x){ return x.toFixed(1); }).join(","));
+      s += '<polygon points="' + p.join(" ") + '" fill="' + (lv === 100 ? "#F8FBFE" : "none") + '" stroke="#D5E0EC" stroke-width="1"/>';
+    });
+    for (var i = 0; i < N; i++) {
+      var e = pt(i, 100);
+      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#D5E0EC"/>';
+      var ang = -Math.PI / 2 + i * 2 * Math.PI / N, lr = R + 22;
+      var lx = cx + lr * Math.cos(ang), ly = cy + lr * Math.sin(ang);
+      var anchor = Math.abs(Math.cos(ang)) < 0.3 ? "middle" : (Math.cos(ang) > 0 ? "start" : "end");
+      var dy = Math.sin(ang) < -0.8 ? -4 : (Math.sin(ang) > 0.8 ? 14 : 5);
+      s += '<text x="' + lx.toFixed(1) + '" y="' + (ly + dy).toFixed(1) + '" text-anchor="' + anchor + '" font-size="14" font-weight="600" fill="#34445D">' + esc(axes[i].k) + '</text>';
+    }
+    s += '<text x="' + (cx + 4) + '" y="' + (cy - R / 2 + 4) + '" font-size="10.5" fill="#8A99AD">50</text>';
+    fams.forEach(function(f){
+      if (radarOff[f.key]) return;
+      var col = famColor(f.key), p = [], dots = "";
+      for (var i = 0; i < N; i++) {
+        var v = axes[i].v(f.g); if (v === null) v = 0;
+        var q = pt(i, v); p.push(q[0].toFixed(1) + "," + q[1].toFixed(1));
+        dots += '<circle class="rdot" data-fam="' + esc(f.key) + '" data-ax="' + i + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="5" fill="' + col + '" stroke="#fff" stroke-width="1.5"/>';
+      }
+      s += '<polygon class="rpoly" data-fam="' + esc(f.key) + '" points="' + p.join(" ") + '" fill="' + col + '" fill-opacity=".13" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round"/>' + dots;
+    });
+    s += '</svg><div class="radar-tip" id="radarTip"></div>';
+    el.innerHTML = s;
+    if (lg) lg.innerHTML = fams.map(function(f){ return '<button type="button" data-fam="' + esc(f.key) + '" aria-pressed="' + (!radarOff[f.key]) + '"><i style="background:' + famColor(f.key) + '"></i>' + esc(f.key) + ' · ' + f.g.n + '</button>'; }).join("");
+    var key = document.getElementById("axesKey");
+    if (key) key.innerHTML = axes.map(function(a){ return '<li><b>' + esc(a.k) + ':</b> ' + esc(a.d) + '.</li>'; }).join("");
+    var tip = document.getElementById("radarTip");
+    function showTip(target, ev){
+      var fname = target.getAttribute("data-fam"), f = fams.filter(function(x){ return x.key === fname; })[0];
+      if (!f) return;
+      var ai = target.getAttribute("data-ax");
+      var html = '<b>' + esc(f.key) + '</b>';
+      if (ai !== null) { var a = axes[Number(ai)]; html += '<br>' + esc(a.k) + ': ' + a.f(f.g) + ' <span style="opacity:.75">(score ' + Math.round(a.v(f.g) || 0) + ')</span>'; }
+      else html += axes.map(function(a){ return '<br>' + esc(a.k) + ': ' + a.f(f.g); }).join("");
+      tip.innerHTML = html; tip.style.opacity = 1;
+      var box = el.getBoundingClientRect();
+      var x = (ev && ev.clientX ? ev.clientX : box.left + box.width / 2) - box.left, y = (ev && ev.clientY ? ev.clientY : box.top) - box.top;
+      tip.style.left = Math.max(0, Math.min(x + 12, box.width - tip.offsetWidth - 2)) + "px";
+      tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + "px";
+    }
+    Array.prototype.forEach.call(el.querySelectorAll(".rdot, .rpoly"), function(n){
+      n.addEventListener("mousemove", function(ev){ showTip(n, ev); });
+      n.addEventListener("click", function(ev){ showTip(n, ev); });
+      n.addEventListener("mouseleave", function(){ tip.style.opacity = 0; });
+    });
+    if (lg) Array.prototype.forEach.call(lg.querySelectorAll("button"), function(b){
+      b.onclick = function(){ var k = b.getAttribute("data-fam"); radarOff[k] = !radarOff[k]; drawRadar(fams, total); };
+    });
+  }
+
+  /* splits: direction, time of day, day of week, session + extra figures */
+  function splitTable(id, rows, firstCol){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = rows.map(function(r){
+      var g = r.g;
+      return '<tr' + (g.n ? "" : ' class="zero"') + '><th scope="row">' + esc(r.key) + '</th><td>' + g.n + '</td><td>' + (g.n ? g.wins + ' / ' + g.losses : "—") + '</td><td>' + (g.n ? pct(g.wins, g.n) : "—") + '</td><td class="net">' + (g.n ? mny(g.net) : "—") + '</td><td>' + (g.n ? mny(g.expectancy) : "—") + '</td></tr>';
+    }).join("");
+  }
+  function renderSplits(c){
+    splitTable("byDirection", groupList(c, function(t){ var d = (t.direction || "").toLowerCase(); return d ? d.charAt(0).toUpperCase() + d.slice(1) : "Unspecified"; }));
+    var wins = WINDOWS.map(function(w){ return w.k; }).concat(["Time not recorded"]);
+    var wrows = groupList(c, windowOf, wins);
+    var have = {}; wrows.forEach(function(r){ have[r.key] = 1; });
+    wins.forEach(function(k){ if (!have[k] && k !== "Time not recorded") wrows.push({ key:k, list:[], g:gstats([]) }); });
+    wrows.sort(function(a, b){ return wins.indexOf(a.key) - wins.indexOf(b.key); });
+    splitTable("byWindow", wrows);
+    var dows = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sun"];
+    var drows = groupList(c, function(t){ return dowOf(t) || "Unknown"; }, dows).filter(function(r){ return r.g.n || ["Sat"].indexOf(r.key) === -1; });
+    splitTable("byDow", drows);
+    splitTable("bySession2", groupList(c, sessionOf));
+
+    /* streaks in chronological order */
+    var chrono = c.slice().sort(function(a, b){ return sortKey(a) - sortKey(b) || (num(a.number) || 0) - (num(b.number) || 0); });
+    var bw = 0, bl = 0, cw = 0, cl = 0;
+    chrono.forEach(function(t){ var o = outcomeOf(t); if (o === "win") { cw++; cl = 0; } else if (o === "loss") { cl++; cw = 0; } else { cw = 0; cl = 0; } bw = Math.max(bw, cw); bl = Math.max(bl, cl); });
+    var cur = "";
+    if (chrono.length) { var last = outcomeOf(chrono[chrono.length - 1]); cur = last === "win" ? cw + " win" + (cw === 1 ? "" : "s") : last === "loss" ? cl + " loss" + (cl === 1 ? "" : "es") : "breakeven"; }
+    var g = gstats(c);
+    var grossAbs = sum(c.map(function(t){ return Math.abs(num(t.gross) || 0); }));
+    var grossWins = sum(c.filter(function(t){ return (num(t.gross) || 0) > 0; }).map(function(t){ return num(t.gross); }));
+    /* open profit recorded while in the trade (approximate, gross) vs gross result */
+    var mfe = [], left = [];
+    c.forEach(function(t){
+      var ex = t.openExcursion || {};
+      var op = num(ex.openProfitUsd), gr = num(t.gross);
+      if (op === null) return;
+      mfe.push(op);
+      if (gr !== null) left.push(Math.max(0, op - Math.max(gr, 0)));
+    });
+    var tiles = [
+      { l:"Longest win streak", v: c.length ? String(bw) : "—", n: c.length ? "Longest losing streak: " + bl + (cur ? " · current: " + cur : "") : "" },
+      { l:"Average hold time", v: durFmt(g.avgHold), n: g.holdCount ? "Entry to exit, " + g.holdCount + " trade" + (g.holdCount === 1 ? "" : "s") + ", to the minute" : "" },
+      { l:"Fees", v: c.length ? money(g.fees) : "—", n: grossAbs ? (g.fees / grossAbs * 100).toFixed(1) + "% of gross P&amp;L moved (" + money(grossAbs) + ")" + (grossWins ? " · " + (g.fees / grossWins * 100).toFixed(1) + "% of gross winnings" : "") : "" },
+      { l:"Avg open profit in trade", v: mfe.length ? money(mean(mfe), true) : "—", n: mfe.length ? "Approximate, gross, " + mfe.length + " of " + c.length + " trades · avg given back by exit " + money(mean(left)) : "Not recorded" }
+    ];
+    var el = document.getElementById("extraStats");
+    if (el) el.innerHTML = tiles.map(function(t){ return '<div class="hm"><span class="hm-label">' + t.l + '</span><span class="hm-val">' + t.v + '</span><span class="hm-note">' + t.n + '</span></div>'; }).join("");
+  }
+
+  /* ================= collapsible trade table ================= */
+  function detailHtml(t){
+    var o = outcomeOf(t), dir = (t.direction || "").toLowerCase();
+    var imgs = imagesOf(t);
+    var n = t.number;
+    var r = rOf(t);
+    var hold = holdMin(t);
+    var exec = [
+      ["Entry", px(t.entry)], ["Exit", px(t.exit)], ["Lots", num(t.lots) === null ? "—" : String(t.lots)],
+      ["Gross", '<span class="' + cls(t.gross) + '">' + money(t.gross, true) + '</span>'], ["Fees", money(t.fees)],
+      ['Net P&amp;L', '<span class="' + cls(t.net) + '">' + money(t.net, true) + '</span>'],
+      ["R-multiple", r === null ? "—" : rfmt(r)],
+      ["Hold", durFmt(hold)]
+    ];
+    var chart;
+    if (!imgs.length) chart = '<div class="no-shot">No chart image attached yet.</div>';
+    else {
+      chart = (imgs.length > 1 ? '<div class="chart-tabs" role="group" aria-label="Chart view">' + imgs.map(function(im, k){ return '<button type="button" data-img="' + k + '" aria-pressed="' + (k === 0) + '">' + esc(im.label) + '</button>'; }).join("") + '</div>' : "") +
+        '<button type="button" class="shot" data-open="0" aria-label="Enlarge chart for trade #' + esc(n) + '"><img data-src="' + esc(webSrc(imgs[0].src)) + '" data-full="' + esc(imgs[0].src) + '" alt="' + esc("Trade #" + n + ", " + (t.play || "trade") + ", " + chartWord(imgs[0].label)) + '" loading="lazy" decoding="async"></button>' +
+        '<div class="shot-cap">' + esc(capText(imgs[0].label)) + '</div>';
+    }
+    var plan = [];
+    var moved = num(t.finalStop) !== null && num(t.stop) !== null && num(t.finalStop) !== num(t.stop);
+    if (num(t.stop) !== null) plan.push("<span>" + (moved ? "Initial stop" : "Stop") + " <b>" + px(t.stop) + "</b></span>");
+    if (moved) plan.push("<span>Final stop <b>" + px(t.finalStop) + "</b></span>");
+    else if (num(t.stop) === null && num(t.finalStop) !== null) plan.push("<span>Stop <b>" + px(t.finalStop) + "</b></span>");
+    if (num(t.target) !== null) plan.push("<span>Target <b>" + px(t.target) + "</b></span>");
+    var meta = [whenOf(t), sessionOf(t) !== "Unspecified" ? sessionOf(t) : "", "Play family: " + familyOf(t)].filter(Boolean).join(" · ");
+    var read = pick(t.read, t.chartRead, t.myRead);
+    return '<div class="c-top"><div>' +
+        '<div class="c-kicker"><span class="badge">Trade #' + esc(n) + '</span>' +
+        (t.symbol ? '<span class="badge sym">' + esc(String(t.symbol).toUpperCase()) + (t.contract ? " · " + esc(t.contract) : "") + '</span>' : "") +
+        (dir ? '<span class="badge dir-' + esc(dir) + '">' + esc(dir.charAt(0).toUpperCase() + dir.slice(1)) + '</span>' : "") +
+        '<span class="badge out-' + o + '">' + esc(o.charAt(0).toUpperCase() + o.slice(1)) + '</span></div>' +
+        '<h3 class="c-title">' + esc(t.play || "Live trade") + '</h3>' +
+        '<div class="c-meta">' + esc(meta) + '</div>' +
+      '</div><div class="c-net"><div class="v ' + cls(t.net) + '">' + (o === "open" ? "Open" : money(t.net, true)) + '</div><div class="r">' + (r === null ? "" : rfmt(r)) + '</div></div></div>' +
+      '<div class="exec">' + exec.map(function(e){ return '<div class="ex"><div class="k">' + e[0] + '</div><div class="v">' + e[1] + '</div></div>'; }).join("") + '</div>' +
+      '<div class="exec-src">' + (t.verified === false ? "Pending verification against the live fills export." : "Verified from the live account fills.") + '</div>' +
+      '<div class="c-body"><div class="chart">' + chart + '</div>' +
+        '<div class="txt"><div><h4>Setup &amp; thesis</h4>' + (paras(t.thesis) || '<p>No write-up yet.</p>') +
+        (read ? '<h4 style="margin-top:14px">Read</h4>' + paras(read) : "") +
+        (plan.length ? '<div class="plan">' + plan.join("") + '</div>' : "") +
+        '</div>' + (t.notesForTom ? '<div class="tom"><h4>Notes / questions for Tom</h4>' + paras(t.notesForTom) + '</div>' : "<div></div>") +
+        '</div></div>';
+  }
+  function rowHtml(t){
+    var o = outcomeOf(t), dir = (t.direction || "").toLowerCase();
+    var n = t.number;
+    var lots = num(t.lots) === null ? "—" : String(t.lots);
+    var hold = durFmt(holdMin(t));
+    var net = o === "open" ? "Open" : money(t.net, true);
+    var dirTxt = dir ? dir.charAt(0).toUpperCase() + dir.slice(1) : "—";
+    var id = esc(t.id || ("trade-" + n));
+    return '<details class="tt-row card ' + o + '" id="' + id + '" data-trade="' + esc(t.id || n) + '">' +
+      '<summary class="tt-sum" aria-label="Trade #' + esc(n) + ', ' + esc(t.play || "trade") + ', ' + esc(net) + '. Expand for the chart and write-up.">' +
+        '<span class="c-n tt-n">#' + esc(n) + '</span>' +
+        '<span class="c-when tt-when"><b>' + esc(shortDate(t)) + '</b><span>' + esc(clock(t.entryClock) || "") + (t.entryClock ? " CT" : "") + '</span></span>' +
+        '<span class="c-sym">' + esc(String(t.symbol || "").toUpperCase()) + '</span>' +
+        '<span class="c-dir">' + (dir ? '<span class="dir-tag ' + esc(dir) + '">' + esc(dirTxt) + '</span>' : "—") + '</span>' +
+        '<span class="c-play tt-play"><b>' + esc(t.play || "Live trade") + '</b><span>' + esc(familyOf(t)) + '</span></span>' +
+        '<span class="c-lots r">' + lots + '</span>' +
+        '<span class="c-entry r nw">' + px(t.entry) + '</span>' +
+        '<span class="c-exit r nw">' + px(t.exit) + '</span>' +
+        '<span class="c-net tt-net ' + cls(t.net) + '">' + net + '</span>' +
+        '<span class="c-dur r nw">' + hold + '</span>' +
+        '<span class="c-chev tt-chev" aria-hidden="true"></span>' +
+        '<span class="tt-meta">' + (dir ? '<span class="dir-tag ' + esc(dir) + '">' + esc(dirTxt) + '</span>' : "") + '<span>' + esc(String(t.symbol || "").toUpperCase()) + ' · ' + lots + ' lot' + (lots === "1" ? "" : "s") + '</span><span class="nw">' + px(t.entry) + ' → ' + px(t.exit) + '</span><span>' + hold + '</span></span>' +
+      '</summary>' +
+      '<div class="tt-detail" data-detail="1"></div>' +
+    '</details>';
+  }
+  var openRows = {};
+  function fillDetail(d){
+    var box = d.querySelector(".tt-detail");
+    if (!box || box.getAttribute("data-filled")) return;
+    var t = feedTrades.filter(function(x){ return String(x.id || ("trade-" + x.number)) === d.id; })[0];
+    if (!t) return;
+    box.innerHTML = detailHtml(t);
+    box.setAttribute("data-filled", "1");
+    Array.prototype.forEach.call(box.querySelectorAll("img[data-src]"), function(im){ im.src = im.getAttribute("data-src"); });
+    var imgs = imagesOf(t), cur = 0;
+    var img = box.querySelector(".shot img"), cap = box.querySelector(".shot-cap"), open = box.querySelector(".shot");
+    Array.prototype.forEach.call(box.querySelectorAll(".chart-tabs button"), function(b){
+      b.onclick = function(){
+        cur = Number(b.getAttribute("data-img"));
+        Array.prototype.forEach.call(box.querySelectorAll(".chart-tabs button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        img.src = webSrc(imgs[cur].src); img.setAttribute("data-src", webSrc(imgs[cur].src)); img.setAttribute("data-full", imgs[cur].src); img.alt = "Trade #" + t.number + ", " + (t.play || "trade") + ", " + chartWord(imgs[cur].label);
+        cap.textContent = capText(imgs[cur].label);
+      };
+    });
+    if (open) open.onclick = function(){ openLb(t, imgs, cur, open); };
+  }
+
   /* ---------- header dates ---------- */
   function startLabel(){ var p = ctParts(DATA.started || "2026-12-28"); return p ? p.date.replace(/^\w+, /, "") : ""; }
   function renderDates(){
@@ -2219,7 +2812,7 @@ footer{background:#FFFFFF;padding:22px 0 46px}
     var list = DATA.trades || [];
     renderDates();
     renderHeadline(list);
-    renderBreakdown(list);
+    renderPlays(list);
     renderEquity();
     setupFilters(list);
     renderFeed();
